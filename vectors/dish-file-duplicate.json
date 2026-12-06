@@ -1,0 +1,782 @@
+{
+  "suite": "dish-file-duplicate",
+  "description": "Whether an imported dish is \"Déjà dans vos plats\": same name and same foods. Names are equal once folded as in dish-name-match (NFD, marks removed, lower case, œ/æ, ’ -> ', spaces collapsed, trimmed). Foods are equal as a multiset, order ignored, each food being: its identity (the ingredientId when it has one, else its folded label), its exact quantity, unit, cookingMethod and measuredState. servings and the favourite star are not compared. A food with an id never equals one without, even with the same label.",
+  "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
+  "cases": [
+    {
+      "id": "identical",
+      "why": "The same dish on both phones is a duplicate: the plain case behind the badge in the mockups.",
+      "input": {
+        "a": {
+          "name": "Soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": "carrot",
+              "label": "Carotte",
+              "quantity": 300,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        },
+        "b": {
+          "name": "Soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": "carrot",
+              "label": "Carotte",
+              "quantity": 300,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        }
+      },
+      "expected": true
+    },
+    {
+      "id": "name-case-ignored",
+      "why": "\"soupe du soir\" in lower case is the same dish: case never makes a new dish.",
+      "input": {
+        "a": {
+          "name": "Soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": "carrot",
+              "label": "Carotte",
+              "quantity": 300,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        },
+        "b": {
+          "name": "soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": "carrot",
+              "label": "Carotte",
+              "quantity": 300,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        }
+      },
+      "expected": true
+    },
+    {
+      "id": "name-accents-ignored",
+      "why": "\"Taboule\" typed without the accent is \"Taboulé\": the name fold is the one dish search already uses.",
+      "input": {
+        "a": {
+          "name": "Taboulé",
+          "ingredients": [
+            {
+              "ingredientId": "bulgur",
+              "label": "Boulghour",
+              "quantity": 120,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "tomato",
+              "label": "Tomate",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "raw",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "cucumber",
+              "label": "Concombre",
+              "quantity": 150,
+              "unit": "g",
+              "cookingMethod": "raw",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": null,
+              "label": "Jus de citron",
+              "quantity": 30,
+              "unit": "ml",
+              "cookingMethod": "raw",
+              "measuredState": "raw"
+            }
+          ]
+        },
+        "b": {
+          "name": "Taboule",
+          "ingredients": [
+            {
+              "ingredientId": "bulgur",
+              "label": "Boulghour",
+              "quantity": 120,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "tomato",
+              "label": "Tomate",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "raw",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "cucumber",
+              "label": "Concombre",
+              "quantity": 150,
+              "unit": "g",
+              "cookingMethod": "raw",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": null,
+              "label": "Jus de citron",
+              "quantity": 30,
+              "unit": "ml",
+              "cookingMethod": "raw",
+              "measuredState": "raw"
+            }
+          ]
+        }
+      },
+      "expected": true
+    },
+    {
+      "id": "name-spaces-ignored",
+      "why": "Extra spaces around or inside the name do not make a new dish (\"Soupe  du soir \").",
+      "input": {
+        "a": {
+          "name": "Soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": "carrot",
+              "label": "Carotte",
+              "quantity": 300,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        },
+        "b": {
+          "name": " Soupe  du soir ",
+          "ingredients": [
+            {
+              "ingredientId": "carrot",
+              "label": "Carotte",
+              "quantity": 300,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        }
+      },
+      "expected": true
+    },
+    {
+      "id": "food-order-ignored",
+      "why": "The same foods listed in another order are the same dish: order is how the builder happened to add them.",
+      "input": {
+        "a": {
+          "name": "Soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": "carrot",
+              "label": "Carotte",
+              "quantity": 300,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        },
+        "b": {
+          "name": "Soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "carrot",
+              "label": "Carotte",
+              "quantity": 300,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        }
+      },
+      "expected": true
+    },
+    {
+      "id": "other-name-is-new",
+      "why": "The same foods under another name are a second dish the person chose to name differently.",
+      "input": {
+        "a": {
+          "name": "Soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": "carrot",
+              "label": "Carotte",
+              "quantity": 300,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        },
+        "b": {
+          "name": "Soupe de légumes",
+          "ingredients": [
+            {
+              "ingredientId": "carrot",
+              "label": "Carotte",
+              "quantity": 300,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        }
+      },
+      "expected": false
+    },
+    {
+      "id": "other-quantity-is-new",
+      "why": "250 g of carrot instead of 300 g is another dish: quantities are compared exactly.",
+      "input": {
+        "a": {
+          "name": "Soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": "carrot",
+              "label": "Carotte",
+              "quantity": 300,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        },
+        "b": {
+          "name": "Soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": "carrot",
+              "label": "Carotte",
+              "quantity": 250,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        }
+      },
+      "expected": false
+    },
+    {
+      "id": "other-cooking-is-new",
+      "why": "Steamed carrot instead of boiled is another dish: cooking changes the nutrition the API returns.",
+      "input": {
+        "a": {
+          "name": "Soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": "carrot",
+              "label": "Carotte",
+              "quantity": 300,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        },
+        "b": {
+          "name": "Soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": "carrot",
+              "label": "Carotte",
+              "quantity": 300,
+              "unit": "g",
+              "cookingMethod": "steamed",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        }
+      },
+      "expected": false
+    },
+    {
+      "id": "other-measured-state-is-new",
+      "why": "300 g weighed cooked is not 300 g weighed raw: measuredState changes what the quantity means.",
+      "input": {
+        "a": {
+          "name": "Soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": "carrot",
+              "label": "Carotte",
+              "quantity": 300,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        },
+        "b": {
+          "name": "Soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": "carrot",
+              "label": "Carotte",
+              "quantity": 300,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "cooked"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        }
+      },
+      "expected": false
+    },
+    {
+      "id": "other-unit-is-new",
+      "why": "300 ml is not 300 g: the unit is part of the food, even when the number is the same.",
+      "input": {
+        "a": {
+          "name": "Soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": "carrot",
+              "label": "Carotte",
+              "quantity": 300,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        },
+        "b": {
+          "name": "Soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": "carrot",
+              "label": "Carotte",
+              "quantity": 300,
+              "unit": "ml",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        }
+      },
+      "expected": false
+    },
+    {
+      "id": "one-more-food-is-new",
+      "why": "The soup with a leek added is another dish, even though every food of the first is in it.",
+      "input": {
+        "a": {
+          "name": "Soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": "carrot",
+              "label": "Carotte",
+              "quantity": 300,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        },
+        "b": {
+          "name": "Soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": "carrot",
+              "label": "Carotte",
+              "quantity": 300,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "leek",
+              "label": "Poireau",
+              "quantity": 100,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        }
+      },
+      "expected": false
+    },
+    {
+      "id": "repeated-food-counts",
+      "why": "Foods compare as a multiset: carrot, carrot, potato is not carrot, potato, potato.",
+      "input": {
+        "a": {
+          "name": "Soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": "carrot",
+              "label": "Carotte",
+              "quantity": 300,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "carrot",
+              "label": "Carotte",
+              "quantity": 300,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        },
+        "b": {
+          "name": "Soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": "carrot",
+              "label": "Carotte",
+              "quantity": 300,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        }
+      },
+      "expected": false
+    },
+    {
+      "id": "labels-compare-folded",
+      "why": "Foods without an id compare by folded label: \"Jus de citron\" and \"jus de citron\" are the same food.",
+      "input": {
+        "a": {
+          "name": "Soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": null,
+              "label": "Jus de citron",
+              "quantity": 30,
+              "unit": "ml",
+              "cookingMethod": "raw",
+              "measuredState": "raw"
+            }
+          ]
+        },
+        "b": {
+          "name": "Soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": null,
+              "label": "jus de citron",
+              "quantity": 30,
+              "unit": "ml",
+              "cookingMethod": "raw",
+              "measuredState": "raw"
+            }
+          ]
+        }
+      },
+      "expected": true
+    },
+    {
+      "id": "id-never-equals-label",
+      "why": "A food with ingredientId \"carrot\" and one known only as \"Carotte\" are not compared by label: identity is the id when there is one.",
+      "input": {
+        "a": {
+          "name": "Soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": "carrot",
+              "label": "Carotte",
+              "quantity": 300,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        },
+        "b": {
+          "name": "Soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": null,
+              "label": "Carotte",
+              "quantity": 300,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        }
+      },
+      "expected": false
+    },
+    {
+      "id": "label-ignored-when-ids-match",
+      "why": "Two foods with the same id but labels \"Carotte\" and \"Carottes\" are the same food: the label is only what the person saw.",
+      "input": {
+        "a": {
+          "name": "Soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": "carrot",
+              "label": "Carotte",
+              "quantity": 300,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        },
+        "b": {
+          "name": "Soupe du soir",
+          "ingredients": [
+            {
+              "ingredientId": "carrot",
+              "label": "Carottes",
+              "quantity": 300,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "potato",
+              "label": "Pomme de terre",
+              "quantity": 200,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        }
+      },
+      "expected": true
+    }
+  ]
+}

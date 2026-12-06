@@ -1,0 +1,4317 @@
+{
+  "suite": "dish-file",
+  "description": "Importing a shared dish file (.pndishes, schema contracts schemas/dish-file.v1.json). Input: the file as `text`, or as `file` (serialise it to JSON first); the catalogue (ingredient id -> name); the dishes and favourite pin keys already on the phone. Checks run in this order and the first failure decides: JSON parse after dropping a leading U+FEFF, else \"invalid\"; a JSON object whose format is \"pocket-nutrition/dishes\", else \"invalid\"; version an integer >= 1, else \"invalid\"; version > 1 -> \"newer-version\" (before the shape, which may have changed); then the v1 shape, where one bad dish or food refuses the whole file (\"invalid\"); no dish and no favourite -> \"empty\". Fields the reader does not know are ignored at every level; a null optional is absent. Each food resolves: id in catalogue -> \"catalogue\" (label kept, or the catalogue name when the file has none); no id -> \"label\"; unknown id with a label -> \"label-fallback\" (id dropped, flagged to check); unknown id and no label -> \"unresolved\" (kept by id, flagged). alreadyHere on a dish follows dish-file-duplicate against the existing dishes, on the foods as written. A favourite's key is \"food:<id>|<cookingMethod>|<measuredState>\" (null without an id), alreadyHere when the phone has that pin. Names are trimmed. No nutrition anywhere.",
+  "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
+  "cases": [
+    {
+      "id": "sample-mes-plats-2026-12-02",
+      "why": "The mockups' import sheet: 3 dishes and 4 favourites, the porridge already on the phone (unticked, \"Déjà dans vos plats\"), the lemon juice known by its label, the yoghurt already a favourite.",
+      "input": {
+        "text": "{\n  \"format\": \"pocket-nutrition/dishes\",\n  \"version\": 1,\n  \"exportedAt\": \"2026-12-02T18:40:00Z\",\n  \"dishes\": [\n    {\n      \"name\": \"Chili sin carne\",\n      \"servings\": 4,\n      \"ingredients\": [\n        {\n          \"ingredientId\": \"kidney_bean\",\n          \"label\": \"Haricots rouges\",\n          \"quantity\": 480,\n          \"unit\": \"g\",\n          \"cookingMethod\": \"boiled\",\n          \"measuredState\": \"cooked\"\n        },\n        {\n          \"ingredientId\": \"canned_tomato\",\n          \"label\": \"Tomates concassées\",\n          \"quantity\": 400,\n          \"unit\": \"g\",\n          \"cookingMethod\": \"boiled\",\n          \"measuredState\": \"raw\"\n        },\n        {\n          \"ingredientId\": \"onion\",\n          \"label\": \"Oignon\",\n          \"quantity\": 150,\n          \"unit\": \"g\",\n          \"cookingMethod\": \"fried\",\n          \"measuredState\": \"raw\"\n        },\n        {\n          \"ingredientId\": \"red_bell_pepper\",\n          \"label\": \"Poivron rouge\",\n          \"quantity\": 150,\n          \"unit\": \"g\",\n          \"cookingMethod\": \"fried\",\n          \"measuredState\": \"raw\"\n        },\n        {\n          \"ingredientId\": \"sweet_corn\",\n          \"label\": \"Maïs doux\",\n          \"quantity\": 140,\n          \"unit\": \"g\",\n          \"cookingMethod\": \"raw\",\n          \"measuredState\": \"raw\"\n        },\n        {\n          \"ingredientId\": \"olive_oil\",\n          \"label\": \"Huile d’olive\",\n          \"quantity\": 15,\n          \"unit\": \"g\",\n          \"cookingMethod\": \"raw\",\n          \"measuredState\": \"raw\"\n        }\n      ]\n    },\n    {\n      \"name\": \"Taboulé\",\n      \"servings\": 2,\n      \"ingredients\": [\n        {\n          \"ingredientId\": \"bulgur\",\n          \"label\": \"Boulghour\",\n          \"quantity\": 120,\n          \"unit\": \"g\",\n          \"cookingMethod\": \"boiled\",\n          \"measuredState\": \"raw\"\n        },\n        {\n          \"ingredientId\": \"tomato\",\n          \"label\": \"Tomate\",\n          \"quantity\": 200,\n          \"unit\": \"g\",\n          \"cookingMethod\": \"raw\",\n          \"measuredState\": \"raw\"\n        },\n        {\n          \"ingredientId\": \"cucumber\",\n          \"label\": \"Concombre\",\n          \"quantity\": 150,\n          \"unit\": \"g\",\n          \"cookingMethod\": \"raw\",\n          \"measuredState\": \"raw\"\n        },\n        {\n          \"label\": \"Jus de citron\",\n          \"quantity\": 30,\n          \"unit\": \"ml\",\n          \"cookingMethod\": \"raw\",\n          \"measuredState\": \"raw\"\n        }\n      ]\n    },\n    {\n      \"name\": \"Porridge du matin\",\n      \"servings\": 1,\n      \"favourite\": true,\n      \"ingredients\": [\n        {\n          \"ingredientId\": \"rolled_oat\",\n          \"label\": \"Flocons d’avoine\",\n          \"quantity\": 50,\n          \"unit\": \"g\",\n          \"cookingMethod\": \"boiled\",\n          \"measuredState\": \"raw\"\n        },\n        {\n          \"ingredientId\": \"semi_skimmed_milk\",\n          \"label\": \"Lait demi-écrémé\",\n          \"quantity\": 200,\n          \"unit\": \"ml\",\n          \"cookingMethod\": \"boiled\",\n          \"measuredState\": \"raw\"\n        },\n        {\n          \"ingredientId\": \"banana\",\n          \"label\": \"Banane\",\n          \"quantity\": 120,\n          \"unit\": \"g\",\n          \"cookingMethod\": \"raw\",\n          \"measuredState\": \"raw\"\n        }\n      ]\n    }\n  ],\n  \"favourites\": [\n    {\n      \"ingredientId\": \"plain_yogurt\",\n      \"label\": \"Yaourt nature\",\n      \"quantity\": 125,\n      \"unit\": \"g\",\n      \"cookingMethod\": \"raw\",\n      \"measuredState\": \"raw\"\n    },\n    {\n      \"ingredientId\": \"apple\",\n      \"label\": \"Pomme\",\n      \"quantity\": 150,\n      \"unit\": \"g\",\n      \"cookingMethod\": \"raw\",\n      \"measuredState\": \"raw\"\n    },\n    {\n      \"ingredientId\": \"almond\",\n      \"label\": \"Amandes\",\n      \"quantity\": 30,\n      \"unit\": \"g\",\n      \"cookingMethod\": \"raw\",\n      \"measuredState\": \"raw\"\n    },\n    {\n      \"ingredientId\": \"egg\",\n      \"label\": \"Œuf\",\n      \"quantity\": 58,\n      \"unit\": \"g\",\n      \"cookingMethod\": \"boiled\",\n      \"measuredState\": \"cooked\"\n    }\n  ]\n}\n",
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [
+          {
+            "name": "Salade niçoise",
+            "ingredients": [
+              {
+                "ingredientId": "tuna",
+                "label": "Thon",
+                "quantity": 100,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "egg",
+                "label": "Œuf",
+                "quantity": 58,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "cooked"
+              },
+              {
+                "ingredientId": "tomato",
+                "label": "Tomate",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": null,
+                "label": "Olives noires",
+                "quantity": 20,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "olive_oil",
+                "label": "Huile d’olive",
+                "quantity": 10,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          },
+          {
+            "name": "Porridge du matin",
+            "ingredients": [
+              {
+                "ingredientId": "rolled_oat",
+                "label": "Flocons d’avoine",
+                "quantity": 50,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "semi_skimmed_milk",
+                "label": "Lait demi-écrémé",
+                "quantity": 200,
+                "unit": "ml",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "banana",
+                "label": "Banane",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          },
+          {
+            "name": "Poulet, riz, brocoli",
+            "ingredients": [
+              {
+                "ingredientId": "chicken_breast",
+                "label": "Blanc de poulet",
+                "quantity": 150,
+                "unit": "g",
+                "cookingMethod": "grilled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "rice",
+                "label": "Riz",
+                "quantity": 180,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "cooked"
+              },
+              {
+                "ingredientId": "broccoli",
+                "label": "Brocoli",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "steamed",
+                "measuredState": "cooked"
+              }
+            ]
+          },
+          {
+            "name": "Soupe du soir",
+            "ingredients": [
+              {
+                "ingredientId": "carrot",
+                "label": "Carotte",
+                "quantity": 300,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "potato",
+                "label": "Pomme de terre",
+                "quantity": 200,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              }
+            ]
+          }
+        ],
+        "existingFavouriteKeys": [
+          "food:plain_yogurt|raw|raw",
+          "food:rice|boiled|cooked"
+        ]
+      },
+      "expected": {
+        "status": "ok",
+        "dishes": [
+          {
+            "name": "Chili sin carne",
+            "servings": 4,
+            "favourite": false,
+            "alreadyHere": false,
+            "ingredients": [
+              {
+                "ingredientId": "kidney_bean",
+                "label": "Haricots rouges",
+                "quantity": 480,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "cooked",
+                "resolution": "catalogue"
+              },
+              {
+                "ingredientId": "canned_tomato",
+                "label": "Tomates concassées",
+                "quantity": 400,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              },
+              {
+                "ingredientId": "onion",
+                "label": "Oignon",
+                "quantity": 150,
+                "unit": "g",
+                "cookingMethod": "fried",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              },
+              {
+                "ingredientId": "red_bell_pepper",
+                "label": "Poivron rouge",
+                "quantity": 150,
+                "unit": "g",
+                "cookingMethod": "fried",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              },
+              {
+                "ingredientId": "sweet_corn",
+                "label": "Maïs doux",
+                "quantity": 140,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              },
+              {
+                "ingredientId": "olive_oil",
+                "label": "Huile d’olive",
+                "quantity": 15,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              }
+            ]
+          },
+          {
+            "name": "Taboulé",
+            "servings": 2,
+            "favourite": false,
+            "alreadyHere": false,
+            "ingredients": [
+              {
+                "ingredientId": "bulgur",
+                "label": "Boulghour",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              },
+              {
+                "ingredientId": "tomato",
+                "label": "Tomate",
+                "quantity": 200,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              },
+              {
+                "ingredientId": "cucumber",
+                "label": "Concombre",
+                "quantity": 150,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              },
+              {
+                "label": "Jus de citron",
+                "quantity": 30,
+                "unit": "ml",
+                "cookingMethod": "raw",
+                "measuredState": "raw",
+                "resolution": "label"
+              }
+            ]
+          },
+          {
+            "name": "Porridge du matin",
+            "servings": 1,
+            "favourite": true,
+            "alreadyHere": true,
+            "ingredients": [
+              {
+                "ingredientId": "rolled_oat",
+                "label": "Flocons d’avoine",
+                "quantity": 50,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              },
+              {
+                "ingredientId": "semi_skimmed_milk",
+                "label": "Lait demi-écrémé",
+                "quantity": 200,
+                "unit": "ml",
+                "cookingMethod": "boiled",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              },
+              {
+                "ingredientId": "banana",
+                "label": "Banane",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              }
+            ]
+          }
+        ],
+        "favourites": [
+          {
+            "ingredientId": "plain_yogurt",
+            "label": "Yaourt nature",
+            "quantity": 125,
+            "unit": "g",
+            "cookingMethod": "raw",
+            "measuredState": "raw",
+            "resolution": "catalogue",
+            "key": "food:plain_yogurt|raw|raw",
+            "alreadyHere": true
+          },
+          {
+            "ingredientId": "apple",
+            "label": "Pomme",
+            "quantity": 150,
+            "unit": "g",
+            "cookingMethod": "raw",
+            "measuredState": "raw",
+            "resolution": "catalogue",
+            "key": "food:apple|raw|raw",
+            "alreadyHere": false
+          },
+          {
+            "ingredientId": "almond",
+            "label": "Amandes",
+            "quantity": 30,
+            "unit": "g",
+            "cookingMethod": "raw",
+            "measuredState": "raw",
+            "resolution": "catalogue",
+            "key": "food:almond|raw|raw",
+            "alreadyHere": false
+          },
+          {
+            "ingredientId": "egg",
+            "label": "Œuf",
+            "quantity": 58,
+            "unit": "g",
+            "cookingMethod": "boiled",
+            "measuredState": "cooked",
+            "resolution": "catalogue",
+            "key": "food:egg|boiled|cooked",
+            "alreadyHere": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-invalid-truncated",
+      "why": "A file cut in the middle (an interrupted transfer) is not JSON: refused as unreadable with a message, never a crash.",
+      "input": {
+        "text": "{\n  \"format\": \"pocket-nutrition/dishes\",\n  \"version\": 1,\n  \"exportedAt\": \"2026-12-02T18:40:00Z\",\n  \"dishes\": [\n    {\n      \"name\": \"Chili sin carne\",\n      \"servings\": 4,\n      \"ingredients\": [\n        {\n          \"ingredientId\": \"kidney_bean\",\n          \"label\": \"Haricots rouges\",\n          \"quantity\": 480,\n          \"unit\": \"g\",\n          \"cookingMethod\": \"boiled\",\n          \"measuredState\": \"co",
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [
+          {
+            "name": "Salade niçoise",
+            "ingredients": [
+              {
+                "ingredientId": "tuna",
+                "label": "Thon",
+                "quantity": 100,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "egg",
+                "label": "Œuf",
+                "quantity": 58,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "cooked"
+              },
+              {
+                "ingredientId": "tomato",
+                "label": "Tomate",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": null,
+                "label": "Olives noires",
+                "quantity": 20,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "olive_oil",
+                "label": "Huile d’olive",
+                "quantity": 10,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          },
+          {
+            "name": "Porridge du matin",
+            "ingredients": [
+              {
+                "ingredientId": "rolled_oat",
+                "label": "Flocons d’avoine",
+                "quantity": 50,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "semi_skimmed_milk",
+                "label": "Lait demi-écrémé",
+                "quantity": 200,
+                "unit": "ml",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "banana",
+                "label": "Banane",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          },
+          {
+            "name": "Poulet, riz, brocoli",
+            "ingredients": [
+              {
+                "ingredientId": "chicken_breast",
+                "label": "Blanc de poulet",
+                "quantity": 150,
+                "unit": "g",
+                "cookingMethod": "grilled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "rice",
+                "label": "Riz",
+                "quantity": 180,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "cooked"
+              },
+              {
+                "ingredientId": "broccoli",
+                "label": "Brocoli",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "steamed",
+                "measuredState": "cooked"
+              }
+            ]
+          },
+          {
+            "name": "Soupe du soir",
+            "ingredients": [
+              {
+                "ingredientId": "carrot",
+                "label": "Carotte",
+                "quantity": 300,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "potato",
+                "label": "Pomme de terre",
+                "quantity": 200,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              }
+            ]
+          }
+        ],
+        "existingFavouriteKeys": [
+          "food:plain_yogurt|raw|raw",
+          "food:rice|boiled|cooked"
+        ]
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "sample-invalid-format",
+      "why": "Valid JSON from another Pocket Nutrition file (format \"pocket-nutrition/journal\") is not a dishes file, even with the right shape.",
+      "input": {
+        "text": "{\n  \"format\": \"pocket-nutrition/journal\",\n  \"version\": 1,\n  \"exportedAt\": \"2026-12-02T18:40:00Z\",\n  \"dishes\": [\n    {\n      \"name\": \"Soupe du soir\",\n      \"servings\": 2,\n      \"ingredients\": [\n        {\n          \"ingredientId\": \"carrot\",\n          \"label\": \"Carotte\",\n          \"quantity\": 300,\n          \"unit\": \"g\",\n          \"cookingMethod\": \"boiled\",\n          \"measuredState\": \"raw\"\n        }\n      ]\n    }\n  ],\n  \"favourites\": []\n}\n",
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [
+          {
+            "name": "Salade niçoise",
+            "ingredients": [
+              {
+                "ingredientId": "tuna",
+                "label": "Thon",
+                "quantity": 100,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "egg",
+                "label": "Œuf",
+                "quantity": 58,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "cooked"
+              },
+              {
+                "ingredientId": "tomato",
+                "label": "Tomate",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": null,
+                "label": "Olives noires",
+                "quantity": 20,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "olive_oil",
+                "label": "Huile d’olive",
+                "quantity": 10,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          },
+          {
+            "name": "Porridge du matin",
+            "ingredients": [
+              {
+                "ingredientId": "rolled_oat",
+                "label": "Flocons d’avoine",
+                "quantity": 50,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "semi_skimmed_milk",
+                "label": "Lait demi-écrémé",
+                "quantity": 200,
+                "unit": "ml",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "banana",
+                "label": "Banane",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          },
+          {
+            "name": "Poulet, riz, brocoli",
+            "ingredients": [
+              {
+                "ingredientId": "chicken_breast",
+                "label": "Blanc de poulet",
+                "quantity": 150,
+                "unit": "g",
+                "cookingMethod": "grilled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "rice",
+                "label": "Riz",
+                "quantity": 180,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "cooked"
+              },
+              {
+                "ingredientId": "broccoli",
+                "label": "Brocoli",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "steamed",
+                "measuredState": "cooked"
+              }
+            ]
+          },
+          {
+            "name": "Soupe du soir",
+            "ingredients": [
+              {
+                "ingredientId": "carrot",
+                "label": "Carotte",
+                "quantity": 300,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "potato",
+                "label": "Pomme de terre",
+                "quantity": 200,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              }
+            ]
+          }
+        ],
+        "existingFavouriteKeys": [
+          "food:plain_yogurt|raw|raw",
+          "food:rice|boiled|cooked"
+        ]
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "sample-newer-version",
+      "why": "A version 2 file from a newer app, whose shape this reader cannot know, is refused as \"newer\": the person is told to update, not that the file is broken.",
+      "input": {
+        "text": "{\n  \"format\": \"pocket-nutrition/dishes\",\n  \"version\": 2,\n  \"exportedAt\": \"2026-12-02T18:40:00Z\",\n  \"recipes\": [\n    {\n      \"title\": \"Chili sin carne\",\n      \"portions\": 4,\n      \"parts\": [\n        {\n          \"ingredientId\": \"kidney_bean\",\n          \"amount\": {\n            \"value\": 480,\n            \"unit\": \"g\"\n          }\n        }\n      ]\n    }\n  ]\n}\n",
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [
+          {
+            "name": "Salade niçoise",
+            "ingredients": [
+              {
+                "ingredientId": "tuna",
+                "label": "Thon",
+                "quantity": 100,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "egg",
+                "label": "Œuf",
+                "quantity": 58,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "cooked"
+              },
+              {
+                "ingredientId": "tomato",
+                "label": "Tomate",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": null,
+                "label": "Olives noires",
+                "quantity": 20,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "olive_oil",
+                "label": "Huile d’olive",
+                "quantity": 10,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          },
+          {
+            "name": "Porridge du matin",
+            "ingredients": [
+              {
+                "ingredientId": "rolled_oat",
+                "label": "Flocons d’avoine",
+                "quantity": 50,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "semi_skimmed_milk",
+                "label": "Lait demi-écrémé",
+                "quantity": 200,
+                "unit": "ml",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "banana",
+                "label": "Banane",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          },
+          {
+            "name": "Poulet, riz, brocoli",
+            "ingredients": [
+              {
+                "ingredientId": "chicken_breast",
+                "label": "Blanc de poulet",
+                "quantity": 150,
+                "unit": "g",
+                "cookingMethod": "grilled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "rice",
+                "label": "Riz",
+                "quantity": 180,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "cooked"
+              },
+              {
+                "ingredientId": "broccoli",
+                "label": "Brocoli",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "steamed",
+                "measuredState": "cooked"
+              }
+            ]
+          },
+          {
+            "name": "Soupe du soir",
+            "ingredients": [
+              {
+                "ingredientId": "carrot",
+                "label": "Carotte",
+                "quantity": 300,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "potato",
+                "label": "Pomme de terre",
+                "quantity": 200,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              }
+            ]
+          }
+        ],
+        "existingFavouriteKeys": [
+          "food:plain_yogurt|raw|raw",
+          "food:rice|boiled|cooked"
+        ]
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "newer-version"
+      }
+    },
+    {
+      "id": "sample-empty",
+      "why": "A valid file with no dish and no favourite (exported from an empty phone) is refused with \"Ce fichier ne contient aucun plat\".",
+      "input": {
+        "text": "{\n  \"format\": \"pocket-nutrition/dishes\",\n  \"version\": 1,\n  \"exportedAt\": \"2026-12-02T18:40:00Z\",\n  \"dishes\": [],\n  \"favourites\": []\n}\n",
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [
+          {
+            "name": "Salade niçoise",
+            "ingredients": [
+              {
+                "ingredientId": "tuna",
+                "label": "Thon",
+                "quantity": 100,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "egg",
+                "label": "Œuf",
+                "quantity": 58,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "cooked"
+              },
+              {
+                "ingredientId": "tomato",
+                "label": "Tomate",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": null,
+                "label": "Olives noires",
+                "quantity": 20,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "olive_oil",
+                "label": "Huile d’olive",
+                "quantity": 10,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          },
+          {
+            "name": "Porridge du matin",
+            "ingredients": [
+              {
+                "ingredientId": "rolled_oat",
+                "label": "Flocons d’avoine",
+                "quantity": 50,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "semi_skimmed_milk",
+                "label": "Lait demi-écrémé",
+                "quantity": 200,
+                "unit": "ml",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "banana",
+                "label": "Banane",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          },
+          {
+            "name": "Poulet, riz, brocoli",
+            "ingredients": [
+              {
+                "ingredientId": "chicken_breast",
+                "label": "Blanc de poulet",
+                "quantity": 150,
+                "unit": "g",
+                "cookingMethod": "grilled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "rice",
+                "label": "Riz",
+                "quantity": 180,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "cooked"
+              },
+              {
+                "ingredientId": "broccoli",
+                "label": "Brocoli",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "steamed",
+                "measuredState": "cooked"
+              }
+            ]
+          },
+          {
+            "name": "Soupe du soir",
+            "ingredients": [
+              {
+                "ingredientId": "carrot",
+                "label": "Carotte",
+                "quantity": 300,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "potato",
+                "label": "Pomme de terre",
+                "quantity": 200,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              }
+            ]
+          }
+        ],
+        "existingFavouriteKeys": [
+          "food:plain_yogurt|raw|raw",
+          "food:rice|boiled|cooked"
+        ]
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "empty"
+      }
+    },
+    {
+      "id": "sample-invalid-no-food-identity",
+      "why": "A food with neither ingredientId nor label (a file edited by hand) cannot be looked up at all, so the whole file is refused.",
+      "input": {
+        "text": "{\n  \"format\": \"pocket-nutrition/dishes\",\n  \"version\": 1,\n  \"exportedAt\": \"2026-12-02T18:40:00Z\",\n  \"dishes\": [\n    {\n      \"name\": \"Soupe du soir\",\n      \"servings\": 2,\n      \"ingredients\": [\n        {\n          \"quantity\": 300,\n          \"unit\": \"g\",\n          \"cookingMethod\": \"boiled\",\n          \"measuredState\": \"raw\"\n        }\n      ]\n    }\n  ],\n  \"favourites\": []\n}\n",
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [
+          {
+            "name": "Salade niçoise",
+            "ingredients": [
+              {
+                "ingredientId": "tuna",
+                "label": "Thon",
+                "quantity": 100,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "egg",
+                "label": "Œuf",
+                "quantity": 58,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "cooked"
+              },
+              {
+                "ingredientId": "tomato",
+                "label": "Tomate",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": null,
+                "label": "Olives noires",
+                "quantity": 20,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "olive_oil",
+                "label": "Huile d’olive",
+                "quantity": 10,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          },
+          {
+            "name": "Porridge du matin",
+            "ingredients": [
+              {
+                "ingredientId": "rolled_oat",
+                "label": "Flocons d’avoine",
+                "quantity": 50,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "semi_skimmed_milk",
+                "label": "Lait demi-écrémé",
+                "quantity": 200,
+                "unit": "ml",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "banana",
+                "label": "Banane",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          },
+          {
+            "name": "Poulet, riz, brocoli",
+            "ingredients": [
+              {
+                "ingredientId": "chicken_breast",
+                "label": "Blanc de poulet",
+                "quantity": 150,
+                "unit": "g",
+                "cookingMethod": "grilled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "rice",
+                "label": "Riz",
+                "quantity": 180,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "cooked"
+              },
+              {
+                "ingredientId": "broccoli",
+                "label": "Brocoli",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "steamed",
+                "measuredState": "cooked"
+              }
+            ]
+          },
+          {
+            "name": "Soupe du soir",
+            "ingredients": [
+              {
+                "ingredientId": "carrot",
+                "label": "Carotte",
+                "quantity": 300,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "potato",
+                "label": "Pomme de terre",
+                "quantity": 200,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              }
+            ]
+          }
+        ],
+        "existingFavouriteKeys": [
+          "food:plain_yogurt|raw|raw",
+          "food:rice|boiled|cooked"
+        ]
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "sample-future-fields",
+      "why": "Fields a later app adds (at the top, on a dish, on a food) are ignored, so additions never need a new version; the dish imports as if they were absent.",
+      "input": {
+        "text": "{\n  \"format\": \"pocket-nutrition/dishes\",\n  \"version\": 1,\n  \"exportedAt\": \"2026-12-02T18:40:00Z\",\n  \"exportedBy\": {\n    \"platform\": \"ios\",\n    \"appVersion\": \"2027.3.1\"\n  },\n  \"dishes\": [\n    {\n      \"name\": \"Velouté de carottes\",\n      \"servings\": 2,\n      \"colour\": \"carrot\",\n      \"tags\": [\n        \"hiver\"\n      ],\n      \"ingredients\": [\n        {\n          \"ingredientId\": \"carrot\",\n          \"label\": \"Carotte\",\n          \"quantity\": 300,\n          \"unit\": \"g\",\n          \"cookingMethod\": \"boiled\",\n          \"measuredState\": \"raw\",\n          \"note\": \"bio\",\n          \"brand\": null\n        },\n        {\n          \"ingredientId\": \"potato\",\n          \"label\": \"Pomme de terre\",\n          \"quantity\": 200,\n          \"unit\": \"g\",\n          \"cookingMethod\": \"boiled\",\n          \"measuredState\": \"raw\",\n          \"cut\": \"cubes\"\n        }\n      ]\n    }\n  ],\n  \"favourites\": [],\n  \"collections\": [\n    {\n      \"name\": \"Hiver\",\n      \"dishes\": [\n        \"Velouté de carottes\"\n      ]\n    }\n  ]\n}\n",
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [
+          {
+            "name": "Salade niçoise",
+            "ingredients": [
+              {
+                "ingredientId": "tuna",
+                "label": "Thon",
+                "quantity": 100,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "egg",
+                "label": "Œuf",
+                "quantity": 58,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "cooked"
+              },
+              {
+                "ingredientId": "tomato",
+                "label": "Tomate",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": null,
+                "label": "Olives noires",
+                "quantity": 20,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "olive_oil",
+                "label": "Huile d’olive",
+                "quantity": 10,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          },
+          {
+            "name": "Porridge du matin",
+            "ingredients": [
+              {
+                "ingredientId": "rolled_oat",
+                "label": "Flocons d’avoine",
+                "quantity": 50,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "semi_skimmed_milk",
+                "label": "Lait demi-écrémé",
+                "quantity": 200,
+                "unit": "ml",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "banana",
+                "label": "Banane",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          },
+          {
+            "name": "Poulet, riz, brocoli",
+            "ingredients": [
+              {
+                "ingredientId": "chicken_breast",
+                "label": "Blanc de poulet",
+                "quantity": 150,
+                "unit": "g",
+                "cookingMethod": "grilled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "rice",
+                "label": "Riz",
+                "quantity": 180,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "cooked"
+              },
+              {
+                "ingredientId": "broccoli",
+                "label": "Brocoli",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "steamed",
+                "measuredState": "cooked"
+              }
+            ]
+          },
+          {
+            "name": "Soupe du soir",
+            "ingredients": [
+              {
+                "ingredientId": "carrot",
+                "label": "Carotte",
+                "quantity": 300,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "potato",
+                "label": "Pomme de terre",
+                "quantity": 200,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              }
+            ]
+          }
+        ],
+        "existingFavouriteKeys": [
+          "food:plain_yogurt|raw|raw",
+          "food:rice|boiled|cooked"
+        ]
+      },
+      "expected": {
+        "status": "ok",
+        "dishes": [
+          {
+            "name": "Velouté de carottes",
+            "servings": 2,
+            "favourite": false,
+            "alreadyHere": false,
+            "ingredients": [
+              {
+                "ingredientId": "carrot",
+                "label": "Carotte",
+                "quantity": 300,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              },
+              {
+                "ingredientId": "potato",
+                "label": "Pomme de terre",
+                "quantity": 200,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              }
+            ]
+          }
+        ],
+        "favourites": []
+      }
+    },
+    {
+      "id": "unknown-id-falls-back-to-label",
+      "why": "An ingredientId the catalogue no longer knows is dropped and the food is looked up by its label, flagged \"à vérifier\": nothing is guessed silently.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "ingredientId": "carrot_v1",
+                  "label": "Carotte",
+                  "quantity": 300,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "ok",
+        "dishes": [
+          {
+            "name": "Soupe du soir",
+            "servings": 2,
+            "favourite": false,
+            "alreadyHere": false,
+            "ingredients": [
+              {
+                "label": "Carotte",
+                "quantity": 300,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw",
+                "resolution": "label-fallback"
+              }
+            ]
+          }
+        ],
+        "favourites": []
+      }
+    },
+    {
+      "id": "unknown-id-without-label-is-unresolved",
+      "why": "An unknown ingredientId with no label has nothing to search with: the food is kept by its id and flagged, and the API will report it unavailable.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "ingredientId": "carrot_v1",
+                  "quantity": 300,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "ok",
+        "dishes": [
+          {
+            "name": "Soupe du soir",
+            "servings": 2,
+            "favourite": false,
+            "alreadyHere": false,
+            "ingredients": [
+              {
+                "ingredientId": "carrot_v1",
+                "quantity": 300,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw",
+                "resolution": "unresolved"
+              }
+            ]
+          }
+        ],
+        "favourites": []
+      }
+    },
+    {
+      "id": "known-id-without-label-takes-the-catalogue-name",
+      "why": "A food given only by a known ingredientId gets its name from the catalogue, because both apps store a label on every food.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "ingredientId": "carrot",
+                  "quantity": 300,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "ok",
+        "dishes": [
+          {
+            "name": "Soupe du soir",
+            "servings": 2,
+            "favourite": false,
+            "alreadyHere": false,
+            "ingredients": [
+              {
+                "ingredientId": "carrot",
+                "label": "carotte",
+                "quantity": 300,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              }
+            ]
+          }
+        ],
+        "favourites": []
+      }
+    },
+    {
+      "id": "known-id-keeps-the-file-label",
+      "why": "When the file has both, the label as the person saw it (\"Carottes du jardin\") is kept, not replaced by the catalogue name.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "ingredientId": "carrot",
+                  "label": "Carottes du jardin",
+                  "quantity": 300,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "ok",
+        "dishes": [
+          {
+            "name": "Soupe du soir",
+            "servings": 2,
+            "favourite": false,
+            "alreadyHere": false,
+            "ingredients": [
+              {
+                "ingredientId": "carrot",
+                "label": "Carottes du jardin",
+                "quantity": 300,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              }
+            ]
+          }
+        ],
+        "favourites": []
+      }
+    },
+    {
+      "id": "label-only-is-not-flagged",
+      "why": "A food the sending phone stored by name only (no id) is imported the same way and is not flagged: POST /nutrition reads the name, as it did there.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "label": "Jus de citron",
+                  "quantity": 30,
+                  "unit": "ml",
+                  "cookingMethod": "raw",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "ok",
+        "dishes": [
+          {
+            "name": "Soupe du soir",
+            "servings": 2,
+            "favourite": false,
+            "alreadyHere": false,
+            "ingredients": [
+              {
+                "label": "Jus de citron",
+                "quantity": 30,
+                "unit": "ml",
+                "cookingMethod": "raw",
+                "measuredState": "raw",
+                "resolution": "label"
+              }
+            ]
+          }
+        ],
+        "favourites": []
+      }
+    },
+    {
+      "id": "favourite-without-id-has-no-key",
+      "why": "A favourite known by its label only has no pin key (\"food:<id>|…\" needs an id), so it is never reported as already a favourite.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [],
+          "favourites": [
+            {
+              "label": "Pain aux céréales",
+              "quantity": 40,
+              "unit": "g",
+              "cookingMethod": "raw",
+              "measuredState": "raw"
+            }
+          ]
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [
+          {
+            "name": "Salade niçoise",
+            "ingredients": [
+              {
+                "ingredientId": "tuna",
+                "label": "Thon",
+                "quantity": 100,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "egg",
+                "label": "Œuf",
+                "quantity": 58,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "cooked"
+              },
+              {
+                "ingredientId": "tomato",
+                "label": "Tomate",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": null,
+                "label": "Olives noires",
+                "quantity": 20,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "olive_oil",
+                "label": "Huile d’olive",
+                "quantity": 10,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          },
+          {
+            "name": "Porridge du matin",
+            "ingredients": [
+              {
+                "ingredientId": "rolled_oat",
+                "label": "Flocons d’avoine",
+                "quantity": 50,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "semi_skimmed_milk",
+                "label": "Lait demi-écrémé",
+                "quantity": 200,
+                "unit": "ml",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "banana",
+                "label": "Banane",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          },
+          {
+            "name": "Poulet, riz, brocoli",
+            "ingredients": [
+              {
+                "ingredientId": "chicken_breast",
+                "label": "Blanc de poulet",
+                "quantity": 150,
+                "unit": "g",
+                "cookingMethod": "grilled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "rice",
+                "label": "Riz",
+                "quantity": 180,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "cooked"
+              },
+              {
+                "ingredientId": "broccoli",
+                "label": "Brocoli",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "steamed",
+                "measuredState": "cooked"
+              }
+            ]
+          },
+          {
+            "name": "Soupe du soir",
+            "ingredients": [
+              {
+                "ingredientId": "carrot",
+                "label": "Carotte",
+                "quantity": 300,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "potato",
+                "label": "Pomme de terre",
+                "quantity": 200,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              }
+            ]
+          }
+        ],
+        "existingFavouriteKeys": [
+          "food:plain_yogurt|raw|raw",
+          "food:rice|boiled|cooked"
+        ]
+      },
+      "expected": {
+        "status": "ok",
+        "dishes": [],
+        "favourites": [
+          {
+            "label": "Pain aux céréales",
+            "quantity": 40,
+            "unit": "g",
+            "cookingMethod": "raw",
+            "measuredState": "raw",
+            "resolution": "label",
+            "key": null,
+            "alreadyHere": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "favourite-key-includes-cooking-and-state",
+      "why": "Rice boiled and weighed cooked is already pinned on the receiver; the key carries cooking and state, as the apps build it today.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [],
+          "favourites": [
+            {
+              "ingredientId": "rice",
+              "label": "Riz",
+              "quantity": 180,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "cooked"
+            },
+            {
+              "ingredientId": "rice",
+              "label": "Riz",
+              "quantity": 60,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "raw"
+            }
+          ]
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [
+          {
+            "name": "Salade niçoise",
+            "ingredients": [
+              {
+                "ingredientId": "tuna",
+                "label": "Thon",
+                "quantity": 100,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "egg",
+                "label": "Œuf",
+                "quantity": 58,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "cooked"
+              },
+              {
+                "ingredientId": "tomato",
+                "label": "Tomate",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": null,
+                "label": "Olives noires",
+                "quantity": 20,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "olive_oil",
+                "label": "Huile d’olive",
+                "quantity": 10,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          },
+          {
+            "name": "Porridge du matin",
+            "ingredients": [
+              {
+                "ingredientId": "rolled_oat",
+                "label": "Flocons d’avoine",
+                "quantity": 50,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "semi_skimmed_milk",
+                "label": "Lait demi-écrémé",
+                "quantity": 200,
+                "unit": "ml",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "banana",
+                "label": "Banane",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          },
+          {
+            "name": "Poulet, riz, brocoli",
+            "ingredients": [
+              {
+                "ingredientId": "chicken_breast",
+                "label": "Blanc de poulet",
+                "quantity": 150,
+                "unit": "g",
+                "cookingMethod": "grilled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "rice",
+                "label": "Riz",
+                "quantity": 180,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "cooked"
+              },
+              {
+                "ingredientId": "broccoli",
+                "label": "Brocoli",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "steamed",
+                "measuredState": "cooked"
+              }
+            ]
+          },
+          {
+            "name": "Soupe du soir",
+            "ingredients": [
+              {
+                "ingredientId": "carrot",
+                "label": "Carotte",
+                "quantity": 300,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "potato",
+                "label": "Pomme de terre",
+                "quantity": 200,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              }
+            ]
+          }
+        ],
+        "existingFavouriteKeys": [
+          "food:plain_yogurt|raw|raw",
+          "food:rice|boiled|cooked"
+        ]
+      },
+      "expected": {
+        "status": "ok",
+        "dishes": [],
+        "favourites": [
+          {
+            "ingredientId": "rice",
+            "label": "Riz",
+            "quantity": 180,
+            "unit": "g",
+            "cookingMethod": "boiled",
+            "measuredState": "cooked",
+            "resolution": "catalogue",
+            "key": "food:rice|boiled|cooked",
+            "alreadyHere": true
+          },
+          {
+            "ingredientId": "rice",
+            "label": "Riz",
+            "quantity": 60,
+            "unit": "g",
+            "cookingMethod": "boiled",
+            "measuredState": "raw",
+            "resolution": "catalogue",
+            "key": "food:rice|boiled|raw",
+            "alreadyHere": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "duplicate-ignores-case-and-food-order",
+      "why": "The porridge renamed in lower case, its foods listed in another order and its servings changed, is still \"Déjà dans vos plats\".",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "porridge du matin",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "ingredientId": "banana",
+                  "label": "Banane",
+                  "quantity": 120,
+                  "unit": "g",
+                  "cookingMethod": "raw",
+                  "measuredState": "raw"
+                },
+                {
+                  "ingredientId": "semi_skimmed_milk",
+                  "label": "Lait demi-écrémé",
+                  "quantity": 200,
+                  "unit": "ml",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                },
+                {
+                  "ingredientId": "rolled_oat",
+                  "label": "Flocons d’avoine",
+                  "quantity": 50,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [
+          {
+            "name": "Salade niçoise",
+            "ingredients": [
+              {
+                "ingredientId": "tuna",
+                "label": "Thon",
+                "quantity": 100,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "egg",
+                "label": "Œuf",
+                "quantity": 58,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "cooked"
+              },
+              {
+                "ingredientId": "tomato",
+                "label": "Tomate",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": null,
+                "label": "Olives noires",
+                "quantity": 20,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "olive_oil",
+                "label": "Huile d’olive",
+                "quantity": 10,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          },
+          {
+            "name": "Porridge du matin",
+            "ingredients": [
+              {
+                "ingredientId": "rolled_oat",
+                "label": "Flocons d’avoine",
+                "quantity": 50,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "semi_skimmed_milk",
+                "label": "Lait demi-écrémé",
+                "quantity": 200,
+                "unit": "ml",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "banana",
+                "label": "Banane",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          },
+          {
+            "name": "Poulet, riz, brocoli",
+            "ingredients": [
+              {
+                "ingredientId": "chicken_breast",
+                "label": "Blanc de poulet",
+                "quantity": 150,
+                "unit": "g",
+                "cookingMethod": "grilled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "rice",
+                "label": "Riz",
+                "quantity": 180,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "cooked"
+              },
+              {
+                "ingredientId": "broccoli",
+                "label": "Brocoli",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "steamed",
+                "measuredState": "cooked"
+              }
+            ]
+          },
+          {
+            "name": "Soupe du soir",
+            "ingredients": [
+              {
+                "ingredientId": "carrot",
+                "label": "Carotte",
+                "quantity": 300,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "potato",
+                "label": "Pomme de terre",
+                "quantity": 200,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              }
+            ]
+          }
+        ],
+        "existingFavouriteKeys": [
+          "food:plain_yogurt|raw|raw",
+          "food:rice|boiled|cooked"
+        ]
+      },
+      "expected": {
+        "status": "ok",
+        "dishes": [
+          {
+            "name": "porridge du matin",
+            "servings": 2,
+            "favourite": false,
+            "alreadyHere": true,
+            "ingredients": [
+              {
+                "ingredientId": "banana",
+                "label": "Banane",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              },
+              {
+                "ingredientId": "semi_skimmed_milk",
+                "label": "Lait demi-écrémé",
+                "quantity": 200,
+                "unit": "ml",
+                "cookingMethod": "boiled",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              },
+              {
+                "ingredientId": "rolled_oat",
+                "label": "Flocons d’avoine",
+                "quantity": 50,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              }
+            ]
+          }
+        ],
+        "favourites": []
+      }
+    },
+    {
+      "id": "same-name-other-quantity-is-new",
+      "why": "A porridge with 60 g of oats instead of 50 g is another dish: it starts ticked and is imported beside the one on the phone.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "Porridge du matin",
+              "servings": 1,
+              "ingredients": [
+                {
+                  "ingredientId": "rolled_oat",
+                  "label": "Flocons d’avoine",
+                  "quantity": 60,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                },
+                {
+                  "ingredientId": "semi_skimmed_milk",
+                  "label": "Lait demi-écrémé",
+                  "quantity": 200,
+                  "unit": "ml",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                },
+                {
+                  "ingredientId": "banana",
+                  "label": "Banane",
+                  "quantity": 120,
+                  "unit": "g",
+                  "cookingMethod": "raw",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [
+          {
+            "name": "Salade niçoise",
+            "ingredients": [
+              {
+                "ingredientId": "tuna",
+                "label": "Thon",
+                "quantity": 100,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "egg",
+                "label": "Œuf",
+                "quantity": 58,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "cooked"
+              },
+              {
+                "ingredientId": "tomato",
+                "label": "Tomate",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": null,
+                "label": "Olives noires",
+                "quantity": 20,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "olive_oil",
+                "label": "Huile d’olive",
+                "quantity": 10,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          },
+          {
+            "name": "Porridge du matin",
+            "ingredients": [
+              {
+                "ingredientId": "rolled_oat",
+                "label": "Flocons d’avoine",
+                "quantity": 50,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "semi_skimmed_milk",
+                "label": "Lait demi-écrémé",
+                "quantity": 200,
+                "unit": "ml",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "banana",
+                "label": "Banane",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          },
+          {
+            "name": "Poulet, riz, brocoli",
+            "ingredients": [
+              {
+                "ingredientId": "chicken_breast",
+                "label": "Blanc de poulet",
+                "quantity": 150,
+                "unit": "g",
+                "cookingMethod": "grilled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "rice",
+                "label": "Riz",
+                "quantity": 180,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "cooked"
+              },
+              {
+                "ingredientId": "broccoli",
+                "label": "Brocoli",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "steamed",
+                "measuredState": "cooked"
+              }
+            ]
+          },
+          {
+            "name": "Soupe du soir",
+            "ingredients": [
+              {
+                "ingredientId": "carrot",
+                "label": "Carotte",
+                "quantity": 300,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "potato",
+                "label": "Pomme de terre",
+                "quantity": 200,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              }
+            ]
+          }
+        ],
+        "existingFavouriteKeys": [
+          "food:plain_yogurt|raw|raw",
+          "food:rice|boiled|cooked"
+        ]
+      },
+      "expected": {
+        "status": "ok",
+        "dishes": [
+          {
+            "name": "Porridge du matin",
+            "servings": 1,
+            "favourite": false,
+            "alreadyHere": false,
+            "ingredients": [
+              {
+                "ingredientId": "rolled_oat",
+                "label": "Flocons d’avoine",
+                "quantity": 60,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              },
+              {
+                "ingredientId": "semi_skimmed_milk",
+                "label": "Lait demi-écrémé",
+                "quantity": 200,
+                "unit": "ml",
+                "cookingMethod": "boiled",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              },
+              {
+                "ingredientId": "banana",
+                "label": "Banane",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              }
+            ]
+          }
+        ],
+        "favourites": []
+      }
+    },
+    {
+      "id": "byte-order-mark-is-skipped",
+      "why": "Some editors save UTF-8 with a leading byte order mark; it is not part of the JSON, so the file reads as if it were absent.",
+      "input": {
+        "text": "﻿{\n  \"format\": \"pocket-nutrition/dishes\",\n  \"version\": 1,\n  \"exportedAt\": \"2026-12-02T18:40:00Z\",\n  \"dishes\": [\n    {\n      \"name\": \"Soupe du soir\",\n      \"servings\": 2,\n      \"ingredients\": [\n        {\n          \"ingredientId\": \"carrot\",\n          \"label\": \"Carotte\",\n          \"quantity\": 300,\n          \"unit\": \"g\",\n          \"cookingMethod\": \"boiled\",\n          \"measuredState\": \"raw\"\n        }\n      ]\n    }\n  ],\n  \"favourites\": []\n}\n",
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "ok",
+        "dishes": [
+          {
+            "name": "Soupe du soir",
+            "servings": 2,
+            "favourite": false,
+            "alreadyHere": false,
+            "ingredients": [
+              {
+                "ingredientId": "carrot",
+                "label": "Carotte",
+                "quantity": 300,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              }
+            ]
+          }
+        ],
+        "favourites": []
+      }
+    },
+    {
+      "id": "null-optionals-are-absent",
+      "why": "A writer that prints null for an unset optional (exportedAt, favourite, ingredientId, favourites) is read as if the field were absent.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": null,
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 2,
+              "favourite": null,
+              "ingredients": [
+                {
+                  "ingredientId": null,
+                  "label": "Carotte",
+                  "quantity": 300,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": null
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "ok",
+        "dishes": [
+          {
+            "name": "Soupe du soir",
+            "servings": 2,
+            "favourite": false,
+            "alreadyHere": false,
+            "ingredients": [
+              {
+                "label": "Carotte",
+                "quantity": 300,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw",
+                "resolution": "label"
+              }
+            ]
+          }
+        ],
+        "favourites": []
+      }
+    },
+    {
+      "id": "missing-favourites-is-no-favourite",
+      "why": "favourites is optional: a file with dishes only imports them with no favourite, rather than being refused.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "ingredientId": "carrot",
+                  "label": "Carotte",
+                  "quantity": 300,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ]
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "ok",
+        "dishes": [
+          {
+            "name": "Soupe du soir",
+            "servings": 2,
+            "favourite": false,
+            "alreadyHere": false,
+            "ingredients": [
+              {
+                "ingredientId": "carrot",
+                "label": "Carotte",
+                "quantity": 300,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              }
+            ]
+          }
+        ],
+        "favourites": []
+      }
+    },
+    {
+      "id": "favourites-only-is-not-empty",
+      "why": "A file with no dish but one favourite food is worth importing: \"empty\" means no dish and no favourite at all.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [],
+          "favourites": [
+            {
+              "ingredientId": "apple",
+              "label": "Pomme",
+              "quantity": 150,
+              "unit": "g",
+              "cookingMethod": "raw",
+              "measuredState": "raw"
+            }
+          ]
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "ok",
+        "dishes": [],
+        "favourites": [
+          {
+            "ingredientId": "apple",
+            "label": "Pomme",
+            "quantity": 150,
+            "unit": "g",
+            "cookingMethod": "raw",
+            "measuredState": "raw",
+            "resolution": "catalogue",
+            "key": "food:apple|raw|raw",
+            "alreadyHere": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "favourite-star-is-read",
+      "why": "favourite: true on a dish is imported, so the app pins the new dish (\"dish:<its new id>\"); absent or false means not pinned.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "ingredientId": "carrot",
+                  "label": "Carotte",
+                  "quantity": 300,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                }
+              ],
+              "favourite": true
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "ok",
+        "dishes": [
+          {
+            "name": "Soupe du soir",
+            "servings": 2,
+            "favourite": true,
+            "alreadyHere": false,
+            "ingredients": [
+              {
+                "ingredientId": "carrot",
+                "label": "Carotte",
+                "quantity": 300,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              }
+            ]
+          }
+        ],
+        "favourites": []
+      }
+    },
+    {
+      "id": "name-is-trimmed",
+      "why": "Spaces around a dish name are dropped on import, as both apps already trim a name when a dish is saved.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "  Soupe du soir  ",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "ingredientId": "carrot",
+                  "label": "Carotte",
+                  "quantity": 300,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "ok",
+        "dishes": [
+          {
+            "name": "Soupe du soir",
+            "servings": 2,
+            "favourite": false,
+            "alreadyHere": false,
+            "ingredients": [
+              {
+                "ingredientId": "carrot",
+                "label": "Carotte",
+                "quantity": 300,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              }
+            ]
+          }
+        ],
+        "favourites": []
+      }
+    },
+    {
+      "id": "unknown-cooking-method-is-kept",
+      "why": "cookingMethod is an open vocabulary like the API's: \"smoked\", unknown today, is kept as written and left for POST /nutrition to read.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "ingredientId": "carrot",
+                  "label": "Carotte",
+                  "quantity": 300,
+                  "unit": "g",
+                  "cookingMethod": "smoked",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "ok",
+        "dishes": [
+          {
+            "name": "Soupe du soir",
+            "servings": 2,
+            "favourite": false,
+            "alreadyHere": false,
+            "ingredients": [
+              {
+                "ingredientId": "carrot",
+                "label": "Carotte",
+                "quantity": 300,
+                "unit": "g",
+                "cookingMethod": "smoked",
+                "measuredState": "raw",
+                "resolution": "catalogue"
+              }
+            ]
+          }
+        ],
+        "favourites": []
+      }
+    },
+    {
+      "id": "later-version-with-v1-shape-is-still-newer",
+      "why": "Version 3 is refused as newer even when its content would read as version 1: the version number decides, never a guess on the shape.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 3,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "ingredientId": "carrot",
+                  "label": "Carotte",
+                  "quantity": 300,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "newer-version"
+      }
+    },
+    {
+      "id": "format-is-checked-before-version",
+      "why": "A file of another format with version 2 is \"not a dishes file\", not \"from a newer app\": updating would not help.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/journal",
+          "version": 2,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "ingredientId": "carrot",
+                  "label": "Carotte",
+                  "quantity": 300,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "missing-version-is-invalid",
+      "why": "Without a version the reader cannot know which rules apply, so the file is refused rather than read as version 1.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "dishes": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "version-as-text-is-invalid",
+      "why": "version is a JSON integer: the string \"1\" is refused, so a lenient reader on one platform cannot accept what the other refuses.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": "1",
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "ingredientId": "carrot",
+                  "label": "Carotte",
+                  "quantity": 300,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "version-zero-is-invalid",
+      "why": "Versions start at 1; 0 is not an older format to read leniently but a broken file.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 0,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "ingredientId": "carrot",
+                  "label": "Carotte",
+                  "quantity": 300,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "fractional-version-is-invalid",
+      "why": "version 1.5 is neither version 1 nor a newer one: it is refused as unreadable, not as newer.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1.5,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "ingredientId": "carrot",
+                  "label": "Carotte",
+                  "quantity": 300,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "top-level-array-is-invalid",
+      "why": "A bare list of dishes, without the format and version envelope, is not a dishes file.",
+      "input": {
+        "text": "[\n  {\n    \"name\": \"Soupe du soir\",\n    \"servings\": 2,\n    \"ingredients\": []\n  }\n]\n",
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "missing-dishes-is-invalid",
+      "why": "dishes is required (an empty list is allowed): a file without it is refused rather than read as empty.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "favourites": [
+            {
+              "ingredientId": "apple",
+              "label": "Pomme",
+              "quantity": 150,
+              "unit": "g",
+              "cookingMethod": "raw",
+              "measuredState": "raw"
+            }
+          ]
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "exported-at-must-be-text",
+      "why": "exportedAt is informative and ignored on import, but a number there means the file was not written by an app: refused.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": 1764700800,
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "ingredientId": "carrot",
+                  "label": "Carotte",
+                  "quantity": 300,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "one-bad-dish-refuses-the-file",
+      "why": "A file is imported whole or not at all: one dish without servings refuses the file instead of silently importing the others.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "ingredientId": "carrot",
+                  "label": "Carotte",
+                  "quantity": 300,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                }
+              ]
+            },
+            {
+              "name": "Taboulé",
+              "ingredients": [
+                {
+                  "ingredientId": "bulgur",
+                  "label": "Boulghour",
+                  "quantity": 120,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                },
+                {
+                  "ingredientId": "tomato",
+                  "label": "Tomate",
+                  "quantity": 200,
+                  "unit": "g",
+                  "cookingMethod": "raw",
+                  "measuredState": "raw"
+                },
+                {
+                  "ingredientId": "cucumber",
+                  "label": "Concombre",
+                  "quantity": 150,
+                  "unit": "g",
+                  "cookingMethod": "raw",
+                  "measuredState": "raw"
+                },
+                {
+                  "label": "Jus de citron",
+                  "quantity": 30,
+                  "unit": "ml",
+                  "cookingMethod": "raw",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "dish-without-food-is-invalid",
+      "why": "A dish needs at least one food; exporters leave empty dishes out, so an empty one means the file was edited by hand.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 2,
+              "ingredients": []
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "blank-name-is-invalid",
+      "why": "A dish name of spaces only would show as an empty row in Mes plats, so the file is refused.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "   ",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "ingredientId": "carrot",
+                  "label": "Carotte",
+                  "quantity": 300,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "zero-servings-is-invalid",
+      "why": "servings is the number of portions the quantities make; 0 would divide by zero in kcal per portion.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 0,
+              "ingredients": [
+                {
+                  "ingredientId": "carrot",
+                  "label": "Carotte",
+                  "quantity": 300,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "fractional-servings-is-invalid",
+      "why": "servings is a whole number on both apps (Int); 1.5 cannot be stored, so it is refused rather than rounded.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 1.5,
+              "ingredients": [
+                {
+                  "ingredientId": "carrot",
+                  "label": "Carotte",
+                  "quantity": 300,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "favourite-as-text-is-invalid",
+      "why": "favourite is a JSON boolean: \"true\" in quotes is refused, so both platforms agree on what is a favourite.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "ingredientId": "carrot",
+                  "label": "Carotte",
+                  "quantity": 300,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                }
+              ],
+              "favourite": "true"
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "zero-quantity-is-invalid",
+      "why": "A food of 0 g adds nothing and would make portion ratios divide by zero: quantity must be above 0.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "ingredientId": "carrot",
+                  "label": "Carotte",
+                  "quantity": 0,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "negative-quantity-is-invalid",
+      "why": "A negative weight is never written by an app; it would subtract calories from the dish.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "ingredientId": "carrot",
+                  "label": "Carotte",
+                  "quantity": -300,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "item-unit-is-invalid",
+      "why": "Meal items store \"g\" or \"ml\" only; \"item\" exists in the API request but no dish holds it, so the file cannot be from an app.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "ingredientId": "egg",
+                  "label": "Œuf",
+                  "quantity": 2,
+                  "unit": "item",
+                  "cookingMethod": "boiled",
+                  "measuredState": "cooked"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "unknown-measured-state-is-invalid",
+      "why": "measuredState decides whether quantity is a raw or cooked weight; \"frozen\" has no meaning, and guessing would skew every figure by the yield.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "ingredientId": "carrot",
+                  "label": "Carotte",
+                  "quantity": 300,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "frozen"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "capitalised-cooking-method-is-invalid",
+      "why": "Cooking methods are lower-case words (\"boiled\"); \"Boiled\" is refused rather than lower-cased, so no reader normalises differently.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "ingredientId": "carrot",
+                  "label": "Carotte",
+                  "quantity": 300,
+                  "unit": "g",
+                  "cookingMethod": "Boiled",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "empty-ingredient-id-is-invalid",
+      "why": "An empty ingredientId is not \"no id\": it is refused, so a reader cannot treat \"\" as a catalogue slug.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "ingredientId": "",
+                  "label": "Carotte",
+                  "quantity": 300,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "invalid"
+      }
+    },
+    {
+      "id": "bad-favourite-refuses-the-file",
+      "why": "Favourite foods follow the same rules as a dish's foods: one without quantity refuses the file.",
+      "input": {
+        "file": {
+          "format": "pocket-nutrition/dishes",
+          "version": 1,
+          "exportedAt": "2026-12-02T18:40:00Z",
+          "dishes": [
+            {
+              "name": "Soupe du soir",
+              "servings": 2,
+              "ingredients": [
+                {
+                  "ingredientId": "carrot",
+                  "label": "Carotte",
+                  "quantity": 300,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": [
+            {
+              "ingredientId": "apple",
+              "label": "Pomme",
+              "unit": "g",
+              "cookingMethod": "raw",
+              "measuredState": "raw"
+            }
+          ]
+        },
+        "catalogue": {
+          "kidney_bean": "haricot rouge",
+          "canned_tomato": "tomate en conserve",
+          "onion": "oignon",
+          "red_bell_pepper": "Poivron rouge",
+          "sweet_corn": "maïs doux",
+          "olive_oil": "huile d'olive",
+          "bulgur": "boulghour",
+          "tomato": "tomate",
+          "cucumber": "concombre",
+          "rolled_oat": "flocon d'avoine",
+          "semi_skimmed_milk": "lait demi-écrémé",
+          "banana": "banane",
+          "plain_yogurt": "yaourt nature",
+          "apple": "pomme",
+          "almond": "amande",
+          "egg": "œuf",
+          "carrot": "carotte",
+          "potato": "pomme de terre",
+          "tuna": "thon",
+          "rice": "riz"
+        },
+        "existingDishes": [],
+        "existingFavouriteKeys": []
+      },
+      "expected": {
+        "status": "refused",
+        "reason": "invalid"
+      }
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "suite": "day-slot-totals",
+  "description": "Sums of saved meals per slot and for the day (Aujourd'hui slot rows, Journal slot headers and day line). Output: slots, always the four in the order breakfast, lunch, snack, dinner, and day. Each figure is round-half-up of its own unrounded sum, whole kcal and whole grams, summed in input order; the day is NOT the sum of the rounded slots and may differ from it by one. meals counts the meals summed: a slot with 0 meals shows \"Pas encore noté\", never \"0 kcal\". Inputs are each meal's saved totals, which every meal has.",
+  "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
+  "cases": [
+    {
+      "id": "the-reference-wednesday",
+      "why": "The mockups' day: breakfast 382, lunch 583, snack 250, dinner not logged, day 1 215 kcal with whole-gram P/G/L.",
+      "input": {
+        "meals": [
+          {
+            "slot": "breakfast",
+            "energyKcal": 382.2,
+            "proteinG": 14.2,
+            "carbohydratesG": 63.4,
+            "fatG": 7.1
+          },
+          {
+            "slot": "lunch",
+            "energyKcal": 583.4,
+            "proteinG": 37.3,
+            "carbohydratesG": 78.2,
+            "fatG": 14.4
+          },
+          {
+            "slot": "snack",
+            "energyKcal": 249.6,
+            "proteinG": 10.6,
+            "carbohydratesG": 14.5,
+            "fatG": 14.6
+          }
+        ]
+      },
+      "expected": {
+        "slots": [
+          {
+            "slot": "breakfast",
+            "meals": 1,
+            "energyKcal": 382,
+            "proteinG": 14,
+            "carbohydratesG": 63,
+            "fatG": 7
+          },
+          {
+            "slot": "lunch",
+            "meals": 1,
+            "energyKcal": 583,
+            "proteinG": 37,
+            "carbohydratesG": 78,
+            "fatG": 14
+          },
+          {
+            "slot": "snack",
+            "meals": 1,
+            "energyKcal": 250,
+            "proteinG": 11,
+            "carbohydratesG": 15,
+            "fatG": 15
+          },
+          {
+            "slot": "dinner",
+            "meals": 0,
+            "energyKcal": 0,
+            "proteinG": 0,
+            "carbohydratesG": 0,
+            "fatG": 0
+          }
+        ],
+        "day": {
+          "meals": 3,
+          "energyKcal": 1215,
+          "proteinG": 62,
+          "carbohydratesG": 156,
+          "fatG": 36
+        }
+      }
+    },
+    {
+      "id": "two-meals-in-one-slot-merge",
+      "why": "Two snacks logged at different times sum under one En-cas row: the slot is the unit on screen, not the meal.",
+      "input": {
+        "meals": [
+          {
+            "slot": "snack",
+            "energyKcal": 120,
+            "proteinG": 3,
+            "carbohydratesG": 20,
+            "fatG": 2
+          },
+          {
+            "slot": "snack",
+            "energyKcal": 95,
+            "proteinG": 1,
+            "carbohydratesG": 12,
+            "fatG": 5
+          }
+        ]
+      },
+      "expected": {
+        "slots": [
+          {
+            "slot": "breakfast",
+            "meals": 0,
+            "energyKcal": 0,
+            "proteinG": 0,
+            "carbohydratesG": 0,
+            "fatG": 0
+          },
+          {
+            "slot": "lunch",
+            "meals": 0,
+            "energyKcal": 0,
+            "proteinG": 0,
+            "carbohydratesG": 0,
+            "fatG": 0
+          },
+          {
+            "slot": "snack",
+            "meals": 2,
+            "energyKcal": 215,
+            "proteinG": 4,
+            "carbohydratesG": 32,
+            "fatG": 7
+          },
+          {
+            "slot": "dinner",
+            "meals": 0,
+            "energyKcal": 0,
+            "proteinG": 0,
+            "carbohydratesG": 0,
+            "fatG": 0
+          }
+        ],
+        "day": {
+          "meals": 2,
+          "energyKcal": 215,
+          "proteinG": 4,
+          "carbohydratesG": 32,
+          "fatG": 7
+        }
+      }
+    },
+    {
+      "id": "day-rounds-once-from-the-raw-sum",
+      "why": "Three slots of 100,4 kcal show 100 each, yet the day is 301 (301,2 rounded once), not 300: rounding happens once, at the end.",
+      "input": {
+        "meals": [
+          {
+            "slot": "breakfast",
+            "energyKcal": 100.4,
+            "proteinG": 1,
+            "carbohydratesG": 1,
+            "fatG": 1
+          },
+          {
+            "slot": "lunch",
+            "energyKcal": 100.4,
+            "proteinG": 1,
+            "carbohydratesG": 1,
+            "fatG": 1
+          },
+          {
+            "slot": "dinner",
+            "energyKcal": 100.4,
+            "proteinG": 1,
+            "carbohydratesG": 1,
+            "fatG": 1
+          }
+        ]
+      },
+      "expected": {
+        "slots": [
+          {
+            "slot": "breakfast",
+            "meals": 1,
+            "energyKcal": 100,
+            "proteinG": 1,
+            "carbohydratesG": 1,
+            "fatG": 1
+          },
+          {
+            "slot": "lunch",
+            "meals": 1,
+            "energyKcal": 100,
+            "proteinG": 1,
+            "carbohydratesG": 1,
+            "fatG": 1
+          },
+          {
+            "slot": "snack",
+            "meals": 0,
+            "energyKcal": 0,
+            "proteinG": 0,
+            "carbohydratesG": 0,
+            "fatG": 0
+          },
+          {
+            "slot": "dinner",
+            "meals": 1,
+            "energyKcal": 100,
+            "proteinG": 1,
+            "carbohydratesG": 1,
+            "fatG": 1
+          }
+        ],
+        "day": {
+          "meals": 3,
+          "energyKcal": 301,
+          "proteinG": 3,
+          "carbohydratesG": 3,
+          "fatG": 3
+        }
+      }
+    },
+    {
+      "id": "half-up-tie-on-a-slot",
+      "why": "120,5 kcal and 2,5 g are exact binary ties: half-up gives 121 kcal and 3 g, where kotlin.math.round would print 120 and 2.",
+      "input": {
+        "meals": [
+          {
+            "slot": "lunch",
+            "energyKcal": 120.5,
+            "proteinG": 2.5,
+            "carbohydratesG": 0.5,
+            "fatG": 1.5
+          }
+        ]
+      },
+      "expected": {
+        "slots": [
+          {
+            "slot": "breakfast",
+            "meals": 0,
+            "energyKcal": 0,
+            "proteinG": 0,
+            "carbohydratesG": 0,
+            "fatG": 0
+          },
+          {
+            "slot": "lunch",
+            "meals": 1,
+            "energyKcal": 121,
+            "proteinG": 3,
+            "carbohydratesG": 1,
+            "fatG": 2
+          },
+          {
+            "slot": "snack",
+            "meals": 0,
+            "energyKcal": 0,
+            "proteinG": 0,
+            "carbohydratesG": 0,
+            "fatG": 0
+          },
+          {
+            "slot": "dinner",
+            "meals": 0,
+            "energyKcal": 0,
+            "proteinG": 0,
+            "carbohydratesG": 0,
+            "fatG": 0
+          }
+        ],
+        "day": {
+          "meals": 1,
+          "energyKcal": 121,
+          "proteinG": 3,
+          "carbohydratesG": 1,
+          "fatG": 2
+        }
+      }
+    },
+    {
+      "id": "slot-order-is-fixed",
+      "why": "A dinner saved before a breakfast still lists breakfast, lunch, snack, dinner: the order is the day's, not the input's.",
+      "input": {
+        "meals": [
+          {
+            "slot": "dinner",
+            "energyKcal": 600,
+            "proteinG": 30,
+            "carbohydratesG": 60,
+            "fatG": 20
+          },
+          {
+            "slot": "breakfast",
+            "energyKcal": 300,
+            "proteinG": 10,
+            "carbohydratesG": 40,
+            "fatG": 8
+          }
+        ]
+      },
+      "expected": {
+        "slots": [
+          {
+            "slot": "breakfast",
+            "meals": 1,
+            "energyKcal": 300,
+            "proteinG": 10,
+            "carbohydratesG": 40,
+            "fatG": 8
+          },
+          {
+            "slot": "lunch",
+            "meals": 0,
+            "energyKcal": 0,
+            "proteinG": 0,
+            "carbohydratesG": 0,
+            "fatG": 0
+          },
+          {
+            "slot": "snack",
+            "meals": 0,
+            "energyKcal": 0,
+            "proteinG": 0,
+            "carbohydratesG": 0,
+            "fatG": 0
+          },
+          {
+            "slot": "dinner",
+            "meals": 1,
+            "energyKcal": 600,
+            "proteinG": 30,
+            "carbohydratesG": 60,
+            "fatG": 20
+          }
+        ],
+        "day": {
+          "meals": 2,
+          "energyKcal": 900,
+          "proteinG": 40,
+          "carbohydratesG": 100,
+          "fatG": 28
+        }
+      }
+    },
+    {
+      "id": "empty-day",
+      "why": "A day with no meal still has four slot rows, each with 0 meals (\"Pas encore noté\"), and a day sum of zeros.",
+      "input": {
+        "meals": []
+      },
+      "expected": {
+        "slots": [
+          {
+            "slot": "breakfast",
+            "meals": 0,
+            "energyKcal": 0,
+            "proteinG": 0,
+            "carbohydratesG": 0,
+            "fatG": 0
+          },
+          {
+            "slot": "lunch",
+            "meals": 0,
+            "energyKcal": 0,
+            "proteinG": 0,
+            "carbohydratesG": 0,
+            "fatG": 0
+          },
+          {
+            "slot": "snack",
+            "meals": 0,
+            "energyKcal": 0,
+            "proteinG": 0,
+            "carbohydratesG": 0,
+            "fatG": 0
+          },
+          {
+            "slot": "dinner",
+            "meals": 0,
+            "energyKcal": 0,
+            "proteinG": 0,
+            "carbohydratesG": 0,
+            "fatG": 0
+          }
+        ],
+        "day": {
+          "meals": 0,
+          "energyKcal": 0,
+          "proteinG": 0,
+          "carbohydratesG": 0,
+          "fatG": 0
+        }
+      }
+    }
+  ]
+}

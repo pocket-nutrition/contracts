@@ -20,7 +20,7 @@ object PnColor {
     val SurfacePaper = Color(0xFFFAF7F0)
     /** Secondary surface: badge backgrounds, progress track, .card-cream. */
     val SurfaceCream = Color(0xFFF1EAD9)
-    /** Raised card surface. Pure white, deliberately brighter than paper so a card lifts off the background without needing a shadow. */
+    /** Raised card surface (--surface). Pure white, deliberately brighter than paper so a card lifts off the background without needing a shadow. */
     val SurfaceCard = Color(0xFFFFFFFF)
     /** Dark surface (.card-dark, .btn-primary fill). Same value as color.brand.leafDeep, kept separate because this is a surface role rather than a brand accent. */
     val SurfaceInverse = Color(0xFF1F3D29)
@@ -55,18 +55,28 @@ object PnColor {
     val HueGoldSoft = Color(0xFFF2E9D0)
     val HuePlum = Color(0xFF7A4A66)
     val HuePlumSoft = Color(0xFFECDFE7)
-    /** On status.okSoft (.badge-ok). Reuses brand.leafDeep. */
+    /** --on-ok. On status.okSoft (.badge-ok). Reuses brand.leafDeep. */
     val OnSoftOk = Color(0xFF1F3D29)
-    /** On status.warnSoft (.badge-warn, .badge-outline). */
+    /** --on-warn. On status.warnSoft (.badge-warn, .badge-outline) and on brand.carrotSoft (.badge-carrot). */
     val OnSoftWarn = Color(0xFF7A5116)
-    /** On status.badSoft (.badge-bad). */
+    /** --on-bad. On status.badSoft (.badge-bad). */
     val OnSoftBad = Color(0xFF7C2C1F)
-    /** On hue.seaSoft (.badge-sea). */
+    /** --on-sea. On hue.seaSoft (.badge-sea). */
     val OnSoftSea = Color(0xFF274B58)
-    /** On hue.goldSoft (.badge-gold). */
+    /** --on-gold. On hue.goldSoft (.badge-gold). */
     val OnSoftGold = Color(0xFF6E5518)
-    /** On hue.plumSoft (.badge-plum). */
+    /** --on-plum. On hue.plumSoft (.badge-plum). */
     val OnSoftPlum = Color(0xFF55304A)
+    /** --leaf-wash. Table row hover. brand.leaf at 5 %. */
+    val WashLeaf = Color(0x0D3E7A4E)
+    /** --leaf-wash-strong. Hover fill of ghost buttons, page links and list items. brand.leaf at 8 %. */
+    val WashLeafStrong = Color(0x143E7A4E)
+    /** --leaf-glow. The glow around a focused input. brand.leaf at 18 %. */
+    val WashLeafGlow = Color(0x2E3E7A4E)
+    /** --paper-veil. Translucent paper under a sticky bar, paired with a backdrop blur. surface.paper at 90 %. */
+    val WashPaperVeil = Color(0xE6FAF7F0)
+    /** --scrim. Dims the page behind a dialog. ink.default at 45 %. */
+    val WashScrim = Color(0x731E2B22)
     val ChartSeries1 = Color(0xFF6366F1)
     val ChartSeries2 = Color(0xFF10B981)
     val ChartSeries3 = Color(0xFFF59E0B)
@@ -90,10 +100,12 @@ object PnRole {
     val ButtonGhostForeground = Color(0xFF1F3D29)
     /** color.brand.leafDeep */
     val ButtonGhostBorderColor = Color(0xFF1F3D29)
-    /** color.brand.leaf @ 0.08 */
+    /** color.wash.leafStrong */
     val ButtonGhostHoverBackground = Color(0x143E7A4E)
     /** color.brand.carrot */
     val ButtonAccentBackground = Color(0xFFE07A2F)
+    /** color.ink.default */
+    val ButtonAccentForeground = Color(0xFF1E2B22)
     /** color.surface.card */
     val CardDefaultBackground = Color(0xFFFFFFFF)
     /** color.ink.line */
@@ -138,6 +150,40 @@ object PnRole {
     val BadgeOutlineBorderColor = Color(0xFFC9862E)
     /** color.onSoft.warn */
     val BadgeOutlineForeground = Color(0xFF7A5116)
+    /** color.brand.carrotSoft */
+    val BadgeCarrotBackground = Color(0xFFF7E3CF)
+    /** color.onSoft.warn */
+    val BadgeCarrotForeground = Color(0xFF7A5116)
+    /** color.hue.goldSoft */
+    val BadgeSourceCiqualBackground = Color(0xFFF2E9D0)
+    /** color.onSoft.gold */
+    val BadgeSourceCiqualForeground = Color(0xFF6E5518)
+    /** color.hue.plumSoft */
+    val BadgeSourceMccanceBackground = Color(0xFFECDFE7)
+    /** color.onSoft.plum */
+    val BadgeSourceMccanceForeground = Color(0xFF55304A)
+    /** color.hue.seaSoft */
+    val BadgeSourceUsdaBackground = Color(0xFFDDE9EC)
+    /** color.onSoft.sea */
+    val BadgeSourceUsdaForeground = Color(0xFF274B58)
+    /** color.hue.sea */
+    val BadgeSourceUsdaFoundationBackground = Color(0xFF3D6A7A)
+    /** color.surface.card */
+    val BadgeSourceUsdaFoundationForeground = Color(0xFFFFFFFF)
+    /** color.surface.card */
+    val BadgeSourceUsdaSrBackground = Color(0xFFFFFFFF)
+    /** color.onSoft.sea */
+    val BadgeSourceUsdaSrForeground = Color(0xFF274B58)
+    /** color.hue.sea */
+    val BadgeSourceUsdaSrBorderColor = Color(0xFF3D6A7A)
+    /** color.brand.carrotSoft */
+    val BadgeSourceOffBackground = Color(0xFFF7E3CF)
+    /** color.onSoft.warn */
+    val BadgeSourceOffForeground = Color(0xFF7A5116)
+    /** color.wash.scrim */
+    val DialogScrim = Color(0x731E2B22)
+    /** color.surface.paper */
+    val DialogBackground = Color(0xFFFAF7F0)
     /** color.surface.card */
     val FilterPillIdleBackground = Color(0xFFFFFFFF)
     /** color.ink.soft */
@@ -162,7 +208,7 @@ object PnRole {
     val InputDefaultBorderColor = Color(0x241E2B22)
     /** color.brand.leaf */
     val InputFocusBorderColor = Color(0xFF3E7A4E)
-    /** color.brand.leaf @ 0.18 */
+    /** color.wash.leafGlow */
     val InputFocusRingColor = Color(0x2E3E7A4E)
     /** color.ink.default */
     val InputLabelForeground = Color(0xFF1E2B22)
@@ -174,7 +220,7 @@ object PnRole {
     val TableHeaderBorderBottomColor = Color(0x241E2B22)
     /** color.ink.line */
     val TableCellBorderBottomColor = Color(0x241E2B22)
-    /** color.brand.leaf @ 0.05 */
+    /** color.wash.leaf */
     val TableRowHoverBackground = Color(0x0D3E7A4E)
     /** color.surface.cream */
     val ProgressTrackBackground = Color(0xFFF1EAD9)
@@ -184,7 +230,7 @@ object PnRole {
     val ProgressSegmentWarnBackground = Color(0xFFE07A2F)
     /** color.status.bad */
     val ProgressSegmentBadBackground = Color(0xFFB0402F)
-    /** color.surface.paper @ 0.9 */
+    /** color.wash.paperVeil */
     val NavBackground = Color(0xE6FAF7F0)
     /** color.ink.line */
     val NavBorderBottomColor = Color(0x241E2B22)
@@ -206,14 +252,18 @@ object PnRole {
     val TypographyStatLabelForeground = Color(0xFF4A5A4E)
     /** focus.ringColor */
     val FocusRingColor = Color(0xFFE07A2F)
+    /** focus.bandColor */
+    val FocusRingBandColor = Color(0xFF1E2B22)
 }
 
 object PnRadius {
-    /** Cards and panels. */
+    /** --radius. Cards, panels and dialogs. */
     val Default: Dp = 18.dp
-    /** Inputs and selects. */
+    /** --radius-sm. Inputs and selects. */
     val Small: Dp = 10.dp
-    /** Buttons, badges, filter pills, progress track. A literal in the stylesheet rather than a :root variable; captured here because a port needs a real number, and 999px means 'fully rounded'. */
+    /** --radius-xs. Icon buttons, such as the "?" help button. */
+    val ExtraSmall: Dp = 6.dp
+    /** --radius-pill. Buttons, badges, filter pills, progress track. 999px means 'fully rounded'. */
     val Pill: Dp = 999.dp
 }
 
@@ -230,6 +280,9 @@ object PnFocus {
     val Ring = Color(0xFFE07A2F)
     val Width: Dp = 3.dp
     val Offset: Dp = 2.dp
+    /** Ink band inside the offset: it carries the contrast where the ring alone is under 3:1. */
+    val Band = Color(0xFF1E2B22)
+    val BandWidth: Dp = 2.dp
 }
 
 /** Platform-default families. The design ships no webfont, so there is nothing to bundle. */

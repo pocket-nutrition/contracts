@@ -1,6 +1,6 @@
 # Behavioural test vectors
 
-190 cases across 23 suites — `index.json` is the authority; this line is prose and can go stale.
+432 cases across 48 suites — `index.json` is the authority; this line is prose and can go stale.
 Most are generated from the sandbox's reference implementation and consumed by
 `pocket-nutrition-android` and `pocket-nutrition-ios`. Six suites (the `-en` siblings, plus two
 added cases in `deduplicate-suggestions`) are the exception — see below.
@@ -107,6 +107,20 @@ twice and only the final result is rounded.
 `french-number` is **not** a locale formatter. It is "stringify, then replace `.` with `,`". Platform
 formatters add thousands separators, drop leading zeros, and change behaviour between OS versions. Do
 not use `NumberFormat`, `String(format:)` or `DecimalFormat` here.
+
+`grouped-number` (contract 2.10.0, the meal-logging rework's day card and slot rows) is the one place
+that groups thousands, because the validated mockups print "1 215 / 2 100 kcal". It is the same
+string handling with one more step: group the integer part by three from 1000 up, with U+202F NARROW
+NO-BREAK SPACE in French and a comma in English. `french-number` and `english-number` stay ungrouped
+for the screens that already use them.
+
+### Shared dish file
+
+`dish-file`, `dish-file-duplicate`, `dish-file-export` and `dish-file-round-trip` (contract 2.11.0) pin the
+`.pndishes` file: see `../docs/dish-file.md`. Two things to know before porting. The checks run in a
+fixed order (JSON, `format`, `version`, then the shape), because the order decides the message; and a
+`dish-file` case gives the file either as `text` (exact bytes) or as `file` (a JSON value to serialise
+first). The `sample-` cases are the files in `../samples/dish-file/`, byte for byte.
 
 ### Weight semantics
 

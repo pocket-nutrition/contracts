@@ -1,0 +1,147 @@
+{
+  "suite": "kcal-figure",
+  "description": "The day's key kcal figure on Aujourd'hui (meal-logging rework, topics 1 and 1d). consumedKcal = round-half-up of the day's unrounded kcal; with no target (null or <= 0, targets off) kind is \"consumed\" and kcal is that figure. Otherwise targetKcal = round-half-up of the target, left = targetKcal - consumedKcal computed on those two WHOLE numbers (so \"885 restantes\" and \"1 215 / 2 100\" add up on screen); left >= 0 -> kind \"remaining\", kcal = left; left < 0 -> kind \"beyond\", kcal = -left (\"120 kcal au-delà\", ink, never red). kcal is never negative.",
+  "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
+  "cases": [
+    {
+      "id": "remaining-the-reference-wednesday",
+      "why": "The mockups' day: 1 215 kcal eaten against a 2 100 kcal target leaves 885, the figure in the ring.",
+      "input": {
+        "consumedKcal": 1215,
+        "targetKcal": 2100
+      },
+      "expected": {
+        "kind": "remaining",
+        "kcal": 885,
+        "consumedKcal": 1215,
+        "targetKcal": 2100
+      }
+    },
+    {
+      "id": "remaining-from-the-displayed-figures",
+      "why": "1 214,5 kcal shows as 1 215 (half-up), so 885 is left, not round(885,5) = 886: the remaining figure is the difference of the two numbers on screen, which must add up.",
+      "input": {
+        "consumedKcal": 1214.5,
+        "targetKcal": 2100
+      },
+      "expected": {
+        "kind": "remaining",
+        "kcal": 885,
+        "consumedKcal": 1215,
+        "targetKcal": 2100
+      }
+    },
+    {
+      "id": "target-rounded-to-whole-kcal",
+      "why": "A computed target of 2 099,6 kcal shows as 2 100 and the remaining figure is taken from that whole number.",
+      "input": {
+        "consumedKcal": 1000,
+        "targetKcal": 2099.6
+      },
+      "expected": {
+        "kind": "remaining",
+        "kcal": 1100,
+        "consumedKcal": 1000,
+        "targetKcal": 2100
+      }
+    },
+    {
+      "id": "exactly-on-target-is-zero-remaining",
+      "why": "Hitting the target exactly reads \"0 kcal restantes\", not \"0 kcal au-delà\": beyond starts at one kcal past the target.",
+      "input": {
+        "consumedKcal": 2100,
+        "targetKcal": 2100
+      },
+      "expected": {
+        "kind": "remaining",
+        "kcal": 0,
+        "consumedKcal": 2100,
+        "targetKcal": 2100
+      }
+    },
+    {
+      "id": "just-under-half-past-is-still-on-target",
+      "why": "2 100,4 kcal shows as 2 100, so it is on target with 0 left: the comparison is on displayed figures, never on the unrounded sum.",
+      "input": {
+        "consumedKcal": 2100.4,
+        "targetKcal": 2100
+      },
+      "expected": {
+        "kind": "remaining",
+        "kcal": 0,
+        "consumedKcal": 2100,
+        "targetKcal": 2100
+      }
+    },
+    {
+      "id": "half-past-rounds-up-into-beyond",
+      "why": "2 100,5 kcal shows as 2 101 (half-up tie), so the day is 1 kcal beyond: a port with ties-to-even would print 0 restantes.",
+      "input": {
+        "consumedKcal": 2100.5,
+        "targetKcal": 2100
+      },
+      "expected": {
+        "kind": "beyond",
+        "kcal": 1,
+        "consumedKcal": 2101,
+        "targetKcal": 2100
+      }
+    },
+    {
+      "id": "beyond-the-target",
+      "why": "Past the target the figure turns into \"120 kcal au-delà\", a positive number with its own wording, never \"-120 restantes\".",
+      "input": {
+        "consumedKcal": 2220,
+        "targetKcal": 2100
+      },
+      "expected": {
+        "kind": "beyond",
+        "kcal": 120,
+        "consumedKcal": 2220,
+        "targetKcal": 2100
+      }
+    },
+    {
+      "id": "nothing-logged-leaves-the-whole-target",
+      "why": "Before the first meal the ring is empty and the whole target is left; 0 consumed is a real figure, not an unknown.",
+      "input": {
+        "consumedKcal": 0,
+        "targetKcal": 2100
+      },
+      "expected": {
+        "kind": "remaining",
+        "kcal": 2100,
+        "consumedKcal": 0,
+        "targetKcal": 2100
+      }
+    },
+    {
+      "id": "targets-off-shows-consumed",
+      "why": "With targets off (the release default) there is no remaining figure: the card shows the day's consumed kcal, \"1 215 kcal aujourd'hui\".",
+      "input": {
+        "consumedKcal": 1215.4,
+        "targetKcal": null
+      },
+      "expected": {
+        "kind": "consumed",
+        "kcal": 1215,
+        "consumedKcal": 1215,
+        "targetKcal": null
+      }
+    },
+    {
+      "id": "zero-target-is-targets-off",
+      "why": "A target of 0 kcal (corrupt or unset record) is read as no target, never as everything being beyond it.",
+      "input": {
+        "consumedKcal": 500,
+        "targetKcal": 0
+      },
+      "expected": {
+        "kind": "consumed",
+        "kcal": 500,
+        "consumedKcal": 500,
+        "targetKcal": null
+      }
+    }
+  ]
+}

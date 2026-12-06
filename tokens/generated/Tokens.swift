@@ -28,7 +28,7 @@ public enum PnColor {
     public static let surfacePaper = Color(pnHex: 0xFAF7F0)
     /// Secondary surface: badge backgrounds, progress track, .card-cream.
     public static let surfaceCream = Color(pnHex: 0xF1EAD9)
-    /// Raised card surface. Pure white, deliberately brighter than paper so a card lifts off the background without needing a shadow.
+    /// Raised card surface (--surface). Pure white, deliberately brighter than paper so a card lifts off the background without needing a shadow.
     public static let surfaceCard = Color(pnHex: 0xFFFFFF)
     /// Dark surface (.card-dark, .btn-primary fill). Same value as color.brand.leafDeep, kept separate because this is a surface role rather than a brand accent.
     public static let surfaceInverse = Color(pnHex: 0x1F3D29)
@@ -63,18 +63,28 @@ public enum PnColor {
     public static let hueGoldSoft = Color(pnHex: 0xF2E9D0)
     public static let huePlum = Color(pnHex: 0x7A4A66)
     public static let huePlumSoft = Color(pnHex: 0xECDFE7)
-    /// On status.okSoft (.badge-ok). Reuses brand.leafDeep.
+    /// --on-ok. On status.okSoft (.badge-ok). Reuses brand.leafDeep.
     public static let onSoftOk = Color(pnHex: 0x1F3D29)
-    /// On status.warnSoft (.badge-warn, .badge-outline).
+    /// --on-warn. On status.warnSoft (.badge-warn, .badge-outline) and on brand.carrotSoft (.badge-carrot).
     public static let onSoftWarn = Color(pnHex: 0x7A5116)
-    /// On status.badSoft (.badge-bad).
+    /// --on-bad. On status.badSoft (.badge-bad).
     public static let onSoftBad = Color(pnHex: 0x7C2C1F)
-    /// On hue.seaSoft (.badge-sea).
+    /// --on-sea. On hue.seaSoft (.badge-sea).
     public static let onSoftSea = Color(pnHex: 0x274B58)
-    /// On hue.goldSoft (.badge-gold).
+    /// --on-gold. On hue.goldSoft (.badge-gold).
     public static let onSoftGold = Color(pnHex: 0x6E5518)
-    /// On hue.plumSoft (.badge-plum).
+    /// --on-plum. On hue.plumSoft (.badge-plum).
     public static let onSoftPlum = Color(pnHex: 0x55304A)
+    /// --leaf-wash. Table row hover. brand.leaf at 5 %.
+    public static let washLeaf = Color(pnHex: 0x3E7A4E, opacity: 0.05)
+    /// --leaf-wash-strong. Hover fill of ghost buttons, page links and list items. brand.leaf at 8 %.
+    public static let washLeafStrong = Color(pnHex: 0x3E7A4E, opacity: 0.08)
+    /// --leaf-glow. The glow around a focused input. brand.leaf at 18 %.
+    public static let washLeafGlow = Color(pnHex: 0x3E7A4E, opacity: 0.18)
+    /// --paper-veil. Translucent paper under a sticky bar, paired with a backdrop blur. surface.paper at 90 %.
+    public static let washPaperVeil = Color(pnHex: 0xFAF7F0, opacity: 0.9)
+    /// --scrim. Dims the page behind a dialog. ink.default at 45 %.
+    public static let washScrim = Color(pnHex: 0x1E2B22, opacity: 0.45)
     public static let chartSeries1 = Color(pnHex: 0x6366F1)
     public static let chartSeries2 = Color(pnHex: 0x10B981)
     public static let chartSeries3 = Color(pnHex: 0xF59E0B)
@@ -96,10 +106,12 @@ public enum PnRole {
     public static let buttonGhostForeground = Color(pnHex: 0x1F3D29)
     /// color.brand.leafDeep
     public static let buttonGhostBorderColor = Color(pnHex: 0x1F3D29)
-    /// color.brand.leaf @ 0.08
+    /// color.wash.leafStrong
     public static let buttonGhostHoverBackground = Color(pnHex: 0x3E7A4E, opacity: 0.08)
     /// color.brand.carrot
     public static let buttonAccentBackground = Color(pnHex: 0xE07A2F)
+    /// color.ink.default
+    public static let buttonAccentForeground = Color(pnHex: 0x1E2B22)
     /// color.surface.card
     public static let cardDefaultBackground = Color(pnHex: 0xFFFFFF)
     /// color.ink.line
@@ -144,6 +156,40 @@ public enum PnRole {
     public static let badgeOutlineBorderColor = Color(pnHex: 0xC9862E)
     /// color.onSoft.warn
     public static let badgeOutlineForeground = Color(pnHex: 0x7A5116)
+    /// color.brand.carrotSoft
+    public static let badgeCarrotBackground = Color(pnHex: 0xF7E3CF)
+    /// color.onSoft.warn
+    public static let badgeCarrotForeground = Color(pnHex: 0x7A5116)
+    /// color.hue.goldSoft
+    public static let badgeSourceCiqualBackground = Color(pnHex: 0xF2E9D0)
+    /// color.onSoft.gold
+    public static let badgeSourceCiqualForeground = Color(pnHex: 0x6E5518)
+    /// color.hue.plumSoft
+    public static let badgeSourceMccanceBackground = Color(pnHex: 0xECDFE7)
+    /// color.onSoft.plum
+    public static let badgeSourceMccanceForeground = Color(pnHex: 0x55304A)
+    /// color.hue.seaSoft
+    public static let badgeSourceUsdaBackground = Color(pnHex: 0xDDE9EC)
+    /// color.onSoft.sea
+    public static let badgeSourceUsdaForeground = Color(pnHex: 0x274B58)
+    /// color.hue.sea
+    public static let badgeSourceUsdaFoundationBackground = Color(pnHex: 0x3D6A7A)
+    /// color.surface.card
+    public static let badgeSourceUsdaFoundationForeground = Color(pnHex: 0xFFFFFF)
+    /// color.surface.card
+    public static let badgeSourceUsdaSrBackground = Color(pnHex: 0xFFFFFF)
+    /// color.onSoft.sea
+    public static let badgeSourceUsdaSrForeground = Color(pnHex: 0x274B58)
+    /// color.hue.sea
+    public static let badgeSourceUsdaSrBorderColor = Color(pnHex: 0x3D6A7A)
+    /// color.brand.carrotSoft
+    public static let badgeSourceOffBackground = Color(pnHex: 0xF7E3CF)
+    /// color.onSoft.warn
+    public static let badgeSourceOffForeground = Color(pnHex: 0x7A5116)
+    /// color.wash.scrim
+    public static let dialogScrim = Color(pnHex: 0x1E2B22, opacity: 0.45)
+    /// color.surface.paper
+    public static let dialogBackground = Color(pnHex: 0xFAF7F0)
     /// color.surface.card
     public static let filterPillIdleBackground = Color(pnHex: 0xFFFFFF)
     /// color.ink.soft
@@ -168,7 +214,7 @@ public enum PnRole {
     public static let inputDefaultBorderColor = Color(pnHex: 0x1E2B22, opacity: 0.14)
     /// color.brand.leaf
     public static let inputFocusBorderColor = Color(pnHex: 0x3E7A4E)
-    /// color.brand.leaf @ 0.18
+    /// color.wash.leafGlow
     public static let inputFocusRingColor = Color(pnHex: 0x3E7A4E, opacity: 0.18)
     /// color.ink.default
     public static let inputLabelForeground = Color(pnHex: 0x1E2B22)
@@ -180,7 +226,7 @@ public enum PnRole {
     public static let tableHeaderBorderBottomColor = Color(pnHex: 0x1E2B22, opacity: 0.14)
     /// color.ink.line
     public static let tableCellBorderBottomColor = Color(pnHex: 0x1E2B22, opacity: 0.14)
-    /// color.brand.leaf @ 0.05
+    /// color.wash.leaf
     public static let tableRowHoverBackground = Color(pnHex: 0x3E7A4E, opacity: 0.05)
     /// color.surface.cream
     public static let progressTrackBackground = Color(pnHex: 0xF1EAD9)
@@ -190,7 +236,7 @@ public enum PnRole {
     public static let progressSegmentWarnBackground = Color(pnHex: 0xE07A2F)
     /// color.status.bad
     public static let progressSegmentBadBackground = Color(pnHex: 0xB0402F)
-    /// color.surface.paper @ 0.9
+    /// color.wash.paperVeil
     public static let navBackground = Color(pnHex: 0xFAF7F0, opacity: 0.9)
     /// color.ink.line
     public static let navBorderBottomColor = Color(pnHex: 0x1E2B22, opacity: 0.14)
@@ -212,14 +258,18 @@ public enum PnRole {
     public static let typographyStatLabelForeground = Color(pnHex: 0x4A5A4E)
     /// focus.ringColor
     public static let focusRingColor = Color(pnHex: 0xE07A2F)
+    /// focus.bandColor
+    public static let focusRingBandColor = Color(pnHex: 0x1E2B22)
 }
 
 public enum PnRadius {
-    /// Cards and panels.
+    /// --radius. Cards, panels and dialogs.
     public static let `default`: CGFloat = 18
-    /// Inputs and selects.
+    /// --radius-sm. Inputs and selects.
     public static let small: CGFloat = 10
-    /// Buttons, badges, filter pills, progress track. A literal in the stylesheet rather than a :root variable; captured here because a port needs a real number, and 999px means 'fully rounded'.
+    /// --radius-xs. Icon buttons, such as the "?" help button.
+    public static let extraSmall: CGFloat = 6
+    /// --radius-pill. Buttons, badges, filter pills, progress track. 999px means 'fully rounded'.
     public static let pill: CGFloat = 999
 }
 
@@ -239,6 +289,9 @@ public enum PnFocus {
     public static let ring = Color(pnHex: 0xE07A2F)
     public static let width: CGFloat = 3
     public static let offset: CGFloat = 2
+    /// Ink band inside the offset: it carries the contrast where the ring alone is under 3:1.
+    public static let band = Color(pnHex: 0x1E2B22)
+    public static let bandWidth: CGFloat = 2
 }
 
 /// Platform-default families. The design ships no webfont, so there is nothing to bundle.

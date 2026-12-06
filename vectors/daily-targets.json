@@ -1,11 +1,11 @@
 {
   "suite": "daily-targets",
-  "description": "Daily nutrient targets for one person from the EFSA rows served by GET /reference-intakes. Select rows: population Adults (age >= 18) or Children, age band ageFrom <= age <= ageTo in years, sex from the basis (pregnancy and lactation force female; \"average\" computes female and male completely, then averages each field). Variants: energy keeps the row whose pal equals the profile PAL; zinc keeps \"(LPI n mg/day)\" with n = phytateMgPerDay (600 when absent); \"Postmenopausal\" rows are kept only when the profile is postmenopausal AND such a row matches the age, otherwise they are dropped. Rows with no number (ND, NA.) and rows whose nutrientKey is null are ignored. Fields: ar_kcal -> energy point target (min = max); pri, else ai -> min; ri -> min/max range; ul -> upperLimit; ar in other units and ssi are not targets. Pregnancy and lactation rows (matched on \"Nth trimester\" or \"0–6\"/\">6 months post partum\" when the description names a period) are added to the base value when isIncrement, else replace it. Units: g/kg bw per day x weightKg; E% x energy target / (100 x kcal per g: carbohydrates 4, protein 4, fat 9, saturated fat 9), after any energy increment; g/mg/µg per day converted to the key's unit (suffix Kcal, G, Mg, Ug); U+03BC and U+00B5 are the same micro sign. Rounding half-up: kcal and g to whole numbers, mg and µg to one decimal. Output sorted by nutrientKey; sources are the links of the rows used, sorted and de-duplicated (a replaced base row is not cited). Under 1 year, and pregnancy or lactation under 18, are unsupported.",
+  "description": "Daily nutrient targets for one person from the EFSA rows served by GET /reference-intakes. Select rows: population Adults (age >= 18) or Children, age band ageFrom <= age <= ageTo in years, sex from the basis (pregnancy and lactation force female; \"average\" computes female and male completely, then averages each field). Variants: energy keeps the row whose pal equals the profile PAL; zinc keeps \"(LPI n mg/day)\" with n = phytateMgPerDay (600 when absent); \"Postmenopausal\" rows are kept only when the profile is postmenopausal AND such a row matches the age, otherwise they are dropped. Rows with no number (ND, NA.) and rows whose nutrientKey is null are ignored. Fields: ar_kcal -> energy point target (min = max); pri, else ai -> min; ri -> min/max range; ssi -> max, a limit not to exceed (min stays null unless a pri or ai sets it; it never sets upperLimit); ul -> upperLimit; ar in other units is not a target. Pregnancy and lactation rows (matched on \"Nth trimester\" or \"0–6\"/\">6 months post partum\" when the description names a period) are added to the base value when isIncrement, else replace it. Units: g/kg bw per day x weightKg; E% x energy target / (100 x kcal per g: carbohydrates 4, protein 4, fat 9, saturated fat 9), after any energy increment; g/mg/µg per day converted to the key's unit (suffix Kcal, G, Mg, Ug); U+03BC and U+00B5 are the same micro sign. Rounding half-up: kcal and g to whole numbers, mg and µg to one decimal. Output sorted by nutrientKey; sources are the links of the rows used, sorted and de-duplicated (a replaced base row is not cited). Under 1 year, and pregnancy or lactation under 18, are unsupported.",
   "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
   "cases": [
     {
       "id": "adult-male-reference",
-      "why": "Man, 30, PAL 1.6, 75 kg. Energy 2588 kcal; protein 0.83 x 75 = 62.25 -> 62 g; carbs 45-60 % of 2588 / 4 = 291.15-388.2 -> 291-388 g; fat 20-35 % / 9 = 57.5-100.6 -> 58-101 g; calcium uses the >= 25 band (950); zinc defaults to LPI 600 (11.7); sodium SSI and the vitamin D UL in VDE are not targets.",
+      "why": "Man, 30, PAL 1.6, 75 kg. Energy 2588 kcal; protein 0.83 x 75 = 62.25 -> 62 g; carbs 45-60 % of 2588 / 4 = 291.15-388.2 -> 291-388 g; fat 20-35 % / 9 = 57.5-100.6 -> 58-101 g; calcium uses the >= 25 band (950); zinc defaults to LPI 600 (11.7); sodium's SSI of 2 g becomes a 2000 mg limit (max only); the vitamin D UL in VDE is not a target.",
       "input": {
         "table": [
           {
@@ -992,6 +992,16 @@
             ]
           },
           {
+            "nutrientKey": "sodiumMg",
+            "unit": "mg",
+            "min": null,
+            "max": 2000,
+            "upperLimit": null,
+            "sources": [
+              "efsa/sodium"
+            ]
+          },
+          {
             "nutrientKey": "vitaminDUg",
             "unit": "µg",
             "min": 15,
@@ -1017,7 +1027,7 @@
     },
     {
       "id": "adult-female-premenopausal",
-      "why": "Woman, 30, PAL 1.4, 60 kg. Energy 1813; protein 0.83 x 60 = 49.8 -> 50; carbs 1813 x 45-60 % / 4 = 203.96-271.95 -> 204-272; fat 1813 x 20-35 % / 9 = 40.3-70.5 -> 40-71; iron uses the premenopausal 16 mg; zinc LPI 600 female 9.3.",
+      "why": "Woman, 30, PAL 1.4, 60 kg. Energy 1813; protein 0.83 x 60 = 49.8 -> 50; carbs 1813 x 45-60 % / 4 = 203.96-271.95 -> 204-272; fat 1813 x 20-35 % / 9 = 40.3-70.5 -> 40-71; iron uses the premenopausal 16 mg; zinc LPI 600 female 9.3; sodium limit 2000 mg, the same for both sexes.",
       "input": {
         "table": [
           {
@@ -2001,6 +2011,16 @@
             "upperLimit": null,
             "sources": [
               "efsa/protein"
+            ]
+          },
+          {
+            "nutrientKey": "sodiumMg",
+            "unit": "mg",
+            "min": null,
+            "max": 2000,
+            "upperLimit": null,
+            "sources": [
+              "efsa/sodium"
             ]
           },
           {
@@ -5763,7 +5783,7 @@
     },
     {
       "id": "non-targets-ignored",
-      "why": "Sodium SSI, an energy AR in MJ and a vitamin D UL in VDE (no nutrientKey) are not targets: only the vitamin D AI remains, written with the Greek mu.",
+      "why": "An energy AR in MJ and a vitamin D UL in VDE (no nutrientKey) are not targets: only the vitamin D AI remains, written with the Greek mu.",
       "input": {
         "table": [
           {
@@ -5783,24 +5803,6 @@
             "sourceLink": "efsa/energy",
             "nutrient": "Energy",
             "valueKind": "ar"
-          },
-          {
-            "nutrientKey": "sodiumMg",
-            "population": "Adults",
-            "populationDescription": "Adults",
-            "ageFrom": 18,
-            "ageTo": 999,
-            "ageUnit": "y",
-            "pal": null,
-            "isMale": true,
-            "isFemale": true,
-            "valueMin": 2,
-            "valueMax": 2,
-            "isIncrement": false,
-            "unit": "g/day",
-            "sourceLink": "efsa/sodium",
-            "nutrient": "Sodium",
-            "valueKind": "ssi"
           },
           {
             "nutrientKey": "vitaminDUg",
@@ -5858,6 +5860,54 @@
             "upperLimit": null,
             "sources": [
               "efsa/vitamin-d"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ssi-is-a-limit",
+      "why": "EFSA gives sodium a safe and sufficient intake (SSI) of 2 g/day, not a PRI or an AI: it is a limit not to exceed, so it becomes max 2000 mg with no min (a day is never \"under\" it) and no upperLimit (it is not a tolerable upper intake level).",
+      "input": {
+        "table": [
+          {
+            "nutrientKey": "sodiumMg",
+            "population": "Adults",
+            "populationDescription": "Adults",
+            "ageFrom": 18,
+            "ageTo": 999,
+            "ageUnit": "y",
+            "pal": null,
+            "isMale": true,
+            "isFemale": true,
+            "valueMin": 2,
+            "valueMax": 2,
+            "isIncrement": false,
+            "unit": "g/day",
+            "sourceLink": "efsa/sodium",
+            "nutrient": "Sodium",
+            "valueKind": "ssi"
+          }
+        ],
+        "profile": {
+          "ageYears": 30,
+          "basis": "male",
+          "situation": "none",
+          "pal": 1.6,
+          "weightKg": 75
+        }
+      },
+      "expected": {
+        "status": "ok",
+        "targets": [
+          {
+            "nutrientKey": "sodiumMg",
+            "unit": "mg",
+            "min": null,
+            "max": 2000,
+            "upperLimit": null,
+            "sources": [
+              "efsa/sodium"
             ]
           }
         ]

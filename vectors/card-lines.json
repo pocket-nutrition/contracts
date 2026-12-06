@@ -1,0 +1,285 @@
+{
+  "suite": "card-lines",
+  "description": "Which chosen nutrients (\"Nutriments affichés\", in the person's order) the day card draws. energyKcal and repeats are dropped (kcal is always on top, never a line). Up to 3 left -> layout \"compact\" (topic 1's card). More -> layout \"list\", at most 6 lines in order; hidden = the rest; more = the last row's label: null when nothing is hidden, \"Voir l’autre\" / \"See 1 more\" for one, \"Voir les N autres\" / \"See N more\" from two. That row opens Détail du jour, which shows every chosen nutrient.",
+  "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
+  "cases": [
+    {
+      "id": "default-macros-compact",
+      "why": "The default choice, the three macros, keeps topic 1's compact card: nothing changes for people who never open the setting.",
+      "input": {
+        "chosen": [
+          "proteinG",
+          "carbohydratesG",
+          "fatG"
+        ],
+        "lang": "fr"
+      },
+      "expected": {
+        "layout": "compact",
+        "shown": [
+          "proteinG",
+          "carbohydratesG",
+          "fatG"
+        ],
+        "hidden": 0,
+        "more": null
+      }
+    },
+    {
+      "id": "nothing-chosen",
+      "why": "With every nutrient unticked the card shows kcal alone, in the compact layout, with no line and no \"Voir\" row.",
+      "input": {
+        "chosen": [],
+        "lang": "fr"
+      },
+      "expected": {
+        "layout": "compact",
+        "shown": [],
+        "hidden": 0,
+        "more": null
+      }
+    },
+    {
+      "id": "three-non-macros-stay-compact",
+      "why": "The compact layout depends on the count, not on which nutrients: three chosen of any kind stay compact.",
+      "input": {
+        "chosen": [
+          "ironMg",
+          "calciumMg",
+          "fiberG"
+        ],
+        "lang": "fr"
+      },
+      "expected": {
+        "layout": "compact",
+        "shown": [
+          "ironMg",
+          "calciumMg",
+          "fiberG"
+        ],
+        "hidden": 0,
+        "more": null
+      }
+    },
+    {
+      "id": "four-switch-to-the-list",
+      "why": "Beyond three the card becomes the compact list, one line per nutrient, in the person's order.",
+      "input": {
+        "chosen": [
+          "proteinG",
+          "carbohydratesG",
+          "fatG",
+          "fiberG"
+        ],
+        "lang": "fr"
+      },
+      "expected": {
+        "layout": "list",
+        "shown": [
+          "proteinG",
+          "carbohydratesG",
+          "fatG",
+          "fiberG"
+        ],
+        "hidden": 0,
+        "more": null
+      }
+    },
+    {
+      "id": "six-fit-without-a-more-row",
+      "why": "Six is the cap: six chosen show six lines and no \"Voir\" row, as on the six-nutrient mockups.",
+      "input": {
+        "chosen": [
+          "proteinG",
+          "carbohydratesG",
+          "fatG",
+          "ironMg",
+          "calciumMg",
+          "fiberG"
+        ],
+        "lang": "fr"
+      },
+      "expected": {
+        "layout": "list",
+        "shown": [
+          "proteinG",
+          "carbohydratesG",
+          "fatG",
+          "ironMg",
+          "calciumMg",
+          "fiberG"
+        ],
+        "hidden": 0,
+        "more": null
+      }
+    },
+    {
+      "id": "seven-hide-one",
+      "why": "One past the cap: six lines and \"Voir l’autre\", the singular, never \"Voir les 1 autres\".",
+      "input": {
+        "chosen": [
+          "proteinG",
+          "carbohydratesG",
+          "fatG",
+          "ironMg",
+          "calciumMg",
+          "fiberG",
+          "sugarsG"
+        ],
+        "lang": "fr"
+      },
+      "expected": {
+        "layout": "list",
+        "shown": [
+          "proteinG",
+          "carbohydratesG",
+          "fatG",
+          "ironMg",
+          "calciumMg",
+          "fiberG"
+        ],
+        "hidden": 1,
+        "more": "Voir l’autre"
+      }
+    },
+    {
+      "id": "ten-hide-four",
+      "why": "The mockups' ten nutrients: the first six in order, then \"Voir les 4 autres\"; the card never grows past six lines.",
+      "input": {
+        "chosen": [
+          "proteinG",
+          "carbohydratesG",
+          "fatG",
+          "ironMg",
+          "calciumMg",
+          "fiberG",
+          "sugarsG",
+          "sodiumMg",
+          "saturatedFatG",
+          "vitaminCMg"
+        ],
+        "lang": "fr"
+      },
+      "expected": {
+        "layout": "list",
+        "shown": [
+          "proteinG",
+          "carbohydratesG",
+          "fatG",
+          "ironMg",
+          "calciumMg",
+          "fiberG"
+        ],
+        "hidden": 4,
+        "more": "Voir les 4 autres"
+      }
+    },
+    {
+      "id": "en-ten-hide-four",
+      "why": "English label for the same card: \"See 4 more\".",
+      "input": {
+        "chosen": [
+          "proteinG",
+          "carbohydratesG",
+          "fatG",
+          "ironMg",
+          "calciumMg",
+          "fiberG",
+          "sugarsG",
+          "sodiumMg",
+          "saturatedFatG",
+          "vitaminCMg"
+        ],
+        "lang": "en"
+      },
+      "expected": {
+        "layout": "list",
+        "shown": [
+          "proteinG",
+          "carbohydratesG",
+          "fatG",
+          "ironMg",
+          "calciumMg",
+          "fiberG"
+        ],
+        "hidden": 4,
+        "more": "See 4 more"
+      }
+    },
+    {
+      "id": "en-seven-hide-one",
+      "why": "English singular: \"See 1 more\", English keeps the number where French says \"l’autre\".",
+      "input": {
+        "chosen": [
+          "proteinG",
+          "carbohydratesG",
+          "fatG",
+          "ironMg",
+          "calciumMg",
+          "fiberG",
+          "sugarsG"
+        ],
+        "lang": "en"
+      },
+      "expected": {
+        "layout": "list",
+        "shown": [
+          "proteinG",
+          "carbohydratesG",
+          "fatG",
+          "ironMg",
+          "calciumMg",
+          "fiberG"
+        ],
+        "hidden": 1,
+        "more": "See 1 more"
+      }
+    },
+    {
+      "id": "energy-is-never-a-line",
+      "why": "kcal stays on top of the card, so energyKcal in the stored choice is dropped and the three macros stay compact.",
+      "input": {
+        "chosen": [
+          "energyKcal",
+          "proteinG",
+          "carbohydratesG",
+          "fatG"
+        ],
+        "lang": "fr"
+      },
+      "expected": {
+        "layout": "compact",
+        "shown": [
+          "proteinG",
+          "carbohydratesG",
+          "fatG"
+        ],
+        "hidden": 0,
+        "more": null
+      }
+    },
+    {
+      "id": "repeats-dropped",
+      "why": "A key stored twice (a merge of two lists) is drawn once, at its first place, and does not count toward the cap.",
+      "input": {
+        "chosen": [
+          "proteinG",
+          "fiberG",
+          "proteinG",
+          "fatG"
+        ],
+        "lang": "fr"
+      },
+      "expected": {
+        "layout": "compact",
+        "shown": [
+          "proteinG",
+          "fiberG",
+          "fatG"
+        ],
+        "hidden": 0,
+        "more": null
+      }
+    }
+  ]
+}

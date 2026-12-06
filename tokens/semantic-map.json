@@ -2,7 +2,7 @@
   "$description": "Which token each UI role uses. Read off the component rules in pocket-nutrition-design/foundations/pocket-nutrition.css — every entry corresponds to a real CSS rule, so this file records decisions already made rather than proposing new ones. tokens.json says what the values ARE; this says where they GO, which is the part a porter cannot infer from a palette alone.",
   "$extensions": {
     "pn.source": "pocket-nutrition-design/foundations/pocket-nutrition.css",
-    "pn.alphaNotation": "Some rules use an alpha of a token rather than a token itself (rgba(62, 122, 78, 0.08) is brand.leaf at 8 %). Those are written as {\"token\": \"...\", \"alpha\": 0.08}, because DTCG has no syntax for an alpha of a reference. Resolve as: take the token's RGB, apply the alpha, composite over the current surface.",
+    "pn.alphaNotation": "A rule that uses an alpha of a token rather than a token itself is written as {\"token\": \"...\", \"alpha\": 0.08}, because DTCG has no syntax for an alpha of a reference. Resolve as: take the token's RGB, apply the alpha, composite over the current surface. No rule needs it today: the stylesheet's tints became tokens of their own (color.wash.*) in contract 2.9.0.",
     "pn.tokenRefs": "Every \"token\" value is a dotted path into tokens.json. scripts/emit_tokens.py fails if one does not resolve, so a typo cannot ship."
   },
 
@@ -20,13 +20,13 @@
       "background": "transparent",
       "foreground": { "token": "color.brand.leafDeep" },
       "border": { "width": "1.5px", "color": { "token": "color.brand.leafDeep" } },
-      "hoverBackground": { "token": "color.brand.leaf", "alpha": 0.08 },
+      "hoverBackground": { "token": "color.wash.leafStrong" },
       "radius": { "token": "radius.pill" }
     },
     "accent": {
-      "$description": "Reserved for a genuinely distinct secondary action. The foreground is pure white here, NOT paper — the only place in the system that uses #fff for text.",
+      "$description": "Reserved for a genuinely distinct secondary action. The label is ink, not white: white on carrot is only 3:1.",
       "background": { "token": "color.brand.carrot" },
-      "foreground": "#ffffff",
+      "foreground": { "token": "color.ink.default" },
       "radius": { "token": "radius.pill" }
     }
   },
@@ -72,7 +72,40 @@
       "background": "transparent",
       "border": { "width": "1.5px", "style": "dashed", "color": { "token": "color.status.warn" } },
       "foreground": { "token": "color.onSoft.warn" }
+    },
+    "carrot": { "background": { "token": "color.brand.carrotSoft" }, "foreground": { "token": "color.onSoft.warn" } },
+    "source": {
+      "$description": "One badge per data source (.badge-source-*), keyed by the source code the API returns. The three USDA datasets share the sea hue and differ by weight: usda on the tint, usdaFoundation solid, usdaSr outlined.",
+      "ciqual": { "background": { "token": "color.hue.goldSoft" }, "foreground": { "token": "color.onSoft.gold" } },
+      "mccance": { "background": { "token": "color.hue.plumSoft" }, "foreground": { "token": "color.onSoft.plum" } },
+      "usda": { "background": { "token": "color.hue.seaSoft" }, "foreground": { "token": "color.onSoft.sea" } },
+      "usdaFoundation": { "background": { "token": "color.hue.sea" }, "foreground": { "token": "color.surface.card" } },
+      "usdaSr": {
+        "background": { "token": "color.surface.card" },
+        "foreground": { "token": "color.onSoft.sea" },
+        "border": { "width": "1.5px", "color": { "token": "color.hue.sea" }, "$description": "Drawn inside the badge (an inset box-shadow), so the outline does not change its size." }
+      },
+      "off": { "background": { "token": "color.brand.carrotSoft" }, "foreground": { "token": "color.onSoft.warn" } }
+    },
+    "groupVariant": {
+      "$description": "Which badge variant above a food group wears (.badge-group-*), keyed by the API's food_group code. A value names a variant, not a token. A group missing here falls back to neutral.",
+      "meat": "bad", "processed_meat": "bad", "sauce": "bad",
+      "fish": "sea", "shellfish": "sea", "seaweed": "sea", "beverage": "sea",
+      "vegetable": "ok", "legume": "ok",
+      "fruit": "plum", "sweetener": "plum", "alcohol": "plum",
+      "cereal": "gold", "egg": "gold",
+      "fat": "warn", "baked_good": "warn",
+      "nut_seed": "carrot", "spice_herb": "carrot",
+      "dairy": "neutral", "prepared_dish": "neutral", "other": "neutral"
     }
+  },
+
+  "dialog": {
+    "$description": "Modal dialog (.dialog over .dialog-backdrop).",
+    "scrim": { "token": "color.wash.scrim" },
+    "background": { "token": "color.surface.paper" },
+    "radius": { "token": "radius.default" },
+    "shadow": { "token": "shadow.dialog" }
   },
 
   "filterPill": {
@@ -103,7 +136,7 @@
     "focus": {
       "$description": "Focused fields use the BRAND green, unlike every other focusable element, which uses the accent focus ring. Both behaviours are in the stylesheet; keep the distinction rather than unifying them.",
       "borderColor": { "token": "color.brand.leaf" },
-      "ring": { "width": "3px", "color": { "token": "color.brand.leaf", "alpha": 0.18 } }
+      "ring": { "width": "3px", "color": { "token": "color.wash.leafGlow" } }
     },
     "label": { "foreground": { "token": "color.ink.default" }, "size": "0.8rem", "weight": 600 },
     "help": { "foreground": { "token": "color.ink.soft" }, "size": "0.75rem" }
@@ -119,7 +152,7 @@
       "weight": 600
     },
     "cell": { "borderBottom": { "width": "1px", "color": { "token": "color.ink.line" } } },
-    "rowHover": { "background": { "token": "color.brand.leaf", "alpha": 0.05 } }
+    "rowHover": { "background": { "token": "color.wash.leaf" } }
   },
 
   "progress": {
@@ -132,7 +165,7 @@
 
   "nav": {
     "$description": "Sticky translucent header. The blur is load-bearing — without it the 90 % paper fill lets content show through as mud. On Android use a scrim if a real blur is too costly; on iOS an ultra-thin material background is the direct equivalent.",
-    "background": { "token": "color.surface.paper", "alpha": 0.9 },
+    "background": { "token": "color.wash.paperVeil" },
     "backdropBlur": "8px",
     "borderBottom": { "width": "1px", "color": { "token": "color.ink.line" } },
     "logo": { "foreground": { "token": "color.ink.default" }, "font": { "token": "fontFamily.display" }, "weight": 600 },
@@ -173,7 +206,8 @@
     "$description": "Applies to buttons and filter pills. Text inputs use their own brand-green treatment instead — see input.focus.",
     "color": { "token": "focus.ringColor" },
     "width": { "token": "focus.ringWidth" },
-    "offset": { "token": "focus.ringOffset" }
+    "offset": { "token": "focus.ringOffset" },
+    "band": { "color": { "token": "focus.bandColor" }, "width": { "token": "focus.bandWidth" } }
   },
 
   "confidence": {

@@ -25,11 +25,11 @@
       "input": {
         "foodGroup": "meat"
       },
-      "expected": "🥩"
+      "expected": "🍖"
     },
     {
       "id": "processed-meat-is-not-the-same-glyph-as-meat",
-      "why": "The other half of that pair. A port that maps both to 🥩 still passes the meat case.",
+      "why": "The other half of that pair. A port that maps both to 🍖 still passes the meat case.",
       "input": {
         "foodGroup": "processed_meat"
       },

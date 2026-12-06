@@ -1,0 +1,223 @@
+{
+  "suite": "search-filter-counts",
+  "description": "The count on each pill while typing, in their on-screen order Tout · Aliments · Vendu en magasin · Mes plats (website#211). all = every API result (local matches are not added: \"Sur ce téléphone\" is a section of Tout, not part of its count); dishes = dishes whose name matches the query (dish-name-match); foods and products = API results by search-filter. A result in neither pill counts in all only. A pill at 0 stays in place, dimmed.",
+  "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
+  "cases": [
+    {
+      "id": "sal-the-reference-search",
+      "why": "The doc's search of 2 December 2026: \"sal\" gives Tout 10, Mes plats 1, Aliments 8 (ingredients and recipes), Produits 2.",
+      "input": {
+        "query": "sal",
+        "results": [
+          {
+            "productType": "ingredient"
+          },
+          {
+            "productType": "ingredient"
+          },
+          {
+            "productType": "recipe"
+          },
+          {
+            "productType": "ingredient"
+          },
+          {
+            "productType": "off_product"
+          },
+          {
+            "productType": "ingredient"
+          },
+          {
+            "productType": "recipe"
+          },
+          {
+            "productType": "ingredient"
+          },
+          {
+            "productType": "off_product"
+          },
+          {
+            "productType": "ingredient"
+          }
+        ],
+        "dishes": [
+          {
+            "name": "Salade niçoise"
+          },
+          {
+            "name": "Porridge du matin"
+          },
+          {
+            "name": "Poulet, riz, brocoli"
+          },
+          {
+            "name": "Soupe du soir"
+          }
+        ]
+      },
+      "expected": {
+        "all": 10,
+        "dishes": 1,
+        "foods": 8,
+        "products": 2
+      }
+    },
+    {
+      "id": "yaourt-no-dish",
+      "why": "The \"yaourt\" frames: Tout 5, Mes plats 0, Aliments 2, Produits 3; no dish matches, so its pill is 0 but stays.",
+      "input": {
+        "query": "yaourt",
+        "results": [
+          {
+            "productType": "ingredient"
+          },
+          {
+            "productType": "off_product"
+          },
+          {
+            "productType": "off_product"
+          },
+          {
+            "productType": "ingredient"
+          },
+          {
+            "productType": "off_product"
+          }
+        ],
+        "dishes": [
+          {
+            "name": "Salade niçoise"
+          },
+          {
+            "name": "Porridge du matin"
+          },
+          {
+            "name": "Poulet, riz, brocoli"
+          },
+          {
+            "name": "Soupe du soir"
+          }
+        ]
+      },
+      "expected": {
+        "all": 5,
+        "dishes": 0,
+        "foods": 2,
+        "products": 3
+      }
+    },
+    {
+      "id": "several-foods",
+      "why": "The several-foods frame, \"saumon riz haricots\": Tout 6, all curated, and no dish since dishes match the whole text.",
+      "input": {
+        "query": "saumon riz haricots",
+        "results": [
+          {
+            "productType": "ingredient"
+          },
+          {
+            "productType": "ingredient"
+          },
+          {
+            "productType": "ingredient"
+          },
+          {
+            "productType": "ingredient"
+          },
+          {
+            "productType": "ingredient"
+          },
+          {
+            "productType": "ingredient"
+          }
+        ],
+        "dishes": [
+          {
+            "name": "Salade niçoise"
+          },
+          {
+            "name": "Porridge du matin"
+          },
+          {
+            "name": "Poulet, riz, brocoli"
+          },
+          {
+            "name": "Soupe du soir"
+          },
+          {
+            "name": "Saumon"
+          }
+        ]
+      },
+      "expected": {
+        "all": 6,
+        "dishes": 0,
+        "foods": 6,
+        "products": 0
+      }
+    },
+    {
+      "id": "untyped-result-counts-in-all-only",
+      "why": "A result without productType is in Tout but in neither Aliments nor Vendu en magasin, so all can exceed foods + products.",
+      "input": {
+        "query": "riz",
+        "results": [
+          {
+            "productType": "ingredient"
+          },
+          {
+            "productType": null
+          }
+        ],
+        "dishes": [
+          {
+            "name": "Salade niçoise"
+          },
+          {
+            "name": "Porridge du matin"
+          },
+          {
+            "name": "Poulet, riz, brocoli"
+          },
+          {
+            "name": "Soupe du soir"
+          }
+        ]
+      },
+      "expected": {
+        "all": 2,
+        "dishes": 1,
+        "foods": 1,
+        "products": 0
+      }
+    },
+    {
+      "id": "dish-only",
+      "why": "No API result but a matching dish: Tout 0 and Mes plats 1, so the person sees where their dish is even with an empty catalogue.",
+      "input": {
+        "query": "porr",
+        "results": [],
+        "dishes": [
+          {
+            "name": "Salade niçoise"
+          },
+          {
+            "name": "Porridge du matin"
+          },
+          {
+            "name": "Poulet, riz, brocoli"
+          },
+          {
+            "name": "Soupe du soir"
+          }
+        ]
+      },
+      "expected": {
+        "all": 0,
+        "dishes": 1,
+        "foods": 0,
+        "products": 0
+      }
+    }
+  ]
+}

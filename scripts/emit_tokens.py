@@ -266,6 +266,8 @@ def collect(tree: dict[str, Any], semantic: dict[str, Any]) -> dict[str, Any]:
             "color": parse_color(tree["focus"]["ringColor"]["$value"]),
             "width": tree["focus"]["ringWidth"]["$value"],
             "offset": tree["focus"]["ringOffset"]["$value"],
+            "band": parse_color(tree["focus"]["bandColor"]["$value"]),
+            "bandWidth": tree["focus"]["bandWidth"]["$value"],
         },
         "fonts": {
             path[-1]: token["$value"]
@@ -355,6 +357,9 @@ def kotlin(data: dict[str, Any]) -> str:
         f"    val Ring = Color({argb(focus['color'])})",
         f"    val Width: Dp = {px(focus['width'])}.dp",
         f"    val Offset: Dp = {px(focus['offset'])}.dp",
+        "    /** Ink band inside the offset: it carries the contrast where the ring alone is under 3:1. */",
+        f"    val Band = Color({argb(focus['band'])})",
+        f"    val BandWidth: Dp = {px(focus['bandWidth'])}.dp",
         "}",
         "",
         "/** Platform-default families. The design ships no webfont, so there is nothing to bundle. */",
@@ -511,6 +516,9 @@ def swift(data: dict[str, Any]) -> str:
         f"    public static let ring = {swift_color(focus['color'])}",
         f"    public static let width: CGFloat = {px(focus['width'])}",
         f"    public static let offset: CGFloat = {px(focus['offset'])}",
+        "    /// Ink band inside the offset: it carries the contrast where the ring alone is under 3:1.",
+        f"    public static let band = {swift_color(focus['band'])}",
+        f"    public static let bandWidth: CGFloat = {px(focus['bandWidth'])}",
         "}",
         "",
         "/// Platform-default families. The design ships no webfont, so there is nothing to bundle.",

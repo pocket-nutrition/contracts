@@ -1,6 +1,6 @@
 {
   "suite": "shortcut-profile-en",
-  "description": "The English wording of the shortcut-profile row: Half / 1 Serving / Double, mirroring the French Demi / 1 Part / Double — a different label set from build-anchors-en's, same distinction as the French pair (Petite/1 part/Grande vs Demi/1 Part/Double). Same branch logic as shortcut-profile; only the fallback labels and the ServingUnit shape (labels: [{lang, text}]) differ. Hand-authored: the sandbox stays French-only and has no English reference implementation to generate this from.",
+  "description": "The English wording of the shortcut-profile row: Half / 1 Serving / Double, mirroring the French Demi / 1 Part / Double — a different label set from build-anchors-en's, same distinction as the French pair (Petite/1 part/Grande vs Demi/1 Part/Double). Same branch logic as shortcut-profile; only the fallback labels and the ServingUnit shape (labels: [{lang, text}]) differ. Hand-authored: the sandbox stays French-only and has no English reference implementation to generate this from. Since contract 2.18.0 (website#215) a product's package and serving units are not increments, and a pack that differs from basePortionG (the API's servingG) is a last `pack` chip, \"Whole pack\".",
   "generatedBy": "hand-authored — sandbox is out of scope, no reference implementation exists",
   "cases": [
     {
@@ -184,6 +184,103 @@
       "expected": [
         { "kind": "multiplier", "label": "1 Serving", "factor": 1 },
         { "kind": "increment", "label": "scoop", "grams": 50 }
+      ]
+    },
+    {
+      "id": "product-pack-equal-to-the-portion-gives-three-multipliers",
+      "why": "Ristorante (EAN 4001724027430), live payload on 2026-12-05: a 355 g pack and servingG 355. The pack is the portion, so no \"unit\" chip and no \"Whole pack\": Half · 1 Serving · Double on 355 g.",
+      "input": {
+        "servingUnits": [
+          {
+            "labels": [{ "lang": "fr", "text": "unité" }, { "lang": "en", "text": "unit" }],
+            "volumeMl": 0,
+            "grams": 355,
+            "unit": "package"
+          }
+        ],
+        "displayUnit": "g",
+        "basePortionG": 355,
+        "lang": "en"
+      },
+      "expected": [
+        { "kind": "multiplier", "label": "Half", "factor": 0.5 },
+        { "kind": "multiplier", "label": "1 Serving", "factor": 1 },
+        { "kind": "multiplier", "label": "Double", "factor": 2 }
+      ]
+    },
+    {
+      "id": "product-pack-larger-than-the-portion-adds-whole-pack",
+      "why": "Barilla Spaghetti n°5 (EAN 8076800195057), live payload: a 500 g pack and servingG 250. 1 Serving is 250 g, and the whole pack is one more chip at the end, labelled \"Whole pack\".",
+      "input": {
+        "servingUnits": [
+          {
+            "labels": [{ "lang": "fr", "text": "unité" }, { "lang": "en", "text": "unit" }],
+            "volumeMl": 0,
+            "grams": 500,
+            "unit": "package"
+          }
+        ],
+        "displayUnit": "g",
+        "basePortionG": 250,
+        "lang": "en"
+      },
+      "expected": [
+        { "kind": "multiplier", "label": "Half", "factor": 0.5 },
+        { "kind": "multiplier", "label": "1 Serving", "factor": 1 },
+        { "kind": "multiplier", "label": "Double", "factor": 2 },
+        { "kind": "pack", "label": "Whole pack", "grams": 500 }
+      ]
+    },
+    {
+      "id": "drink-pack-reads-volumeMl",
+      "why": "Tropicana juice (EAN 3168930156642), live payload: a 900 ml bottle, servingG 225, shown in millilitres. The pack chip reads volumeMl.",
+      "input": {
+        "servingUnits": [
+          {
+            "labels": [{ "lang": "fr", "text": "unité" }, { "lang": "en", "text": "unit" }],
+            "volumeMl": 900,
+            "grams": 900,
+            "unit": "package"
+          }
+        ],
+        "displayUnit": "ml",
+        "basePortionG": 225,
+        "lang": "en"
+      },
+      "expected": [
+        { "kind": "multiplier", "label": "Half", "factor": 0.5 },
+        { "kind": "multiplier", "label": "1 Serving", "factor": 1 },
+        { "kind": "multiplier", "label": "Double", "factor": 2 },
+        { "kind": "pack", "label": "Whole pack", "grams": 900 }
+      ]
+    },
+    {
+      "id": "manufacturer-serving-is-the-portion-and-the-pack-a-chip",
+      "why": "SYNTHETIC: no indexed product carries a serving unit yet (website#220). Half a Ristorante as the manufacturer's serving: servingG 177.5 comes from it, neither unit is a chip, and the 355 g pack is \"Whole pack\".",
+      "input": {
+        "servingUnits": [
+          {
+            "labels": [{ "lang": "fr", "text": "unité" }, { "lang": "en", "text": "unit" }],
+            "volumeMl": 0,
+            "grams": 355,
+            "unit": "package"
+          },
+          {
+            "labels": [{ "lang": "en", "text": "serving" }],
+            "volumeMl": 0,
+            "grams": 177.5,
+            "unit": "serving"
+          }
+        ],
+        "displayUnit": "g",
+        "basePortionG": 177.5,
+        "lang": "en"
+      },
+      "expected": [
+        { "kind": "multiplier", "label": "Half", "factor": 0.5 },
+        { "kind": "multiplier", "label": "1 Serving", "factor": 1 },
+        { "kind": "multiplier", "label": "Double", "factor": 2 },
+        { "kind": "pack", "label": "Whole pack", "grams": 355 }
       ]
     }
   ]

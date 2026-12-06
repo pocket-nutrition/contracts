@@ -1,0 +1,49 @@
+{
+  "format": "pocket-nutrition/dishes",
+  "version": 1,
+  "exportedAt": "2026-12-02T18:40:00Z",
+  "exportedBy": {
+    "platform": "ios",
+    "appVersion": "2027.3.1"
+  },
+  "dishes": [
+    {
+      "name": "Velouté de carottes",
+      "servings": 2,
+      "colour": "carrot",
+      "tags": [
+        "hiver"
+      ],
+      "ingredients": [
+        {
+          "ingredientId": "carrot",
+          "label": "Carotte",
+          "quantity": 300,
+          "unit": "g",
+          "cookingMethod": "boiled",
+          "measuredState": "raw",
+          "note": "bio",
+          "brand": null
+        },
+        {
+          "ingredientId": "potato",
+          "label": "Pomme de terre",
+          "quantity": 200,
+          "unit": "g",
+          "cookingMethod": "boiled",
+          "measuredState": "raw",
+          "cut": "cubes"
+        }
+      ]
+    }
+  ],
+  "favourites": [],
+  "collections": [
+    {
+      "name": "Hiver",
+      "dishes": [
+        "Velouté de carottes"
+      ]
+    }
+  ]
+}

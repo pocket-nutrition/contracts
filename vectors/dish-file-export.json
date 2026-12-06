@@ -1,0 +1,556 @@
+{
+  "suite": "dish-file-export",
+  "description": "The file an app writes for its dishes and favourite foods, compared as JSON (canonical, keys sorted), not as bytes. Input store: dishes (name, servings, favourite from the \"dish:<id>\" pin, foods) and favourite foods, each food as MealItem holds it (ingredientId or null, label, quantity = quantityG, unit = portion.unit or \"g\", cookingMethod, measuredState). Output: format \"pocket-nutrition/dishes\", version 1, exportedAt as given (UTC, seconds, \"Z\"), dishes in store order with names trimmed, favourite written only when true, a dish with no food left out, ingredientId written only when present, label always. Nothing else leaves the phone: no ids, dates, use counts, availability, portion data, and no nutrition value.",
+  "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
+  "cases": [
+    {
+      "id": "mockup-phone",
+      "why": "The phone that wrote the sample file: its three dishes and four favourites give exactly samples/dish-file/mes-plats-2026-12-02.pndishes.",
+      "input": {
+        "store": {
+          "dishes": [
+            {
+              "name": "Chili sin carne",
+              "servings": 4,
+              "favourite": false,
+              "ingredients": [
+                {
+                  "ingredientId": "kidney_bean",
+                  "label": "Haricots rouges",
+                  "quantity": 480,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "cooked"
+                },
+                {
+                  "ingredientId": "canned_tomato",
+                  "label": "Tomates concassées",
+                  "quantity": 400,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                },
+                {
+                  "ingredientId": "onion",
+                  "label": "Oignon",
+                  "quantity": 150,
+                  "unit": "g",
+                  "cookingMethod": "fried",
+                  "measuredState": "raw"
+                },
+                {
+                  "ingredientId": "red_bell_pepper",
+                  "label": "Poivron rouge",
+                  "quantity": 150,
+                  "unit": "g",
+                  "cookingMethod": "fried",
+                  "measuredState": "raw"
+                },
+                {
+                  "ingredientId": "sweet_corn",
+                  "label": "Maïs doux",
+                  "quantity": 140,
+                  "unit": "g",
+                  "cookingMethod": "raw",
+                  "measuredState": "raw"
+                },
+                {
+                  "ingredientId": "olive_oil",
+                  "label": "Huile d’olive",
+                  "quantity": 15,
+                  "unit": "g",
+                  "cookingMethod": "raw",
+                  "measuredState": "raw"
+                }
+              ]
+            },
+            {
+              "name": "Taboulé",
+              "servings": 2,
+              "favourite": false,
+              "ingredients": [
+                {
+                  "ingredientId": "bulgur",
+                  "label": "Boulghour",
+                  "quantity": 120,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                },
+                {
+                  "ingredientId": "tomato",
+                  "label": "Tomate",
+                  "quantity": 200,
+                  "unit": "g",
+                  "cookingMethod": "raw",
+                  "measuredState": "raw"
+                },
+                {
+                  "ingredientId": "cucumber",
+                  "label": "Concombre",
+                  "quantity": 150,
+                  "unit": "g",
+                  "cookingMethod": "raw",
+                  "measuredState": "raw"
+                },
+                {
+                  "ingredientId": null,
+                  "label": "Jus de citron",
+                  "quantity": 30,
+                  "unit": "ml",
+                  "cookingMethod": "raw",
+                  "measuredState": "raw"
+                }
+              ]
+            },
+            {
+              "name": "Porridge du matin",
+              "servings": 1,
+              "favourite": true,
+              "ingredients": [
+                {
+                  "ingredientId": "rolled_oat",
+                  "label": "Flocons d’avoine",
+                  "quantity": 50,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                },
+                {
+                  "ingredientId": "semi_skimmed_milk",
+                  "label": "Lait demi-écrémé",
+                  "quantity": 200,
+                  "unit": "ml",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                },
+                {
+                  "ingredientId": "banana",
+                  "label": "Banane",
+                  "quantity": 120,
+                  "unit": "g",
+                  "cookingMethod": "raw",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": [
+            {
+              "ingredientId": "plain_yogurt",
+              "label": "Yaourt nature",
+              "quantity": 125,
+              "unit": "g",
+              "cookingMethod": "raw",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "apple",
+              "label": "Pomme",
+              "quantity": 150,
+              "unit": "g",
+              "cookingMethod": "raw",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "almond",
+              "label": "Amandes",
+              "quantity": 30,
+              "unit": "g",
+              "cookingMethod": "raw",
+              "measuredState": "raw"
+            },
+            {
+              "ingredientId": "egg",
+              "label": "Œuf",
+              "quantity": 58,
+              "unit": "g",
+              "cookingMethod": "boiled",
+              "measuredState": "cooked"
+            }
+          ]
+        },
+        "exportedAt": "2026-12-02T18:40:00Z"
+      },
+      "expected": {
+        "format": "pocket-nutrition/dishes",
+        "version": 1,
+        "exportedAt": "2026-12-02T18:40:00Z",
+        "dishes": [
+          {
+            "name": "Chili sin carne",
+            "servings": 4,
+            "ingredients": [
+              {
+                "ingredientId": "kidney_bean",
+                "label": "Haricots rouges",
+                "quantity": 480,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "cooked"
+              },
+              {
+                "ingredientId": "canned_tomato",
+                "label": "Tomates concassées",
+                "quantity": 400,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "onion",
+                "label": "Oignon",
+                "quantity": 150,
+                "unit": "g",
+                "cookingMethod": "fried",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "red_bell_pepper",
+                "label": "Poivron rouge",
+                "quantity": 150,
+                "unit": "g",
+                "cookingMethod": "fried",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "sweet_corn",
+                "label": "Maïs doux",
+                "quantity": 140,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "olive_oil",
+                "label": "Huile d’olive",
+                "quantity": 15,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          },
+          {
+            "name": "Taboulé",
+            "servings": 2,
+            "ingredients": [
+              {
+                "ingredientId": "bulgur",
+                "label": "Boulghour",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "tomato",
+                "label": "Tomate",
+                "quantity": 200,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "cucumber",
+                "label": "Concombre",
+                "quantity": 150,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "label": "Jus de citron",
+                "quantity": 30,
+                "unit": "ml",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          },
+          {
+            "name": "Porridge du matin",
+            "servings": 1,
+            "favourite": true,
+            "ingredients": [
+              {
+                "ingredientId": "rolled_oat",
+                "label": "Flocons d’avoine",
+                "quantity": 50,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "semi_skimmed_milk",
+                "label": "Lait demi-écrémé",
+                "quantity": 200,
+                "unit": "ml",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "banana",
+                "label": "Banane",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          }
+        ],
+        "favourites": [
+          {
+            "ingredientId": "plain_yogurt",
+            "label": "Yaourt nature",
+            "quantity": 125,
+            "unit": "g",
+            "cookingMethod": "raw",
+            "measuredState": "raw"
+          },
+          {
+            "ingredientId": "apple",
+            "label": "Pomme",
+            "quantity": 150,
+            "unit": "g",
+            "cookingMethod": "raw",
+            "measuredState": "raw"
+          },
+          {
+            "ingredientId": "almond",
+            "label": "Amandes",
+            "quantity": 30,
+            "unit": "g",
+            "cookingMethod": "raw",
+            "measuredState": "raw"
+          },
+          {
+            "ingredientId": "egg",
+            "label": "Œuf",
+            "quantity": 58,
+            "unit": "g",
+            "cookingMethod": "boiled",
+            "measuredState": "cooked"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dish-without-food-left-out",
+      "why": "A dish whose foods were all removed is not written: the schema needs one food, and the reader would refuse the app's own file.",
+      "input": {
+        "store": {
+          "dishes": [
+            {
+              "name": "Chili sin carne",
+              "servings": 4,
+              "favourite": false,
+              "ingredients": []
+            },
+            {
+              "name": "Taboulé",
+              "servings": 2,
+              "favourite": false,
+              "ingredients": [
+                {
+                  "ingredientId": "bulgur",
+                  "label": "Boulghour",
+                  "quantity": 120,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                },
+                {
+                  "ingredientId": "tomato",
+                  "label": "Tomate",
+                  "quantity": 200,
+                  "unit": "g",
+                  "cookingMethod": "raw",
+                  "measuredState": "raw"
+                },
+                {
+                  "ingredientId": "cucumber",
+                  "label": "Concombre",
+                  "quantity": 150,
+                  "unit": "g",
+                  "cookingMethod": "raw",
+                  "measuredState": "raw"
+                },
+                {
+                  "ingredientId": null,
+                  "label": "Jus de citron",
+                  "quantity": 30,
+                  "unit": "ml",
+                  "cookingMethod": "raw",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "exportedAt": "2026-12-02T18:40:00Z"
+      },
+      "expected": {
+        "format": "pocket-nutrition/dishes",
+        "version": 1,
+        "exportedAt": "2026-12-02T18:40:00Z",
+        "dishes": [
+          {
+            "name": "Taboulé",
+            "servings": 2,
+            "ingredients": [
+              {
+                "ingredientId": "bulgur",
+                "label": "Boulghour",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "tomato",
+                "label": "Tomate",
+                "quantity": 200,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "cucumber",
+                "label": "Concombre",
+                "quantity": 150,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "label": "Jus de citron",
+                "quantity": 30,
+                "unit": "ml",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          }
+        ],
+        "favourites": []
+      }
+    },
+    {
+      "id": "name-trimmed",
+      "why": "A name saved with trailing spaces is written trimmed, so the file never carries spaces the reader would drop anyway.",
+      "input": {
+        "store": {
+          "dishes": [
+            {
+              "name": " Taboulé  ",
+              "servings": 2,
+              "favourite": false,
+              "ingredients": [
+                {
+                  "ingredientId": "bulgur",
+                  "label": "Boulghour",
+                  "quantity": 120,
+                  "unit": "g",
+                  "cookingMethod": "boiled",
+                  "measuredState": "raw"
+                },
+                {
+                  "ingredientId": "tomato",
+                  "label": "Tomate",
+                  "quantity": 200,
+                  "unit": "g",
+                  "cookingMethod": "raw",
+                  "measuredState": "raw"
+                },
+                {
+                  "ingredientId": "cucumber",
+                  "label": "Concombre",
+                  "quantity": 150,
+                  "unit": "g",
+                  "cookingMethod": "raw",
+                  "measuredState": "raw"
+                },
+                {
+                  "ingredientId": null,
+                  "label": "Jus de citron",
+                  "quantity": 30,
+                  "unit": "ml",
+                  "cookingMethod": "raw",
+                  "measuredState": "raw"
+                }
+              ]
+            }
+          ],
+          "favourites": []
+        },
+        "exportedAt": "2026-12-02T18:40:00Z"
+      },
+      "expected": {
+        "format": "pocket-nutrition/dishes",
+        "version": 1,
+        "exportedAt": "2026-12-02T18:40:00Z",
+        "dishes": [
+          {
+            "name": "Taboulé",
+            "servings": 2,
+            "ingredients": [
+              {
+                "ingredientId": "bulgur",
+                "label": "Boulghour",
+                "quantity": 120,
+                "unit": "g",
+                "cookingMethod": "boiled",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "tomato",
+                "label": "Tomate",
+                "quantity": 200,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "ingredientId": "cucumber",
+                "label": "Concombre",
+                "quantity": 150,
+                "unit": "g",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              },
+              {
+                "label": "Jus de citron",
+                "quantity": 30,
+                "unit": "ml",
+                "cookingMethod": "raw",
+                "measuredState": "raw"
+              }
+            ]
+          }
+        ],
+        "favourites": []
+      }
+    },
+    {
+      "id": "empty-store",
+      "why": "An empty phone still writes a valid file with two empty lists; importing it is refused as \"empty\" (see dish-file-round-trip).",
+      "input": {
+        "store": {
+          "dishes": [],
+          "favourites": []
+        },
+        "exportedAt": "2026-12-02T18:40:00Z"
+      },
+      "expected": {
+        "format": "pocket-nutrition/dishes",
+        "version": 1,
+        "exportedAt": "2026-12-02T18:40:00Z",
+        "dishes": [],
+        "favourites": []
+      }
+    }
+  ]
+}

@@ -41,6 +41,9 @@ scripts/
 tokens/                        # design tokens, semantic map, cooking palette
 strings/                       # FR copy deck
 vectors/                       # shared behavioural test corpus
+schemas/                       # JSON Schemas of files the apps exchange (dish-file.v1.json)
+samples/                       # GENERATED example files for those schemas, from the sandbox
+docs/                          # one page per exchanged file format (dish-file.md)
 ```
 
 ## Why the upstream spec is not used directly
@@ -149,7 +152,7 @@ that is where divergence is invisible: two independent implementations of "round
 to one decimal" fail no compiler and no test either team writes, and show the user two different
 numbers.
 
-`vectors/` closes that gap — 144 cases across 17 suites, each with an `input`, an `expected`, and a
+`vectors/` closes that gap — 450 cases across 49 suites, each with an `input`, an `expected`, and a
 `why` explaining the invariant it pins. All three clients assert against the same files.
 
 The corpus is **generated from the sandbox's reference implementation**, which is the only place the
@@ -212,7 +215,7 @@ Every entry carries a `scope`: `shared` (reproduce everywhere), `sandbox` (the u
 screen and the API-gaps panel, which are researcher surfaces and must not ship in a product app), or
 `app` (wording the native clients have and the prototype does not — the local food journal, the
 about screen with its licence and attribution obligations, and the language switcher itself).
-Currently **99 shared, 19 sandbox-only and 29 app-only**; CI prints the same numbers, plus an `en`
+Currently **100 shared, 19 sandbox-only and 235 app-only**; CI prints the same numbers, plus an `en`
 coverage check over the shared+app entries, on every run, so a stale count or a missing translation
 is visible.
 
@@ -220,6 +223,14 @@ Two defects are **recorded rather than silently fixed**, because normalising cop
 owner's call: the sandbox mixes ASCII `'` with typographic `’`, and it uses two different emoji for
 `boiled`. The palette resolves the emoji to one value (🫧); the apostrophes are still mixed and
 flagged in `$extensions`.
+
+## Shared dish file
+
+`.pndishes` moves "Mes plats" and the favourite foods between phones, the same file on iOS and Android
+(contract 2.11.0). The shape is `schemas/dish-file.v1.json`; the behaviour (check order, refusal reasons,
+label fallback, the duplicate rule, export) is pinned by the `dish-file*` vectors, and the example files in
+`samples/dish-file/` are generated from those vectors by the sandbox. The file carries no nutrition value.
+Format, field mapping to both apps' dish stores and the rules: [`docs/dish-file.md`](docs/dish-file.md).
 
 ## Consuming this repo
 

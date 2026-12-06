@@ -1,0 +1,47 @@
+{
+  "suite": "search-filter",
+  "description": "Which catalogue pill of the add screen an API search result belongs to, from IngredientSuggestionWithNutrition.productType: \"ingredient\" and \"recipe\" -> \"foods\" (Aliments), \"off_product\" -> \"products\" (Vendu en magasin). Any other value, including null and a value the API adds later, -> null: shown under Tout only, in neither pill.",
+  "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
+  "cases": [
+    {
+      "id": "ingredient-is-a-food",
+      "why": "A curated Knowledge ingredient is under Aliments: the main case, the results the app can reason about.",
+      "input": {
+        "productType": "ingredient"
+      },
+      "expected": "foods"
+    },
+    {
+      "id": "recipe-is-a-food",
+      "why": "A catalogue recipe (\"Recette : …\") is under Aliments too: it is curated data, not a branded product, and not one of Mes plats.",
+      "input": {
+        "productType": "recipe"
+      },
+      "expected": "foods"
+    },
+    {
+      "id": "off-product-is-a-product",
+      "why": "An Open Food Facts product is under Vendu en magasin, the pill that exists so packaged foods can be found apart.",
+      "input": {
+        "productType": "off_product"
+      },
+      "expected": "products"
+    },
+    {
+      "id": "null-is-in-neither-pill",
+      "why": "A result without productType (legacy server) is listed under Tout only: guessing Aliments would file a product with the curated foods.",
+      "input": {
+        "productType": null
+      },
+      "expected": null
+    },
+    {
+      "id": "unknown-value-is-in-neither-pill",
+      "why": "productType is an open vocabulary: a value added later is shown under Tout only until the apps learn it, never forced into a pill.",
+      "input": {
+        "productType": "menu_item"
+      },
+      "expected": null
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "info": {
     "title": "Pocket Nutrition API",
     "description": "Predicts cooked nutritional profiles from raw ingredients and cooking methods. Results are served from an Elasticsearch cache on repeat queries; cache misses are forwarded to the pocket-nutrition-ml prediction service.",
-    "version": "2.5.1"
+    "version": "2.6.0"
   },
   "servers": [
     {
@@ -1463,7 +1463,8 @@
             "description": "Typical eating state from the knowledge base: 'raw' or 'cooked'; null when unknown"
           },
           "referenceNutrition": {
-            "$ref": "#/components/schemas/ReferenceNutritionResponse"
+            "$ref": "#/components/schemas/ReferenceNutritionResponse",
+            "description": "Reference macro-nutrient profile per 100 g; null when no nutrient data is available"
           }
         },
         "required": [
@@ -1601,11 +1602,12 @@
               "null"
             ],
             "format": "double",
-            "description": "Typical serving size in grams (100 g default)",
+            "description": "One serving (\"1 Part\") in the display unit: the manufacturer's serving (the 'serving' unit) when there is one, otherwise the knowledge or pack-derived portion, otherwise 100 g. Never 0. A client uses it as is.",
             "example": 100.0
           },
           "nutrition": {
-            "$ref": "#/components/schemas/NutritionalProfileResponse"
+            "$ref": "#/components/schemas/NutritionalProfileResponse",
+            "description": "Nutritional profile for the requested quantity/cooking context; null when not requested"
           },
           "servingUnits": {
             "type": "array",
@@ -1823,9 +1825,9 @@
     }
   },
   "x-pn-overlay": {
-    "contractsVersion": "2.6.0",
+    "contractsVersion": "2.24.0",
     "overlayVersion": 1,
-    "upstreamContractVersion": "2.5.1",
+    "upstreamContractVersion": "2.6.0",
     "generatedBy": "scripts/patch_spec.py",
     "note": "Generated file. Edit overlay.yaml and re-run; never edit this document."
   }

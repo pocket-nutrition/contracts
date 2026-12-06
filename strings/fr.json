@@ -177,13 +177,8 @@
     "thirdPartyTitle": {
       "fr": "Composants tiers",
       "en": "Third-party components",
-      "scope": "app"
-    },
-    "thirdPartyNone": {
-      "fr": "Aucune dépendance externe.",
-      "en": "No external dependencies.",
       "scope": "app",
-      "context": "iOS only, and true today: the target links nothing beyond the system frameworks. Android renders a list of components instead — their names and licence identifiers are proper nouns, not translatable copy, so they live in the client."
+      "context": "Heads the list of bundled third-party components. Each client renders that list itself: component names and licence identifiers are proper nouns, not translatable copy."
     },
     "close": {
       "fr": "Fermer",
@@ -617,6 +612,12 @@
       "scope": "shared",
       "context": "Shortcut-row anchor. Capital P, unlike the scale anchor \"1 part\". Verbatim from the source; both are asserted by vectors."
     },
+    "wholePack": {
+      "fr": "Le paquet",
+      "en": "Whole pack",
+      "scope": "shared",
+      "context": "Added in 2.18.0 (website#215). Last chip of the shortcut row (shortcut-profile `pack`) for a product whose pack differs from 1 Part (the API's servingG): sets the portion to the whole pack."
+    },
     "approx": {
       "fr": "≈ {value}",
       "en": "≈ {value}",
@@ -691,6 +692,20 @@
       "en": "C",
       "scope": "shared",
       "context": "Glucides. Note G means carbs here, not grams."
+    },
+    "salt": {
+      "fr": "Sel",
+      "en": "Salt",
+      "scope": "app",
+      "unit": "g",
+      "context": "Shown for the sodiumMg key everywhere a person reads a value: salt in g from sodium (salt-from-sodium vector). The apps already call it this on the targets screens."
+    },
+    "saturatedFatShort": {
+      "fr": "AG saturés",
+      "en": "Sat. fat",
+      "scope": "app",
+      "unit": "g",
+      "context": "Short name of saturatedFatG for the day card's lines and the Nutriments affichés list, where \"Acides gras saturés\" does not fit."
     }
   },
   "preview": {
@@ -750,12 +765,6 @@
         "en": "Unavailable",
         "scope": "shared"
       }
-    },
-    "save": {
-      "fr": "Enregistrer ce repas",
-      "en": "Save this meal",
-      "scope": "app",
-      "context": "Writes the analysed meal to the journal. The sandbox discards its results."
     }
   },
   "apiGaps": {
@@ -867,93 +876,113 @@
       "scope": "shared"
     },
     "catalog": {
-      "$comment": "The guided-correction taxonomy. CODES ARE NOT COPY: every `code` must match the API allowlist (FeedbackController ALLOWED_CATEGORIES / ALLOWED_CODES) or the submission is rejected. Order is UI order. Only `fr` and `placeholder` are translatable.",
+      "$comment": "The guided-correction taxonomy. CODES ARE NOT COPY: every `code` must match the API allowlist (FeedbackController ALLOWED_CATEGORIES / ALLOWED_CODES) or the submission is rejected. Order is UI order. Only `fr`/`en` and `placeholder`/`placeholderEn` are translatable.",
       "categories": [
         {
           "code": "nutrition",
           "fr": "Valeurs nutritionnelles",
+          "en": "Nutrition values",
           "errors": [
             {
               "code": "energy",
               "fr": "Énergie",
+              "en": "Energy",
               "input": "number",
               "suffix": "kcal"
             },
             {
               "code": "protein",
               "fr": "Protéines",
+              "en": "Protein",
               "input": "number",
               "suffix": "g"
             },
             {
               "code": "fat",
               "fr": "Lipides",
+              "en": "Fat",
               "input": "number",
               "suffix": "g"
             },
             {
               "code": "carbs",
               "fr": "Glucides",
+              "en": "Carbohydrates",
               "input": "number",
               "suffix": "g"
             },
             {
               "code": "fiber",
               "fr": "Fibres",
+              "en": "Fibre",
               "input": "number",
               "suffix": "g"
             },
             {
               "code": "other_nutrient",
               "fr": "Autre nutriment",
+              "en": "Other nutrient",
               "input": "text",
-              "placeholder": "ex : vitamine C ~ 12 mg"
+              "placeholder": "ex : vitamine C ~ 12 mg",
+              "placeholderEn": "e.g. vitamin C ~ 12 mg"
             }
           ]
         },
         {
           "code": "identity",
           "fr": "Identité",
+          "en": "Identity",
           "errors": [
             {
               "code": "name_fr",
               "fr": "Nom (français)",
+              "en": "Name (French)",
               "input": "text",
-              "placeholder": "nom correct en français"
+              "placeholder": "nom correct en français",
+              "placeholderEn": "correct French name"
             },
             {
               "code": "name_en",
               "fr": "Nom (anglais)",
+              "en": "Name (English)",
               "input": "text",
-              "placeholder": "correct English name"
+              "placeholder": "correct English name",
+              "placeholderEn": "correct English name"
             },
             {
               "code": "food_group",
               "fr": "Groupe alimentaire",
+              "en": "Food group",
               "input": "select",
               "options": "foodGroups"
             },
             {
               "code": "aliases",
               "fr": "Noms alternatifs / synonymes",
+              "en": "Other names / synonyms",
               "input": "text",
-              "placeholder": "ex : poivre, poivre moulu"
+              "placeholder": "ex : poivre, poivre moulu",
+              "placeholderEn": "e.g. pepper, ground pepper"
             },
             {
               "code": "wrong_ingredient",
               "fr": "Mauvais ingrédient reconnu",
+              "en": "Wrong food recognised",
               "input": "text",
-              "placeholder": "le bon ingrédient serait…"
+              "placeholder": "le bon ingrédient serait…",
+              "placeholderEn": "the right food would be…"
             }
           ]
         },
         {
           "code": "measures",
           "fr": "Mesures & portions",
+          "en": "Measures & portions",
           "errors": [
             {
               "code": "reference_weight",
               "fr": "Poids de référence",
+              "en": "Reference weight",
               "input": "number-unit",
               "units": [
                 "g",
@@ -964,6 +993,7 @@
             {
               "code": "serving_unit",
               "fr": "Unité de mesure manquante (ex : pincée)",
+              "en": "Missing measure (e.g. pinch)",
               "input": "select",
               "options": "servingUnits",
               "hint": "serving_units"
@@ -971,6 +1001,7 @@
             {
               "code": "display_unit",
               "fr": "Unité d'affichage",
+              "en": "Display unit",
               "input": "select",
               "options": "displayUnits",
               "hint": "display_unit"
@@ -978,12 +1009,14 @@
             {
               "code": "serving_mode",
               "fr": "Mode de portion",
+              "en": "Portion mode",
               "input": "select",
               "options": "servingModes"
             },
             {
               "code": "density",
               "fr": "Densité",
+              "en": "Density",
               "input": "number",
               "suffix": "g/ml"
             }
@@ -992,16 +1025,19 @@
         {
           "code": "cooking",
           "fr": "Cuisson",
+          "en": "Cooking",
           "errors": [
             {
               "code": "yield",
               "fr": "Rendement après cuisson",
+              "en": "Weight after cooking",
               "input": "number",
               "suffix": "%"
             },
             {
               "code": "cooking_method",
               "fr": "Méthode de cuisson manquante",
+              "en": "Missing cooking method",
               "input": "select",
               "options": "cookingMethods",
               "hint": "cooking_method"
@@ -1009,6 +1045,7 @@
             {
               "code": "raw_cooked",
               "fr": "Se mange cru / cuit",
+              "en": "Eaten raw / cooked",
               "input": "select",
               "options": "rawCooked",
               "hint": "raw_cooked"
@@ -1018,12 +1055,15 @@
         {
           "code": "other",
           "fr": "Autre / nouvelle information",
+          "en": "Other / new information",
           "errors": [
             {
               "code": "free",
               "fr": "Autre remarque",
+              "en": "Other remark",
               "input": "text",
-              "placeholder": "décrivez le problème ou la nouvelle information"
+              "placeholder": "décrivez le problème ou la nouvelle information",
+              "placeholderEn": "describe the problem or the new information"
             }
           ]
         }
@@ -1034,31 +1074,38 @@
           "options": [
             {
               "code": "pinch",
-              "fr": "pincée"
+              "fr": "pincée",
+              "en": "pinch"
             },
             {
               "code": "teaspoon",
-              "fr": "cuillère à café"
+              "fr": "cuillère à café",
+              "en": "teaspoon"
             },
             {
               "code": "tablespoon",
-              "fr": "cuillère à soupe"
+              "fr": "cuillère à soupe",
+              "en": "tablespoon"
             },
             {
               "code": "cup",
-              "fr": "tasse"
+              "fr": "tasse",
+              "en": "cup"
             },
             {
               "code": "handful",
-              "fr": "poignée"
+              "fr": "poignée",
+              "en": "handful"
             },
             {
               "code": "small_handful",
-              "fr": "petite poignée"
+              "fr": "petite poignée",
+              "en": "small handful"
             },
             {
               "code": "glass",
-              "fr": "verre"
+              "fr": "verre",
+              "en": "glass"
             }
           ]
         },
@@ -1067,87 +1114,108 @@
           "options": [
             {
               "code": "meat",
-              "fr": "viande"
+              "fr": "viande",
+              "en": "meat"
             },
             {
               "code": "fish",
-              "fr": "poisson"
+              "fr": "poisson",
+              "en": "fish"
             },
             {
               "code": "shellfish",
-              "fr": "fruits de mer"
+              "fr": "fruits de mer",
+              "en": "shellfish"
             },
             {
               "code": "vegetable",
-              "fr": "légume"
+              "fr": "légume",
+              "en": "vegetable"
             },
             {
               "code": "cereal",
-              "fr": "céréale"
+              "fr": "céréale",
+              "en": "cereal"
             },
             {
               "code": "dairy",
-              "fr": "produit laitier"
+              "fr": "produit laitier",
+              "en": "dairy"
             },
             {
               "code": "beverage",
-              "fr": "boisson"
+              "fr": "boisson",
+              "en": "drink"
             },
             {
               "code": "egg",
-              "fr": "œuf"
+              "fr": "œuf",
+              "en": "egg"
             },
             {
               "code": "fat",
-              "fr": "matière grasse"
+              "fr": "matière grasse",
+              "en": "fat"
             },
             {
               "code": "fruit",
-              "fr": "fruit"
+              "fr": "fruit",
+              "en": "fruit"
             },
             {
               "code": "legume",
-              "fr": "légumineuse"
+              "fr": "légumineuse",
+              "en": "legume"
             },
             {
               "code": "nut_seed",
-              "fr": "fruit à coque / graine"
+              "fr": "fruit à coque / graine",
+              "en": "nut / seed"
             },
             {
               "code": "spice_herb",
-              "fr": "épice / herbe"
+              "fr": "épice / herbe",
+              "en": "spice / herb"
             },
             {
               "code": "sweetener",
-              "fr": "édulcorant"
+              "fr": "édulcorant",
+              "en": "sweetener"
             },
             {
               "code": "baked_good",
-              "fr": "produit de boulangerie"
+              "fr": "produit de boulangerie",
+              "en": "baked good"
             },
             {
               "code": "sauce",
-              "fr": "sauce"
+              "fr": "sauce",
+              "en": "sauce"
             },
             {
               "code": "processed_meat",
-              "fr": "charcuterie"
+              "fr": "charcuterie",
+              "en": "cured meat"
             },
             {
               "code": "prepared_dish",
-              "fr": "plat préparé"
+              "fr": "plat préparé",
+              "en": "prepared dish"
             },
             {
               "code": "seaweed",
-              "fr": "algue"
+              "fr": "algue",
+              "en": "seaweed"
             },
             {
               "code": "alcohol",
-              "fr": "alcool"
+              "fr": "alcool",
+              "en": "alcohol"
             },
             {
               "code": "other",
-              "fr": "autre"
+              "fr": "autre",
+              "en": "other"
             }
           ]
         },
@@ -1156,31 +1224,38 @@
           "options": [
             {
               "code": "raw",
-              "fr": "cru"
+              "fr": "cru",
+              "en": "raw"
             },
             {
               "code": "boiled",
-              "fr": "bouilli"
+              "fr": "bouilli",
+              "en": "boiled"
             },
             {
               "code": "steamed",
-              "fr": "vapeur"
+              "fr": "vapeur",
+              "en": "steamed"
             },
             {
               "code": "grilled",
-              "fr": "grillé"
+              "fr": "grillé",
+              "en": "grilled"
             },
             {
               "code": "roasted",
-              "fr": "rôti"
+              "fr": "rôti",
+              "en": "roasted"
             },
             {
               "code": "fried",
-              "fr": "frit"
+              "fr": "frit",
+              "en": "fried"
             },
             {
               "code": "cooked",
-              "fr": "cuit (générique)"
+              "fr": "cuit (générique)",
+              "en": "cooked (generic)"
             }
           ]
         },
@@ -1188,19 +1263,23 @@
           "options": [
             {
               "code": "item",
-              "fr": "à l'unité"
+              "fr": "à l'unité",
+              "en": "by the piece"
             },
             {
               "code": "weight",
-              "fr": "au poids"
+              "fr": "au poids",
+              "en": "by weight"
             },
             {
               "code": "volume",
-              "fr": "au volume"
+              "fr": "au volume",
+              "en": "by volume"
             },
             {
               "code": "measure",
-              "fr": "à la mesure"
+              "fr": "à la mesure",
+              "en": "by the measure"
             }
           ]
         },
@@ -1208,11 +1287,13 @@
           "options": [
             {
               "code": "g",
-              "fr": "grammes (g)"
+              "fr": "grammes (g)",
+              "en": "grams (g)"
             },
             {
               "code": "ml",
-              "fr": "millilitres (ml)"
+              "fr": "millilitres (ml)",
+              "en": "millilitres (ml)"
             }
           ]
         },
@@ -1220,19 +1301,1334 @@
           "options": [
             {
               "code": "raw",
-              "fr": "cru"
+              "fr": "cru",
+              "en": "raw"
             },
             {
               "code": "cooked",
-              "fr": "cuit"
+              "fr": "cuit",
+              "en": "cooked"
             },
             {
               "code": "both",
-              "fr": "les deux"
+              "fr": "les deux",
+              "en": "both"
             }
           ]
         }
       }
+    }
+  },
+  "tabs": {
+    "$comment": "Added in contract 2.10.0 for the meal-logging rework validated on 2026-12-02 (pocket-nutrition-design products/proposals/meal-logging.md). Wholly `app`: the sandbox has none of these screens. The four tabs of topic 5, no central \"+\".",
+    "today": {
+      "fr": "Aujourd’hui",
+      "en": "Today",
+      "scope": "app",
+      "context": "First tab: today only."
+    },
+    "journal": {
+      "fr": "Journal",
+      "en": "Journal",
+      "scope": "app",
+      "context": "Second tab: one day at a time, slot by slot."
+    },
+    "dishes": {
+      "fr": "Mes plats",
+      "en": "My dishes",
+      "scope": "app",
+      "context": "Third tab. \"Mes plats\", not \"Recettes\": \"Recette : …\" already labels the catalogue's composite foods."
+    },
+    "settings": {
+      "fr": "Réglages",
+      "en": "Settings",
+      "scope": "app",
+      "platforms": {
+        "android": {
+          "fr": "Paramètres",
+          "en": "Settings"
+        }
+      },
+      "context": "Fourth tab. Each platform uses its own system's word: iOS's settings app is \"Réglages\", Android's is \"Paramètres\" (settings.title, which Android already shows). `platforms.android` carries the Android wording; a port picks by platform, not by language."
+    }
+  },
+  "mealSlots": {
+    "$comment": "Added in contract 2.10.0 for the meal-logging rework validated on 2026-12-02 (pocket-nutrition-design products/proposals/meal-logging.md). Wholly `app`: the sandbox has none of these screens. The four slots in the order the screens list them (breakfast, lunch, snack, dinner — the `day-slot-totals` vector order). French articles change with the slot (au déjeuner, en en-cas, de l’en-cas), so every phrase is written out per slot rather than built from a template.",
+    "name": {
+      "$comment": "Slot names: slot rows, the add screen's title (\"Déjeuner ⌄\"), the tray. The apps already use these exact words.",
+      "breakfast": {
+        "fr": "Petit-déjeuner",
+        "en": "Breakfast",
+        "scope": "app"
+      },
+      "lunch": {
+        "fr": "Déjeuner",
+        "en": "Lunch",
+        "scope": "app"
+      },
+      "snack": {
+        "fr": "En-cas",
+        "en": "Snack",
+        "scope": "app"
+      },
+      "dinner": {
+        "fr": "Dîner",
+        "en": "Dinner",
+        "scope": "app"
+      }
+    },
+    "addTo": {
+      "$comment": "Accessible label of the slot header's \"+\" (Aujourd’hui and Journal). Also the dish detail's main button, followed by \" · {time}\" (\"Ajouter au dîner · 19:30\"), the time being the platform's short time format.",
+      "breakfast": {
+        "fr": "Ajouter au petit-déjeuner",
+        "en": "Add to breakfast",
+        "scope": "app"
+      },
+      "lunch": {
+        "fr": "Ajouter au déjeuner",
+        "en": "Add to lunch",
+        "scope": "app"
+      },
+      "snack": {
+        "fr": "Ajouter en en-cas",
+        "en": "Add as a snack",
+        "scope": "app"
+      },
+      "dinner": {
+        "fr": "Ajouter au dîner",
+        "en": "Add to dinner",
+        "scope": "app"
+      }
+    },
+    "options": {
+      "$comment": "Accessible label of the slot menu button (••• / ⋮) in the Journal.",
+      "breakfast": {
+        "fr": "Options du petit-déjeuner",
+        "en": "Breakfast options",
+        "scope": "app"
+      },
+      "lunch": {
+        "fr": "Options du déjeuner",
+        "en": "Lunch options",
+        "scope": "app"
+      },
+      "snack": {
+        "fr": "Options de l’en-cas",
+        "en": "Snack options",
+        "scope": "app"
+      },
+      "dinner": {
+        "fr": "Options du dîner",
+        "en": "Dinner options",
+        "scope": "app"
+      }
+    },
+    "delete": {
+      "$comment": "Third, destructive item of the slot menu. Asks first (deleteConfirm).",
+      "breakfast": {
+        "fr": "Supprimer le petit-déjeuner",
+        "en": "Delete breakfast",
+        "scope": "app"
+      },
+      "lunch": {
+        "fr": "Supprimer le déjeuner",
+        "en": "Delete lunch",
+        "scope": "app"
+      },
+      "snack": {
+        "fr": "Supprimer l’en-cas",
+        "en": "Delete snack",
+        "scope": "app"
+      },
+      "dinner": {
+        "fr": "Supprimer le dîner",
+        "en": "Delete dinner",
+        "scope": "app"
+      }
+    },
+    "deleteConfirm": {
+      "$comment": "Title of the confirmation; body slotMenu.deleteBody, buttons slotMenu.deleteAction and slotMenu.cancel.",
+      "breakfast": {
+        "fr": "Supprimer le petit-déjeuner ?",
+        "en": "Delete breakfast?",
+        "scope": "app"
+      },
+      "lunch": {
+        "fr": "Supprimer le déjeuner ?",
+        "en": "Delete lunch?",
+        "scope": "app"
+      },
+      "snack": {
+        "fr": "Supprimer l’en-cas ?",
+        "en": "Delete snack?",
+        "scope": "app"
+      },
+      "dinner": {
+        "fr": "Supprimer le dîner ?",
+        "en": "Delete dinner?",
+        "scope": "app"
+      }
+    },
+    "yesterday": {
+      "$comment": "First section of the add screen's Récents tab: yesterday's foods for this slot, one tap on \"+\" to repeat them. Replaces the home screen's \"Comme hier\" chip, which the rework removes.",
+      "breakfast": {
+        "fr": "Hier au petit-déjeuner",
+        "en": "Yesterday at breakfast",
+        "scope": "app"
+      },
+      "lunch": {
+        "fr": "Hier au déjeuner",
+        "en": "Yesterday at lunch",
+        "scope": "app"
+      },
+      "snack": {
+        "fr": "Hier en en-cas",
+        "en": "Yesterday as a snack",
+        "scope": "app"
+      },
+      "dinner": {
+        "fr": "Hier au dîner",
+        "en": "Yesterday at dinner",
+        "scope": "app"
+      }
+    },
+    "usually": {
+      "$comment": "Second section of the Récents tab (rank-recents). The apps already show these exact words in today's builder.",
+      "breakfast": {
+        "fr": "Souvent au petit-déjeuner",
+        "en": "Often at breakfast",
+        "scope": "app"
+      },
+      "lunch": {
+        "fr": "Souvent au déjeuner",
+        "en": "Often at lunch",
+        "scope": "app"
+      },
+      "snack": {
+        "fr": "Souvent en en-cas",
+        "en": "Often as a snack",
+        "scope": "app"
+      },
+      "dinner": {
+        "fr": "Souvent au dîner",
+        "en": "Often at dinner",
+        "scope": "app"
+      }
+    },
+    "trayTitle": {
+      "$comment": "Title of the meal tray once pulled up, above addScreen.trayFoods.",
+      "breakfast": {
+        "fr": "Mon petit-déjeuner",
+        "en": "My breakfast",
+        "scope": "app"
+      },
+      "lunch": {
+        "fr": "Mon déjeuner",
+        "en": "My lunch",
+        "scope": "app"
+      },
+      "snack": {
+        "fr": "Mon en-cas",
+        "en": "My snack",
+        "scope": "app"
+      },
+      "dinner": {
+        "fr": "Mon dîner",
+        "en": "My dinner",
+        "scope": "app"
+      }
+    }
+  },
+  "slotMenu": {
+    "$comment": "Added in contract 2.10.0 for the meal-logging rework validated on 2026-12-02 (pocket-nutrition-design products/proposals/meal-logging.md). Wholly `app`: the sandbox has none of these screens. The Journal's slot menu (UIMenu on iOS, DropdownMenu on Android): three actions that already exist. \"Changer l’heure ou le repas\" is gone (revision 2): a meal moves from its own header. \"Refaire maintenant\" (logAgain) was removed in 2.12.0 (website#201): the menu keeps saveAsDish and delete; an empty slot on Aujourd’hui offers slotFoods.sameAsYesterday instead.",
+    "saveAsDish": {
+      "fr": "Enregistrer comme plat",
+      "en": "Save as dish",
+      "scope": "app",
+      "context": "Opens SaveDishSheet / SaveDishDialog. The apps' existing wording."
+    },
+    "deleteBody": {
+      "fr": "Tous les aliments notés à ce repas seront retirés du journal.",
+      "en": "Every food logged at this meal will be removed from the journal.",
+      "scope": "app",
+      "context": "Body of the confirmation under mealSlots.deleteConfirm."
+    },
+    "deleteAction": {
+      "fr": "Supprimer",
+      "en": "Delete",
+      "scope": "app",
+      "context": "Destructive button of that confirmation."
+    },
+    "cancel": {
+      "fr": "Annuler",
+      "en": "Cancel",
+      "scope": "app"
+    }
+  },
+  "today": {
+    "$comment": "Added in contract 2.10.0 for the meal-logging rework validated on 2026-12-02 (pocket-nutrition-design products/proposals/meal-logging.md). Wholly `app`: the sandbox has none of these screens. Aujourd’hui, in topic 1d's order (validated, decision 14): the date, one line with the day's key figure, the four slot rows, then \"Bilan du jour\". Figures come from the `kcal-figure`, `day-slot-totals` and `grouped-number` vectors; {kcal}, {consumed} and {target} are already formatted with grouped-number.",
+    "title": {
+      "fr": "Aujourd’hui",
+      "en": "Today",
+      "scope": "app",
+      "context": "Screen title, above the date (platform long date format, \"Mercredi 2 décembre\")."
+    },
+    "headerRemaining": {
+      "fr": "{kcal} kcal restantes · {consumed} / {target}",
+      "en": "{kcal} kcal left · {consumed} / {target}",
+      "scope": "app",
+      "context": "The one-line key figure with targets on, kcal-figure kind \"remaining\": \"885 kcal restantes · 1 215 / 2 100\". {kcal} is in serif, the rest in sans, after a small ring glyph. Since 2.20.0 a U+00A0 no-break space joins {kcal} and \"kcal\" in the three header lines, so they never wrap apart (website#225, as the kcal-text vector)."
+    },
+    "headerBeyond": {
+      "fr": "{kcal} kcal au-delà · {consumed} / {target}",
+      "en": "{kcal} kcal over · {consumed} / {target}",
+      "scope": "app",
+      "context": "Same line, kcal-figure kind \"beyond\": \"120 kcal au-delà · 2 220 / 2 100\". Ink, never red."
+    },
+    "headerConsumed": {
+      "fr": "{kcal} kcal aujourd’hui",
+      "en": "{kcal} kcal today",
+      "scope": "app",
+      "context": "Same line with targets off (kcal-figure kind \"consumed\"): \"1 215 kcal aujourd’hui\"."
+    },
+    "mealsHeader": {
+      "fr": "Repas du jour",
+      "en": "Today’s meals",
+      "scope": "app",
+      "context": "Section label above the four slot rows."
+    },
+    "summaryHeader": {
+      "fr": "Bilan du jour",
+      "en": "Day summary",
+      "scope": "app",
+      "context": "Section label above the stats card, under the slots."
+    },
+    "notLoggedYet": {
+      "fr": "Pas encore noté",
+      "en": "Nothing logged yet",
+      "scope": "app",
+      "context": "Second line of an empty slot row (day-slot-totals meals = 0), beside its \"+\". Never \"0 kcal\"."
+    },
+    "add": {
+      "fr": "Ajouter",
+      "en": "Add",
+      "scope": "app",
+      "context": "Android's extended FAB on Aujourd’hui and Journal; opens the add screen on the slot of the current time. iOS uses a \"+\" in the navigation bar labelled journal.add."
+    }
+  },
+  "slotFoods": {
+    "$comment": "Added in contract 2.12.0 for one slot view (website#201, parts A and B; pocket-nutrition-design products/proposals/day-slots.md). Wholly `app`: the sandbox has none of these screens. A slot on Aujourd’hui and in the Journal is one list of foods: tapping a food opens its sheet (portion, cooking; since 2.19.0, website#221, no slot control), a swipe deletes it with an undo snackbar, and an empty slot on Aujourd’hui offers yesterday’s same slot (since 2.19.0, for Déjeuner and Dîner, yesterday’s lunch and dinner as two lines). Part C (2.13.0): every food is saved at once as its own record; a food waiting for POST /nutrition shows `computing`, one saved offline `toCompute` (since 2.17.0 with `retryOffline` or `retryUnreachable` and its countdown), and each add is followed by `addedFood` or `added` with `undo`.",
+    "editA11y": {
+      "fr": "Modifier",
+      "en": "Edit",
+      "scope": "app",
+      "context": "VoiceOver/TalkBack action on a food row of a slot: opens the food’s sheet. The row’s second action is journal.delete."
+    },
+    "deleteFood": {
+      "fr": "Supprimer l’aliment",
+      "en": "Delete food",
+      "scope": "app",
+      "context": "Destructive text button at the bottom of the food sheet, under its OK (addScreen.rowDone). Deletes at once, then the `deleted` snackbar."
+    },
+    "deleted": {
+      "fr": "« {food} » supprimé",
+      "en": "“{food}” deleted",
+      "scope": "app",
+      "context": "Undo snackbar after a food is deleted (swipe or the sheet), 5 s, with `undo`. {food} is the food’s label; the guillemets keep the participle agreeing with the entry rather than with the food’s own gender and number. French puts a no-break space inside the guillemets."
+    },
+    "undo": {
+      "fr": "Annuler",
+      "en": "Undo",
+      "scope": "app",
+      "context": "Action of the snackbars (`deleted`, `added`) and, since 2.16.0, of the add screen's strip (addScreen.lastAdded): puts back exactly what the action changed."
+    },
+    "computing": {
+      "fr": "calcul…",
+      "en": "calculating…",
+      "scope": "app",
+      "context": "After the food sheet’s P/G/L line while POST /nutrition answers a change: \"P 6 g · G 70 g · L 1 g · calcul…\". Lower case: it continues the line."
+    },
+    "saved": {
+      "fr": "enregistré",
+      "en": "saved",
+      "scope": "app",
+      "context": "The same place once the answer is written to the journal: \"P 6 g · G 70 g · L 1 g · enregistré\"."
+    },
+    "toCompute": {
+      "fr": "à calculer",
+      "en": "to calculate",
+      "scope": "app",
+      "context": "Added in 2.13.0 (website#201 part C). A food saved without its figures yet (added or edited offline, or the server could not be reached): in place of the row’s kcal, after a cloud icon, and after the food sheet’s P/G/L line. Lower case. It is asked again every 30 s while the app is in front (see `retryOffline`), when the app comes back to the front, and on iOS when the connection returns."
+    },
+    "retryOffline": {
+      "fr": "Hors ligne · nouvel essai dans {seconds} s",
+      "en": "Offline · retrying in {seconds} s",
+      "scope": "app",
+      "context": "Added in 2.17.0 (website#212), replacing toComputeNote (removed). One line under a slot holding a food `toCompute`, in that food’s sheet and in the add screen’s strip (addScreen.lastAdded), with errors.retry at its right. The last request found no connection (no network, DNS failure, no route). {seconds} counts down from 30 to 1, one attempt every 30 s while the app is in front; during an attempt the line reads `computing`. French puts a no-break space before the unit."
+    },
+    "retryUnreachable": {
+      "fr": "Serveur injoignable · nouvel essai dans {seconds} s",
+      "en": "Server unreachable · retrying in {seconds} s",
+      "scope": "app",
+      "context": "Added in 2.17.0 (website#212). The same line when the phone is online but the API did not answer: a timeout, a refused connection or a 5xx."
+    },
+    "retryOfflineA11y": {
+      "fr": "Hors ligne, nouvel essai dans moins de 30 secondes",
+      "en": "Offline, retrying in less than 30 seconds",
+      "scope": "app",
+      "context": "Added in 2.17.0. VoiceOver/TalkBack label of `retryOffline`: static, so a screen reader is not interrupted by the countdown every second."
+    },
+    "retryUnreachableA11y": {
+      "fr": "Serveur injoignable, nouvel essai dans moins de 30 secondes",
+      "en": "Server unreachable, retrying in less than 30 seconds",
+      "scope": "app",
+      "context": "Added in 2.17.0. VoiceOver/TalkBack label of `retryUnreachable`, static for the same reason."
+    },
+    "addedFood": {
+      "fr": "« {food} » ajouté",
+      "en": "“{food}” added",
+      "scope": "app",
+      "context": "Added in 2.13.0. Undo snackbar after one food is added outside the add screen (a dish of one food from its detail), 5 s, with `undo`. Since 2.16.0 (website#211) the add screen shows no add snackbar: its strip (addScreen.lastAdded) carries `undo`. Same guillemets rule as `deleted`."
+    },
+    "trayComputing": {
+      "fr": "+ {count} en calcul…",
+      "en": "+ {count} calculating…",
+      "scope": "app",
+      "context": "Added in 2.13.0. After the add screen’s collapsed slot bar total while foods of the slot wait for POST /nutrition: \"512 kcal + 1 en calcul…\". The total leaves them out until they are computed."
+    },
+    "trayToCompute": {
+      "fr": "+ {count} à calculer",
+      "en": "+ {count} to calculate",
+      "scope": "app",
+      "context": "Added in 2.13.0. The same place for foods saved offline (`toCompute`)."
+    },
+    "sameAsYesterday": {
+      "fr": "J’ai mangé la même chose qu’hier",
+      "en": "I ate the same as yesterday",
+      "scope": "app",
+      "context": "Action in an empty Petit-déjeuner or En-cas on Aujourd’hui when the same slot held foods yesterday. Copies those foods into today’s slot at once, with the same figures, then the `added` snackbar. Never offered on a past day. Since 2.19.0 (website#222) an empty Déjeuner or Dîner offers sameAsYesterdayLunch and sameAsLastNight instead."
+    },
+    "sameAsYesterdayLunch": {
+      "fr": "Comme hier midi",
+      "en": "Same as yesterday lunch",
+      "scope": "app",
+      "context": "Added in 2.19.0 (website#222). First of the two lines of an empty Déjeuner or Dîner on Aujourd’hui, for leftovers: copies yesterday’s Déjeuner into today’s empty slot at once, with the same figures, then the `added` snackbar. Under it, as for sameAsYesterday, the foods and their kcal. Shown only when yesterday’s Déjeuner held foods."
+    },
+    "sameAsLastNight": {
+      "fr": "Comme hier soir",
+      "en": "Same as last night",
+      "scope": "app",
+      "context": "Added in 2.19.0 (website#222). Second line of the same offer: copies yesterday’s Dîner. Shown only when yesterday’s Dîner held foods; with neither line, the slot shows today.notLoggedYet alone."
+    },
+    "added": {
+      "$comment": "Undo snackbar after sameAsYesterday, and after a dish is added to a slot from its detail, 5 s, with `undo`. On the add screen since 2.16.0, the first line of the strip (addScreen.lastAdded) when several foods were added at once (a recipe, a dish, a dictation, a photo), with their kcal and `undo`.",
+      "one": {
+        "fr": "1 aliment ajouté",
+        "en": "1 food added",
+        "scope": "app"
+      },
+      "many": {
+        "fr": "{count} aliments ajoutés",
+        "en": "{count} foods added",
+        "scope": "app",
+        "plural": "fr: `one` at 0 and 1, `many` from 2; en: `one` at exactly 1, `many` otherwise"
+      }
+    }
+  },
+  "dayCard": {
+    "$comment": "Added in contract 2.10.0 for the meal-logging rework validated on 2026-12-02 (pocket-nutrition-design products/proposals/meal-logging.md). Wholly `app`: the sandbox has none of these screens. The stats card (\"Bilan du jour\") of topics 1 and 1b. The value texts of its lines are pinned whole by the `nutrient-line` vector (including the limit word), and which lines it draws by `card-lines`; the entries below are the words around them.",
+    "ringRemaining": {
+      "fr": "restantes",
+      "en": "left",
+      "scope": "app",
+      "context": "Small word under the ring's figure (\"885\" / \"restantes\"), kcal-figure kind \"remaining\"."
+    },
+    "ringBeyond": {
+      "fr": "au-delà",
+      "en": "over",
+      "scope": "app",
+      "context": "Same place, kind \"beyond\": the ring stays full and the figure is the kcal past the target."
+    },
+    "ringA11yRemaining": {
+      "fr": "{kcal} kcal restantes sur {target}",
+      "en": "{kcal} kcal left of {target}",
+      "scope": "app",
+      "context": "Accessible label of the ring, kind \"remaining\"."
+    },
+    "ringA11yBeyond": {
+      "fr": "{kcal} kcal au-delà de l’objectif de {target}",
+      "en": "{kcal} kcal over the {target} target",
+      "scope": "app",
+      "context": "Accessible label of the ring, kind \"beyond\"."
+    },
+    "consumed": {
+      "fr": "Consommé",
+      "en": "Eaten",
+      "scope": "app",
+      "context": "Label over \"1 215 / 2 100 kcal\" beside the ring (targets on)."
+    },
+    "consumedToday": {
+      "fr": "Consommé aujourd’hui",
+      "en": "Eaten today",
+      "scope": "app",
+      "context": "Label over the large kcal figure, targets off."
+    },
+    "limit": {
+      "fr": "limite",
+      "en": "limit",
+      "scope": "app",
+      "context": "The word in a limit line, \"0,5 g · limite 5 g\" (nutrient-line, which pins the whole text in both languages)."
+    },
+    "unknown": {
+      "fr": "—",
+      "en": "—",
+      "scope": "app",
+      "context": "A line whose total is unknown (meals saved before per-meal nutrients). nutrient-line returns it; never 0 and never a guess."
+    },
+    "seeOthers": {
+      "one": {
+        "fr": "Voir l’autre",
+        "en": "See 1 more",
+        "scope": "app"
+      },
+      "many": {
+        "fr": "Voir les {count} autres",
+        "en": "See {count} more",
+        "scope": "app",
+        "plural": "fr: `one` at 0 and 1, `many` from 2; en: `one` at exactly 1, `many` otherwise (see $extensions.pn.interpolation)."
+      },
+      "$comment": "Last row of the card when more than six nutrients are chosen; opens Détail du jour. Pinned by `card-lines`, which returns the text: French says \"l’autre\" for exactly one hidden nutrient (count is never 0 here)."
+    },
+    "openDetailA11y": {
+      "fr": "Ouvrir le détail du jour",
+      "en": "Open the day detail",
+      "scope": "app",
+      "context": "Accessible label of the card, which opens Détail du jour."
+    }
+  },
+  "nutrientsShown": {
+    "$comment": "Added in contract 2.10.0 for the meal-logging rework validated on 2026-12-02 (pocket-nutrition-design products/proposals/meal-logging.md). Wholly `app`: the sandbox has none of these screens. Réglages / Paramètres → Nutriments affichés (topic 1b, decision 11). With targets on, this list is the targets' watch list: one setting, not two. Nutrient names are the apps' existing names (nutrients.* here, and the apps' nutrientName for the rest), with nutrients.salt for sodiumMg.",
+    "title": {
+      "fr": "Nutriments affichés",
+      "en": "Nutrients shown",
+      "scope": "app",
+      "context": "Screen title and the settings row that opens it."
+    },
+    "subtitle": {
+      "fr": "Les calories restent toujours en haut de la carte.",
+      "en": "Calories always stay at the top of the card.",
+      "scope": "app",
+      "context": "Under the title: kcal is not in the list."
+    },
+    "reset": {
+      "fr": "Par défaut",
+      "en": "Default",
+      "scope": "app",
+      "context": "Navigation-bar button: back to the three macros."
+    },
+    "sectionChosen": {
+      "one": {
+        "fr": "Sur l’accueil · {count} choisi",
+        "en": "On Today · {count} chosen",
+        "scope": "app"
+      },
+      "many": {
+        "fr": "Sur l’accueil · {count} choisis",
+        "en": "On Today · {count} chosen",
+        "scope": "app",
+        "plural": "fr: `one` at 0 and 1, `many` from 2; en: `one` at exactly 1, `many` otherwise (see $extensions.pn.interpolation)."
+      },
+      "$comment": "Header of the ticked list."
+    },
+    "capBand": {
+      "fr": "Au-delà de six : dans le Détail du jour",
+      "en": "Beyond six: in the Day detail",
+      "scope": "app",
+      "context": "Band drawn after the sixth ticked row, so the card's six-line cap (card-lines) is visible where it is set."
+    },
+    "others": {
+      "fr": "Autres nutriments",
+      "en": "Other nutrients",
+      "scope": "app",
+      "context": "Header of the unticked list."
+    },
+    "reorderA11y": {
+      "fr": "Déplacer {nutrient}",
+      "en": "Move {nutrient}",
+      "scope": "app",
+      "context": "Accessible label of a ticked row's drag handle."
+    }
+  },
+  "journalDay": {
+    "$comment": "Added in contract 2.10.0 for the meal-logging rework validated on 2026-12-02 (pocket-nutrition-design products/proposals/meal-logging.md). Wholly `app`: the sandbox has none of these screens. The Journal tab (topic 2): one day at a time on a week strip, slot sections with one \"+\" and the slot menu, one row per food. Slot names, \"+\" labels and the menu are in mealSlots and slotMenu. Times are stored but never shown.",
+    "calendarA11y": {
+      "fr": "Choisir une date",
+      "en": "Pick a date",
+      "scope": "app",
+      "context": "Calendar button beside the week strip; jumps further back."
+    },
+    "loggedDayA11y": {
+      "fr": "{date}, repas notés",
+      "en": "{date}, meals logged",
+      "scope": "app",
+      "context": "Accessible label of a week-strip day with a dot; {date} in the platform's long date format."
+    },
+    "macroSummary": {
+      "fr": "P {protein} g · G {carbs} g · L {fat} g",
+      "en": "P {protein} g · C {carbs} g · F {fat} g",
+      "scope": "app",
+      "context": "Under the day line and under each slot header (whole grams from day-slot-totals). Letters as nutrients.proteinAbbr / carbsAbbr / fatAbbr."
+    },
+    "deleteFood": {
+      "fr": "Supprimer",
+      "en": "Delete",
+      "scope": "app",
+      "context": "Swipe (iOS) or long-press (Android) action on a food row."
+    },
+    "favouriteFood": {
+      "fr": "Favori",
+      "en": "Favorite",
+      "scope": "app",
+      "context": "Second swipe / long-press action: stars the food (favourites, same file and key as the former \"Épingler\")."
+    },
+    "slotPickerA11y": {
+      "fr": "Repas : {slot}",
+      "en": "Meal: {slot}",
+      "scope": "app",
+      "context": "The \"Déjeuner ⌄\" control heading the add screen: picking another slot changes where the next foods go and moves nothing. Since 2.19.0 (website#221) the food sheet has no slot control."
+    },
+    "slotPickerHint": {
+      "fr": "Changer de repas",
+      "en": "Change meal",
+      "scope": "app",
+      "context": "Accessibility hint of that control."
+    }
+  },
+  "addScreen": {
+    "$comment": "Added in contract 2.10.0 for the meal-logging rework validated on 2026-12-02 (pocket-nutrition-design products/proposals/meal-logging.md). Wholly `app`: the sandbox has none of these screens. The add screen per slot (topic 3, decisions 3, 4 and 12): title \"Déjeuner ⌄\" (mealSlots.name + journalDay.slotPickerA11y), search field (search.placeholderSingle), tiles, filters by state, results with ★ and \"+\", the meal tray.",
+    "tileBarcode": {
+      "fr": "Code-barres",
+      "en": "Barcode",
+      "scope": "app",
+      "context": "Capture tile, visible while the field is empty. Works without a vault."
+    },
+    "tilePhoto": {
+      "fr": "Photo",
+      "en": "Photo",
+      "scope": "app",
+      "context": "Capture tile; locked without a vault."
+    },
+    "tileDictate": {
+      "fr": "Dicter",
+      "en": "Dictate",
+      "scope": "app",
+      "context": "Capture tile; locked without a vault."
+    },
+    "vaultLine": {
+      "fr": "Photo et dictée passent par votre coffre-fort.",
+      "en": "Photo and dictation go through your vault.",
+      "scope": "app",
+      "context": "Under the tiles when there is no vault: the tiles stay visible with a lock, and this line says why."
+    },
+    "vaultActivate": {
+      "fr": "Activer",
+      "en": "Turn on",
+      "scope": "app",
+      "context": "Link at the end of vaultLine; opens the vault setup."
+    },
+    "lockedA11y": {
+      "fr": "Nécessite le coffre-fort",
+      "en": "Needs the vault",
+      "scope": "app",
+      "context": "Accessibility value of a locked tile."
+    },
+    "tabRecents": {
+      "fr": "Récents",
+      "en": "Recent",
+      "scope": "app",
+      "context": "Empty-field tab (phone data), selected first: mealSlots.yesterday then mealSlots.usually."
+    },
+    "tabFavourites": {
+      "fr": "Favoris",
+      "en": "Favorites",
+      "scope": "app",
+      "context": "Empty-field tab: the starred foods."
+    },
+    "tabDishes": {
+      "fr": "Mes plats",
+      "en": "My dishes",
+      "scope": "app",
+      "context": "Empty-field tab: the phone's dishes."
+    },
+    "pillAll": {
+      "fr": "Tout",
+      "en": "All",
+      "scope": "app",
+      "context": "Typing pill, first: every API result (search-filter-counts `all`), with \"Sur ce téléphone\" on top, then the results in two sections (tout-sections, 2.16.0): pillFoods as a header, then pillProducts with two products and seeAllProducts. Order since 2.16.0 (website#211): Tout · Aliments · Vendu en magasin · Mes plats."
+    },
+    "pillDishes": {
+      "fr": "Mes plats",
+      "en": "My dishes",
+      "scope": "app",
+      "context": "Typing pill, last since 2.16.0 (website#211): the phone's dishes matching the text (dish-name-match). The one local filter kept while typing."
+    },
+    "pillFoods": {
+      "fr": "Aliments",
+      "en": "Foods",
+      "scope": "app",
+      "context": "Typing pill, second: API results with productType ingredient or recipe (search-filter). Also the header of Tout's first section (tout-sections `foods`), upper-cased as every add-screen section header."
+    },
+    "pillProducts": {
+      "fr": "Vendu en magasin",
+      "en": "Store-bought",
+      "scope": "app",
+      "context": "Typing pill, third: API results with productType off_product (search-filter). Changed in 2.16.0 (website#211) from \"Produits\" / \"Products\", which read as unclear, and moved from last to third so it is never cut by the screen edge (pill side padding 8, the row's right edge faded). Also the header of Tout's second section (tout-sections `products`). The row badge stays search.productBadge."
+    },
+    "seeAllProducts": {
+      "fr": "Voir les {count} produits",
+      "en": "See all {count} products",
+      "scope": "app",
+      "context": "Added in 2.16.0 (website#211, T3): the last row of Tout's \"Vendu en magasin\" section, followed by a chevron ›. Selects the pillProducts pill. {count} is that pill's count (tout-sections `seeAllProducts`), always 3 or more: the row is left out when every product is already shown."
+    },
+    "pillA11y": {
+      "one": {
+        "fr": "{filter}, {count} résultat",
+        "en": "{filter}, {count} result",
+        "scope": "app"
+      },
+      "many": {
+        "fr": "{filter}, {count} résultats",
+        "en": "{filter}, {count} results",
+        "scope": "app",
+        "plural": "fr: `one` at 0 and 1, `many` from 2; en: `one` at exactly 1, `many` otherwise (see $extensions.pn.interpolation)."
+      },
+      "$comment": "Accessible label of a pill; the visible pill is the name then its count. A pill at 0 stays in place, dimmed."
+    },
+    "sectionOnPhone": {
+      "fr": "Sur ce téléphone",
+      "en": "On this phone",
+      "scope": "app",
+      "context": "Section on top of Tout: matching dishes and favourites. Hidden under Aliments and Vendu en magasin."
+    },
+    "sectionCatalogue": {
+      "fr": "Catalogue",
+      "en": "Catalog",
+      "scope": "app",
+      "context": "Section of the API results under Aliments and Vendu en magasin. Under Tout, since 2.16.0, the results are split under the pillFoods and pillProducts headers instead (tout-sections)."
+    },
+    "termLabel": {
+      "fr": "pour « {term} »",
+      "en": "for “{term}”",
+      "scope": "app",
+      "context": "Light label above each term's results in a multi-food search (X-Segment-Count > 1): \"pour « saumon »\". No checkboxes, no \"Ajouter (n)\": each \"+\" adds one food (revision 2)."
+    },
+    "yourPortion": {
+      "fr": "votre portion",
+      "en": "your portion",
+      "scope": "app",
+      "context": "Detail of a favourite or recent row, after its weight: \"125 g · votre portion\"."
+    },
+    "addA11y": {
+      "fr": "Ajouter {name}",
+      "en": "Add {name}",
+      "scope": "app",
+      "context": "Accessible label of a result's \"+\": adds the food at once with its usual portion."
+    },
+    "addedA11y": {
+      "fr": "{name} ajouté",
+      "en": "{name} added",
+      "scope": "app",
+      "context": "Accessible label once the \"+\" has turned into a tick. Since 2.16.0 (website#211) a tap on a ticked row opens the food's sheet, announced with slotFoods.editA11y."
+    },
+    "favouriteAdd": {
+      "fr": "Ajouter aux favoris",
+      "en": "Add to favorites",
+      "scope": "app",
+      "context": "Accessible label of an empty ★. Any catalogue food can be starred (decision 4)."
+    },
+    "favouriteRemove": {
+      "fr": "Retirer des favoris",
+      "en": "Remove from favorites",
+      "scope": "app",
+      "context": "Accessible label of a filled ★."
+    },
+    "menuQuickAdd": {
+      "fr": "Saisie rapide",
+      "en": "Quick add",
+      "scope": "app",
+      "context": "Item of the add screen's ••• / ⋮ menu, for people who never discover that typing \"350\" offers \"Ajouter 350 kcal\"."
+    },
+    "quickAddField": {
+      "fr": "Énergie (kcal)",
+      "en": "Energy (kcal)",
+      "scope": "app",
+      "context": "The single field of the quick-add sheet; same bounds as parse-quick-add-kcal (1 to 5000)."
+    },
+    "trayFoods": {
+      "one": {
+        "fr": "{count} aliment",
+        "en": "{count} food",
+        "scope": "app"
+      },
+      "many": {
+        "fr": "{count} aliments",
+        "en": "{count} foods",
+        "scope": "app",
+        "plural": "fr: `one` at 0 and 1, `many` from 2; en: `one` at exactly 1, `many` otherwise (see $extensions.pn.interpolation)."
+      },
+      "$comment": "Under mealSlots.trayTitle in the pulled-up tray."
+    },
+    "traySummary": {
+      "one": {
+        "fr": "{slot} · {count} aliment",
+        "en": "{slot} · {count} food",
+        "scope": "app"
+      },
+      "many": {
+        "fr": "{slot} · {count} aliments",
+        "en": "{slot} · {count} foods",
+        "scope": "app",
+        "plural": "fr: `one` at 0 and 1, `many` from 2; en: `one` at exactly 1, `many` otherwise (see $extensions.pn.interpolation)."
+      },
+      "$comment": "First line of the collapsed tray: \"Déjeuner · 1 aliment\"; {slot} is mealSlots.name."
+    },
+    "trayExpandA11y": {
+      "fr": "Afficher le repas",
+      "en": "Show the meal",
+      "scope": "app",
+      "context": "Accessible label of the collapsed tray's handle and chevron."
+    },
+    "trayCollapse": {
+      "fr": "Réduire",
+      "en": "Collapse",
+      "scope": "app",
+      "context": "Button of the pulled-up tray."
+    },
+    "mealTotal": {
+      "fr": "Total du repas",
+      "en": "Meal total",
+      "scope": "app",
+      "context": "Label over the pulled-up tray's kcal."
+    },
+    "close": {
+      "fr": "Fermer",
+      "en": "Close",
+      "scope": "app",
+      "context": "Added in 2.13.0 (website#201 part C), replacing the tray’s \"Enregistrer\" (addScreen.save, removed) and the top-left \"Annuler\": every add is saved at once, so leaving discards nothing. iOS: the text button at the top left; Android: the content description of the back arrow."
+    },
+    "done": {
+      "fr": "Terminé",
+      "en": "Done",
+      "scope": "app",
+      "context": "Added in 2.15.0 (website#204): filled primary button at the right of the collapsed tray, after the kcal and P/G/L. Closes the add screen like `close`; every food is already saved. Not shown in dish mode (`saveDish` instead)."
+    },
+    "lastAdded": {
+      "fr": "Dernier ajout",
+      "en": "Last added",
+      "scope": "app",
+      "context": "Added in 2.16.0 (website#211, variant D+1). Accessibility label of the strip at the top of the collapsed tray that shows the last food added: its name and live kcal with slotFoods.undo, the portion ladder (portionScale) and the weight row; OK (rowDone) while the weight is typed. Several foods added at once show slotFoods.added and their kcal with slotFoods.undo, without the ladder. On the add screen it replaces the addedFood / added snackbars. Since 2.19.0 (website#223) the open strip replaces the tray's summary (traySummary, the kcal, P/G/L and `done` are hidden) and ends with its own rowDone, which only closes it: every change is already saved, and the summary with `done` comes back. It also closes on the next add, a new search, or when its food leaves the slot. While the weight is typed, only the OK beside the field shows."
+    },
+    "dishDiscardTitle": {
+      "fr": "Abandonner ce plat ?",
+      "en": "Discard this dish?",
+      "scope": "app",
+      "context": "Added in 2.13.0 (website#197). Dish mode only, which still saves with saveDish: asked when its \"Annuler\" (search.cancel) or the system back would drop a new dish or changes holding foods."
+    },
+    "dishDiscardBody": {
+      "fr": "Les aliments ajoutés ne seront pas enregistrés.",
+      "en": "The foods you added will not be saved.",
+      "scope": "app",
+      "context": "Added in 2.13.0. The dialog’s message under dishDiscardTitle."
+    },
+    "dishDiscardConfirm": {
+      "fr": "Abandonner",
+      "en": "Discard",
+      "scope": "app",
+      "context": "Added in 2.13.0. The dialog’s destructive action: closes the dish screen without saving."
+    },
+    "dishDiscardKeep": {
+      "fr": "Continuer",
+      "en": "Keep editing",
+      "scope": "app",
+      "context": "Added in 2.13.0. The dialog’s cancel action: back to the dish."
+    },
+    "saveDish": {
+      "fr": "Enregistrer le plat",
+      "en": "Save the dish",
+      "scope": "app",
+      "context": "The tray's button in dish mode (\"Nouveau plat\")."
+    },
+    "rowDone": {
+      "fr": "OK",
+      "en": "OK",
+      "scope": "app",
+      "context": "Button at the bottom of an open food row: closes it. One row open at a time (revision 1, step 1 of the plan). Also the food sheet's button, the OK beside the strip's weight field while it is typed, and since 2.19.0 (website#223) the last button of the add screen's strip (lastAdded), which closes the strip. Never two on screen at once."
+    },
+    "rowOpenA11y": {
+      "fr": "Modifier {name}",
+      "en": "Edit {name}",
+      "scope": "app",
+      "context": "Accessible label of a closed row's chevron down."
+    },
+    "rowCloseA11y": {
+      "fr": "Refermer {name}",
+      "en": "Close {name}",
+      "scope": "app",
+      "context": "Accessible label of an open row's chevron up."
+    }
+  },
+  "dictation": {
+    "$comment": "Added in contract 2.14.0 for the dictation panel (website#202, variant B; pocket-nutrition-design products/proposals/dictation.md). Wholly `app`. The add screen's \"Dicter\" tile (addScreen.tileDictate) is the only way to dictate: the search field has no microphone any more. Dicter opens a panel at the bottom (iOS: an inset panel a swipe does not dismiss; Android: a modal bottom sheet, system back stops and keeps the clip): the title, a hint, a ring with the seconds out of 60, a level meter, `send` and `erase`. From 50 s the ring and `remaining` turn amber and `hintLimit` replaces `hint`; at 60 s the clip stops and goes the way of `send`. After a stop, `sent` shows 5 s with slotFoods.undo, and the clip is uploaded only once it closes. Every value with a number of seconds keeps a non-breaking space before \"s\".",
+    "panelTitle": {
+      "fr": "Dictée · {slot}",
+      "en": "Dictation · {slot}",
+      "scope": "app",
+      "context": "Title of the panel while recording, after a red dot; {slot} is mealSlots.name (\"Dîner\")."
+    },
+    "hint": {
+      "fr": "Dites les aliments, les quantités et la cuisson.",
+      "en": "Say the foods, the amounts and how they were cooked.",
+      "scope": "app",
+      "context": "One line under the title while recording, before 50 s."
+    },
+    "hintLimit": {
+      "fr": "À 60 s, l’enregistrement s’arrête et s’envoie.",
+      "en": "At 60 s, the recording stops and is sent.",
+      "scope": "app",
+      "context": "Replaces `hint` from 50 s, in amber. At 60 s the clip stops and is sent, with the same 5 s `sent` and slotFoods.undo."
+    },
+    "seconds": {
+      "fr": "{seconds} s",
+      "en": "{seconds} s",
+      "scope": "app",
+      "context": "The large figure inside the ring: the whole seconds recorded so far (\"12 s\")."
+    },
+    "ofLimit": {
+      "fr": "sur {limit} s",
+      "en": "of {limit} s",
+      "scope": "app",
+      "context": "Under `seconds` inside the ring before 50 s (\"sur 60 s\")."
+    },
+    "remaining": {
+      "fr": "encore {seconds} s",
+      "en": "{seconds} s left",
+      "scope": "app",
+      "context": "Replaces `ofLimit` from 50 s, in amber (\"encore 8 s\"). Lower case."
+    },
+    "timeA11y": {
+      "one": {
+        "fr": "{seconds} seconde sur {limit}",
+        "en": "{seconds} second of {limit}",
+        "scope": "app"
+      },
+      "many": {
+        "fr": "{seconds} secondes sur {limit}",
+        "en": "{seconds} seconds of {limit}",
+        "scope": "app",
+        "plural": "fr: `one` at 0 and 1, `many` from 2; en: `one` at exactly 1, `many` otherwise (see $extensions.pn.interpolation)."
+      },
+      "$comment": "VoiceOver/TalkBack value of the ring (its label is panelTitle), read on demand, never announced every second."
+    },
+    "remainingA11y": {
+      "fr": "Encore {seconds} secondes",
+      "en": "{seconds} seconds left",
+      "scope": "app",
+      "context": "Announced once by VoiceOver/TalkBack when the recording reaches 50 s ({seconds} is 10)."
+    },
+    "send": {
+      "fr": "Arrêter et envoyer",
+      "en": "Stop and send",
+      "scope": "app",
+      "context": "The panel's one wide primary button: stops the recording and sends it, after the 5 s `sent` with slotFoods.undo. Replaces the old recording row's text button of the same words."
+    },
+    "erase": {
+      "fr": "Effacer",
+      "en": "Erase",
+      "scope": "app",
+      "context": "Text button under `send`, in the destructive colour: erases the clip, nothing is sent. Also the destructive action of the `eraseConfirmTitle` dialog. \"Annuler\" is kept for undo only."
+    },
+    "eraseA11y": {
+      "fr": "Effacer la dictée",
+      "en": "Erase the dictation",
+      "scope": "app",
+      "context": "Accessible label of `erase`."
+    },
+    "eraseConfirmTitle": {
+      "fr": "Effacer la dictée ?",
+      "en": "Erase the dictation?",
+      "scope": "app",
+      "context": "Asked once when `erase` is tapped after 10 s of recording or more; before that, `erase` erases at once. The recording goes on while the dialog shows."
+    },
+    "eraseConfirmBody": {
+      "fr": "Ce que vous avez dit jusqu’ici ne sera pas envoyé.",
+      "en": "What you have said so far will not be sent.",
+      "scope": "app",
+      "context": "The dialog's message under eraseConfirmTitle."
+    },
+    "eraseKeep": {
+      "fr": "Continuer",
+      "en": "Keep recording",
+      "scope": "app",
+      "context": "The dialog's cancel action: back to the recording."
+    },
+    "sent": {
+      "fr": "Dictée envoyée",
+      "en": "Dictation sent",
+      "scope": "app",
+      "context": "Snackbar after a stop (`send`, 60 s, or leaving the panel with system back on Android), 5 s, with slotFoods.undo. The clip is uploaded only when it closes; \"Annuler\" deletes the clip from the phone, so nothing was sent. Plain: no countdown line."
+    },
+    "erased": {
+      "fr": "Dictée effacée",
+      "en": "Dictation erased",
+      "scope": "app",
+      "context": "Snackbar after `erase`, 3 s, no undo."
+    }
+  },
+  "dishes": {
+    "$comment": "Added in contract 2.10.0 for the meal-logging rework validated on 2026-12-02 (pocket-nutrition-design products/proposals/meal-logging.md). Wholly `app`: the sandbox has none of these screens. The Mes plats tab (topic 4): list, detail editor, empty state. Kcal per portion is the dish's last POST /nutrition result, cached.",
+    "title": {
+      "fr": "Mes plats",
+      "en": "My dishes",
+      "scope": "app",
+      "context": "Screen title (tabs.dishes is the tab)."
+    },
+    "filterPlaceholder": {
+      "fr": "Chercher dans mes plats",
+      "en": "Search my dishes",
+      "scope": "app",
+      "context": "Filter field on the list; matches with the dish-name-match rule."
+    },
+    "ingredients": {
+      "one": {
+        "fr": "{count} ingrédient",
+        "en": "{count} ingredient",
+        "scope": "app"
+      },
+      "many": {
+        "fr": "{count} ingrédients",
+        "en": "{count} ingredients",
+        "scope": "app",
+        "plural": "fr: `one` at 0 and 1, `many` from 2; en: `one` at exactly 1, `many` otherwise (see $extensions.pn.interpolation)."
+      },
+      "$comment": "Second line of a dish row."
+    },
+    "perPortion": {
+      "fr": "la portion",
+      "en": "per portion",
+      "scope": "app",
+      "context": "Under the kcal of a dish row: \"357 kcal\" / \"la portion\"."
+    },
+    "kcalPerPortion": {
+      "fr": "kcal la portion",
+      "en": "kcal per portion",
+      "scope": "app",
+      "context": "After the figure in the dish detail's total: \"357 kcal la portion\"."
+    },
+    "new": {
+      "fr": "Nouveau plat",
+      "en": "New dish",
+      "scope": "app",
+      "context": "iOS \"+\" label and Android extended FAB: opens the add screen in dish mode."
+    },
+    "emptyTitle": {
+      "fr": "Aucun plat pour l’instant",
+      "en": "No dishes yet",
+      "scope": "app",
+      "context": "Empty state, one line."
+    },
+    "emptyAction": {
+      "fr": "Composer un plat",
+      "en": "Create a dish",
+      "scope": "app",
+      "context": "Empty state's one button; opens dish mode."
+    },
+    "renameA11y": {
+      "fr": "Renommer le plat",
+      "en": "Rename the dish",
+      "scope": "app",
+      "context": "Pencil beside the dish name."
+    },
+    "servingsLabel": {
+      "fr": "Pour",
+      "en": "Makes",
+      "scope": "app",
+      "context": "Left of the servings stepper: \"Pour\" / \"1 portion\"."
+    },
+    "servings": {
+      "one": {
+        "fr": "{count} portion",
+        "en": "{count} portion",
+        "scope": "app"
+      },
+      "many": {
+        "fr": "{count} portions",
+        "en": "{count} portions",
+        "scope": "app",
+        "plural": "fr: `one` at 0 and 1, `many` from 2; en: `one` at exactly 1, `many` otherwise (see $extensions.pn.interpolation)."
+      },
+      "$comment": "The servings stepper's value."
+    },
+    "ingredientsHeader": {
+      "fr": "Ingrédients",
+      "en": "Ingredients",
+      "scope": "app",
+      "context": "Section label of the dish's foods."
+    },
+    "addIngredient": {
+      "fr": "Ajouter un ingrédient",
+      "en": "Add an ingredient",
+      "scope": "app",
+      "context": "Last row of the foods; opens the add screen in dish mode."
+    },
+    "chooseOtherMeal": {
+      "fr": "Choisir un autre repas",
+      "en": "Choose another meal",
+      "scope": "app",
+      "context": "Under the main button (mealSlots.addTo + \" · {time}\"): adds the dish to another slot."
+    },
+    "duplicate": {
+      "fr": "Dupliquer",
+      "en": "Duplicate",
+      "scope": "app",
+      "context": "Detail ••• / ⋮ menu."
+    },
+    "duplicateName": {
+      "fr": "{name} (copie)",
+      "en": "{name} (copy)",
+      "scope": "app",
+      "context": "Name given to a duplicated dish."
+    },
+    "delete": {
+      "fr": "Supprimer",
+      "en": "Delete",
+      "scope": "app",
+      "context": "Detail ••• / ⋮ menu; asks first."
+    },
+    "deleteConfirm": {
+      "fr": "Supprimer « {name} » ?",
+      "en": "Delete “{name}”?",
+      "scope": "app",
+      "context": "Confirmation title."
+    },
+    "deleteBody": {
+      "fr": "Le plat est retiré de ce téléphone. Les repas déjà notés ne changent pas.",
+      "en": "The dish is removed from this phone. Meals already logged do not change.",
+      "scope": "app",
+      "context": "Confirmation body: dishes are local, and deleting one never touches the journal."
+    },
+    "toCheck": {
+      "fr": "À vérifier",
+      "en": "Check this",
+      "scope": "app",
+      "context": "Badge on a dish food that needs a look, such as one imported by its label only (dishFile.labelFallback)."
+    }
+  },
+  "dishFile": {
+    "$comment": "Added in contract 2.10.0 for the meal-logging rework validated on 2026-12-02 (pocket-nutrition-design products/proposals/meal-logging.md). Wholly `app`: the sandbox has none of these screens. The shared dish file (topic 6): one `.pndishes` file, the same on both apps, moved through the system share and open flows. The format's schema and vectors are step 7 of the plan; these are its words.",
+    "export": {
+      "fr": "Exporter mes plats",
+      "en": "Export my dishes",
+      "scope": "app",
+      "context": "Mes plats ••• / ⋮ menu: writes the file and opens the share sheet."
+    },
+    "import": {
+      "fr": "Importer des plats",
+      "en": "Import dishes",
+      "scope": "app",
+      "context": "Same menu: opens the file picker. Also the import sheet's title."
+    },
+    "fileName": {
+      "fr": "Mes plats {date}.pndishes",
+      "en": "My dishes {date}.pndishes",
+      "scope": "app",
+      "context": "Default file name; {date} is YYYY-MM-DD, never localised, so files sort by name."
+    },
+    "summaryDishes": {
+      "one": {
+        "fr": "{count} plat",
+        "en": "{count} dish",
+        "scope": "app"
+      },
+      "many": {
+        "fr": "{count} plats",
+        "en": "{count} dishes",
+        "scope": "app",
+        "plural": "fr: `one` at 0 and 1, `many` from 2; en: `one` at exactly 1, `many` otherwise (see $extensions.pn.interpolation)."
+      },
+      "$comment": "Import sheet subtitle: \"{file} · {dishes}, {favourites}\", as in \"Mes plats 2026-12-02.pndishes · 3 plats, 4 favoris\"."
+    },
+    "summaryFavourites": {
+      "one": {
+        "fr": "{count} favori",
+        "en": "{count} favorite",
+        "scope": "app"
+      },
+      "many": {
+        "fr": "{count} favoris",
+        "en": "{count} favorites",
+        "scope": "app",
+        "plural": "fr: `one` at 0 and 1, `many` from 2; en: `one` at exactly 1, `many` otherwise (see $extensions.pn.interpolation)."
+      },
+      "$comment": "Second count of that subtitle."
+    },
+    "alreadyHere": {
+      "fr": "Déjà dans vos plats",
+      "en": "Already in your dishes",
+      "scope": "app",
+      "context": "Badge on a dish already on the phone (same name ignoring case, same foods); that row starts unticked."
+    },
+    "recalculated": {
+      "fr": "Les calories seront recalculées à l’import.",
+      "en": "Calories will be recalculated on import.",
+      "scope": "app",
+      "context": "The file carries no nutrition: kcal per portion come from POST /nutrition after import."
+    },
+    "importAction": {
+      "one": {
+        "fr": "Importer {count} plat",
+        "en": "Import {count} dish",
+        "scope": "app"
+      },
+      "many": {
+        "fr": "Importer {count} plats",
+        "en": "Import {count} dishes",
+        "scope": "app",
+        "plural": "fr: `one` at 0 and 1, `many` from 2; en: `one` at exactly 1, `many` otherwise (see $extensions.pn.interpolation)."
+      },
+      "$comment": "Primary button, counting the ticked dishes."
+    },
+    "cancel": {
+      "fr": "Annuler",
+      "en": "Cancel",
+      "scope": "app",
+      "context": "Secondary button of the import sheet."
+    },
+    "imported": {
+      "one": {
+        "fr": "{count} plat importé",
+        "en": "{count} dish imported",
+        "scope": "app"
+      },
+      "many": {
+        "fr": "{count} plats importés",
+        "en": "{count} dishes imported",
+        "scope": "app",
+        "plural": "fr: `one` at 0 and 1, `many` from 2; en: `one` at exactly 1, `many` otherwise (see $extensions.pn.interpolation)."
+      },
+      "$comment": "Confirmation after import."
+    },
+    "errorNewer": {
+      "fr": "Ce fichier vient d’une version plus récente de l’application. Mettez-la à jour pour l’importer.",
+      "en": "This file comes from a newer version of the app. Update the app to import it.",
+      "scope": "app",
+      "context": "The file's `version` is higher than the one the app knows: refused with this message, never a crash."
+    },
+    "errorInvalid": {
+      "fr": "Ce fichier n’est pas un fichier de plats lisible.",
+      "en": "This file is not a readable dishes file.",
+      "scope": "app",
+      "context": "Not JSON, wrong `format`, or a field that fails the schema (a file edited by hand)."
+    },
+    "errorEmpty": {
+      "fr": "Ce fichier ne contient aucun plat.",
+      "en": "This file contains no dishes.",
+      "scope": "app",
+      "context": "A valid file with no dish and no favourite."
+    },
+    "labelFallback": {
+      "fr": "Aliment introuvable dans le catalogue, retrouvé par son nom : à vérifier.",
+      "en": "Food not found in the catalog, matched by its name: check it.",
+      "scope": "app",
+      "context": "Shown on a food whose ingredientId the catalogue no longer knows and that was found again by its `label`. Nothing is guessed silently."
+    }
+  },
+  "vault": {
+    "transferHint": {
+      "fr": "Vos {count} repas seront sauvegardés dans le coffre-fort tout de suite.",
+      "en": "Your {count} meals will be saved to the vault right away.",
+      "scope": "app",
+      "context": "Under the vault's create form when the journal holds two meals or more. {count} counts meals, one per day and slot holding at least one food, never journal records, since each food is saved as its own record (website#201, website#226)."
+    },
+    "transferHintOne": {
+      "fr": "Votre repas sera sauvegardé dans le coffre-fort tout de suite.",
+      "en": "Your meal will be saved to the vault right away.",
+      "scope": "app",
+      "context": "The same line when the journal holds exactly one meal (any number of foods in one slot of one day)."
+    },
+    "synced": {
+      "fr": "Journal synchronisé : {count} repas",
+      "en": "Journal synced: {count} meals",
+      "scope": "app",
+      "context": "The vault screen's status once the journal is up to date, two meals or more. {count} as in transferHint (website#226)."
+    },
+    "syncedOne": {
+      "fr": "Journal synchronisé : 1 repas",
+      "en": "Journal synced: 1 meal",
+      "scope": "app",
+      "context": "The same status with exactly one meal."
+    }
+  },
+  "recognitionNotice": {
+    "$comment": "Added in contract 2.22.0 for website#229, owner's wording of 2026-12-05. Wholly `app`: the sandbox has no photo or voice recognition. Shown wherever a person turns on or uses photo and voice recognition: the vault activation screen, the add screen's capture line, the photo and microphone explainers before first use, the dictation panel, and the recognition server setting. No purchase, payment or donation link goes with it.",
+    "title": {
+      "fr": "Reconnaissance photo et voix",
+      "en": "Photo and voice recognition",
+      "scope": "app",
+      "context": "Title of the dialog that shows `body` in full, opened from the info affordance next to `short` or next to addScreen.vaultLine."
+    },
+    "body": {
+      "fr": "La reconnaissance photo et voix est un service expérimental, fourni gratuitement par le projet avec une capacité limitée. Il peut être ralenti ou interrompu. Vous pouvez utiliser un autre serveur compatible dans Réglages › Serveur de reconnaissance.",
+      "en": "Photo and voice recognition is an experimental service, provided free by the project with limited capacity. It may be slowed down or interrupted. You can use another compatible server in Settings › Recognition server.",
+      "scope": "app",
+      "platforms": {
+        "android": {
+          "fr": "La reconnaissance photo et voix est un service expérimental, fourni gratuitement par le projet avec une capacité limitée. Il peut être ralenti ou interrompu. Vous pouvez utiliser un autre serveur compatible dans Paramètres › Serveur de reconnaissance.",
+          "en": "Photo and voice recognition is an experimental service, provided free by the project with limited capacity. It may be slowed down or interrupted. You can use another compatible server in Settings › Recognition server."
+        }
+      },
+      "context": "The full transparency text, owner's wording (website#229): keep it word for word. Shown in full on the vault activation screen, in the photo and microphone explainers before first use, in the recognition server setting, and in the `title` dialog. The path at the end names the app's real labels: the settings tab (tabs.settings, \"Réglages\" on iOS, \"Paramètres\" on Android, hence `platforms.android`) and the recognition server section, recognitionServer.title in both apps (renamed from \"Serveur de reconnaissance vocale\" / \"Voice recognition server\" in contract 2.23.0, website#231). A U+00A0 NO-BREAK SPACE before › keeps the separator off the start of a line. If either label changes, change this path with it."
+    },
+    "short": {
+      "fr": "Service expérimental et gratuit, à capacité limitée.",
+      "en": "Experimental, free service with limited capacity.",
+      "scope": "app",
+      "context": "The compact form, where `body` does not fit: under the capture tiles once photo and dictation are unlocked, and in the dictation panel. Always followed by an info affordance (moreA11y) that opens `body` in full, one tap away."
+    },
+    "moreA11y": {
+      "fr": "En savoir plus sur ce service",
+      "en": "More about this service",
+      "scope": "app",
+      "context": "Accessibility label of the info affordance that opens `body`, next to `short` and next to addScreen.vaultLine."
+    }
+  },
+  "recognitionServer": {
+    "$comment": "Added in contract 2.23.0 for website#231. Wholly `app`: the sandbox has no photo or voice recognition. The settings section where a person points the app at another recognition server. Meal photos and voice recordings both go to that server, so neither string names only one of them. recognitionNotice.body ends on the path to this section: change both together.",
+    "title": {
+      "fr": "Serveur de reconnaissance",
+      "en": "Recognition server",
+      "scope": "app",
+      "context": "Title of the recognition server section in the settings tab, next to the nutrition API's own server section. recognitionNotice.body names it at the end of its path, so the two must stay equal."
+    },
+    "body": {
+      "fr": "Les photos de repas et les enregistrements de votre voix sont envoyés au serveur indiqué ici, qui y retrouve les aliments. Ils restent sur le téléphone jusqu’à la réception du résultat (7 jours au maximum), puis ils sont supprimés. N’indiquez qu’un serveur de confiance.",
+      "en": "Meal photos and voice recordings are sent to the server set here, which finds the foods in them. They stay on the phone until the result has been received (7 days at most), then they are deleted. Only use a server you trust.",
+      "scope": "app",
+      "context": "First paragraph of the recognition server section, above recognitionNotice.body and the server address and API key fields. Says what goes to the server (photos and recordings), what for, how long it stays on the phone, and to set only a server one trusts."
+    }
+  },
+  "recognitionClosed": {
+    "$comment": "Added in contract 2.24.0 for website#232, owner's wording of 2026-12-05. Wholly `app`: the sandbox has no photo or voice recognition. The project's recognition server only takes captures from the vault accounts on its allow-list; any other account is told so instead of recording or photographing, and on the row of a capture the server refused (HTTP 403 with code `account_not_allowed`). No purchase, payment or donation link goes with it.",
+    "body": {
+      "fr": "La reconnaissance photo et voix n’est pas encore ouverte. Vous pouvez utiliser votre propre serveur dans Réglages › Serveur de reconnaissance.",
+      "en": "Photo and voice recognition is not open yet. You can use your own server in Settings › Recognition server.",
+      "scope": "app",
+      "platforms": {
+        "android": {
+          "fr": "La reconnaissance photo et voix n’est pas encore ouverte. Vous pouvez utiliser votre propre serveur dans Paramètres › Serveur de reconnaissance.",
+          "en": "Photo and voice recognition is not open yet. You can use your own server in Settings › Recognition server."
+        }
+      },
+      "context": "Shown when the recognition server answers that this account may not use it: in a dialog titled recognitionNotice.title, in place of starting a recording or opening the camera or library, when GET /access answers {\"allowed\": false}; and as the status line of a capture row the server refused at upload. Owner's wording: keep it. The path at the end names the app's real labels, like recognitionNotice.body: the settings tab (tabs.settings, \"Réglages\" on iOS, \"Paramètres\" on Android, hence `platforms.android`), a U+00A0 NO-BREAK SPACE before ›, then recognitionServer.title. If either label changes, change this path with it."
     }
   }
 }

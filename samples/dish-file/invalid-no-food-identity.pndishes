@@ -1,0 +1,20 @@
+{
+  "format": "pocket-nutrition/dishes",
+  "version": 1,
+  "exportedAt": "2026-12-02T18:40:00Z",
+  "dishes": [
+    {
+      "name": "Soupe du soir",
+      "servings": 2,
+      "ingredients": [
+        {
+          "quantity": 300,
+          "unit": "g",
+          "cookingMethod": "boiled",
+          "measuredState": "raw"
+        }
+      ]
+    }
+  ],
+  "favourites": []
+}

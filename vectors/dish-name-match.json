@@ -1,0 +1,106 @@
+{
+  "suite": "dish-name-match",
+  "description": "Whether a dish (Mes plats pill) or a favourite (Sur ce téléphone) matches the typed text. Both are folded: Unicode NFD, combining marks U+0300-U+036F removed, lower case, œ -> oe, æ -> ae, ’ -> ', whitespace runs collapsed to one space, trimmed. Match = the whole folded query is a substring of the folded name. The query is never split into terms. An empty or blank query matches nothing.",
+  "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
+  "cases": [
+    {
+      "id": "prefix-while-typing",
+      "why": "The mockups' case: typing \"sal\" finds \"Salade niçoise\" in Mes plats while the word is still half typed.",
+      "input": {
+        "name": "Salade niçoise",
+        "query": "sal"
+      },
+      "expected": true
+    },
+    {
+      "id": "accents-ignored",
+      "why": "\"nicoise\" typed without the cedilla finds \"Salade niçoise\": phones often drop accents, the match must not.",
+      "input": {
+        "name": "Salade niçoise",
+        "query": "nicoise"
+      },
+      "expected": true
+    },
+    {
+      "id": "case-ignored",
+      "why": "\"SALADE\" in capitals finds the dish: case never decides a match.",
+      "input": {
+        "name": "Salade niçoise",
+        "query": "SALADE"
+      },
+      "expected": true
+    },
+    {
+      "id": "ligature-folded",
+      "why": "\"oeuf\" finds \"Œuf mimosa\": œ is not decomposed by NFD, so it is folded to oe explicitly, as a French keyboard often types it.",
+      "input": {
+        "name": "Œuf mimosa",
+        "query": "oeuf"
+      },
+      "expected": true
+    },
+    {
+      "id": "ligature-in-the-query",
+      "why": "\"œuf\" typed with the ligature finds \"Oeuf dur\": the folding applies to both sides.",
+      "input": {
+        "name": "Oeuf dur",
+        "query": "œuf"
+      },
+      "expected": true
+    },
+    {
+      "id": "apostrophes-folded",
+      "why": "\"d'avoine\" with a straight apostrophe finds \"Porridge d’avoine\": the keyboard's apostrophe and the typographic one are the same letter here.",
+      "input": {
+        "name": "Porridge d’avoine",
+        "query": "d'avoine"
+      },
+      "expected": true
+    },
+    {
+      "id": "spaces-collapsed",
+      "why": "Extra spaces typed around and between words do not stop \"salade niçoise\" from matching.",
+      "input": {
+        "name": "Salade niçoise",
+        "query": "  salade   nicoise "
+      },
+      "expected": true
+    },
+    {
+      "id": "substring-not-only-word-start",
+      "why": "The rule is a plain substring: \"ade\" matches \"Salade\". Both apps must agree, so a word-start rule in one would diverge.",
+      "input": {
+        "name": "Salade niçoise",
+        "query": "ade"
+      },
+      "expected": true
+    },
+    {
+      "id": "multi-term-query-is-whole-text",
+      "why": "A multi-food query matches dishes against the whole text, so \"saumon riz haricots\" finds no dish named \"Saumon\" (doc, topic 3).",
+      "input": {
+        "name": "Saumon",
+        "query": "saumon riz haricots"
+      },
+      "expected": false
+    },
+    {
+      "id": "no-match",
+      "why": "\"yaourt\" does not match \"Salade niçoise\", which is why the Mes plats pill shows 0, dimmed, on that frame.",
+      "input": {
+        "name": "Salade niçoise",
+        "query": "yaourt"
+      },
+      "expected": false
+    },
+    {
+      "id": "blank-query-matches-nothing",
+      "why": "A blank field is the empty state with its own tabs, so a query of spaces matches no dish rather than all of them.",
+      "input": {
+        "name": "Salade niçoise",
+        "query": "   "
+      },
+      "expected": false
+    }
+  ]
+}

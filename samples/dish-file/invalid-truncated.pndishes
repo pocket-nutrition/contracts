@@ -1,0 +1,16 @@
+{
+  "format": "pocket-nutrition/dishes",
+  "version": 1,
+  "exportedAt": "2026-12-02T18:40:00Z",
+  "dishes": [
+    {
+      "name": "Chili sin carne",
+      "servings": 4,
+      "ingredients": [
+        {
+          "ingredientId": "kidney_bean",
+          "label": "Haricots rouges",
+          "quantity": 480,
+          "unit": "g",
+          "cookingMethod": "boiled",
+          "measuredState": "co

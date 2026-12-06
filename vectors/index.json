@@ -1,7 +1,7 @@
 {
   "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
   "note": "Behavioural corpus shared by the sandbox, Android and iOS. A consumer should assert on the full id set of each suite, not only the cases it happens to implement, so a skipped case fails loudly instead of passing silently.",
-  "totalCases": 275,
+  "totalCases": 450,
   "suites": [
     {
       "suite": "rounding",
@@ -96,14 +96,14 @@
     {
       "suite": "shortcut-profile",
       "file": "shortcut-profile.json",
-      "cases": 8,
-      "description": "The row of at most four quick buttons under the value field. With no usable serving unit it is the three base-portion multipliers (Demi / 1 Part / Double). With at least one, it becomes a single \"1 Part\" anchor plus up to three Knowledge increments. The item unit is excluded because the multipliers already cover it, and units rounding below 1 are dropped. INVARIANT: the result always has between 2 and 4 entries. The client never invents a volumetric unit — an absent one is a gap to fill in Knowledge."
+      "cases": 17,
+      "description": "The row of at most four quick buttons under the value field. With no usable serving unit it is the three base-portion multipliers (Demi / 1 Part / Double). With at least one, it becomes a single \"1 Part\" anchor plus up to three Knowledge increments. The item unit is excluded because the multipliers already cover it, and units rounding below 1 are dropped. INVARIANT: the result always has between 2 and 4 entries. The client never invents a volumetric unit — an absent one is a gap to fill in Knowledge. A product's `package` and `serving` units are not increments: `basePortionG` (the API's `servingG`) already is the serving resolved from them. The pack comes back as a last `pack` chip, \"Le paquet\", when it differs from `basePortionG` after rounding, and it takes one of the four places (website#215). `basePortionG` is optional for older cases; without it the pack always gets its chip."
     },
     {
       "suite": "shortcut-profile-en",
       "file": "shortcut-profile-en.json",
-      "cases": 8,
-      "description": "The English wording of shortcut-profile: Half / 1 Serving / Double, mirroring Demi / 1 Part / Double — a different label set from build-anchors-en's, same as the French pair. Same branch logic; only the fallback labels and the ServingUnit shape (labels: [{lang, text}]) differ. Added in contract 2.0.0. Hand-authored; the sandbox stays French-only and has no English reference implementation."
+      "cases": 12,
+      "description": "The English wording of shortcut-profile: Half / 1 Serving / Double, mirroring Demi / 1 Part / Double — a different label set from build-anchors-en's, same as the French pair. Same branch logic; only the fallback labels and the ServingUnit shape (labels: [{lang, text}]) differ. Added in contract 2.0.0. Hand-authored; the sandbox stays French-only and has no English reference implementation. Since 2.18.0 it also pins the `pack` chip, \"Whole pack\" (website#215)."
     },
     {
       "suite": "deduplicate-suggestions",
@@ -174,8 +174,8 @@
     {
       "suite": "daily-targets",
       "file": "daily-targets.json",
-      "cases": 16,
-      "description": "Daily nutrient targets for one person from the EFSA rows served by GET /reference-intakes. Select rows: population Adults (age >= 18) or Children, age band ageFrom <= age <= ageTo in years, sex from the basis (pregnancy and lactation force female; \"average\" computes female and male completely, then averages each field). Variants: energy keeps the row whose pal equals the profile PAL; zinc keeps \"(LPI n mg/day)\" with n = phytateMgPerDay (600 when absent); \"Postmenopausal\" rows are kept only when the profile is postmenopausal AND such a row matches the age, otherwise they are dropped. Rows with no number (ND, NA.) and rows whose nutrientKey is null are ignored. Fields: ar_kcal -> energy point target (min = max); pri, else ai -> min; ri -> min/max range; ul -> upperLimit; ar in other units and ssi are not targets. Pregnancy and lactation rows (matched on \"Nth trimester\" or \"0–6\"/\">6 months post partum\" when the description names a period) are added to the base value when isIncrement, else replace it. Units: g/kg bw per day x weightKg; E% x energy target / (100 x kcal per g: carbohydrates 4, protein 4, fat 9, saturated fat 9), after any energy increment; g/mg/µg per day converted to the key's unit (suffix Kcal, G, Mg, Ug); U+03BC and U+00B5 are the same micro sign. Rounding half-up: kcal and g to whole numbers, mg and µg to one decimal. Output sorted by nutrientKey; sources are the links of the rows used, sorted and de-duplicated (a replaced base row is not cited). Under 1 year, and pregnancy or lactation under 18, are unsupported."
+      "cases": 17,
+      "description": "Daily nutrient targets for one person from the EFSA rows served by GET /reference-intakes. Select rows: population Adults (age >= 18) or Children, age band ageFrom <= age <= ageTo in years, sex from the basis (pregnancy and lactation force female; \"average\" computes female and male completely, then averages each field). Variants: energy keeps the row whose pal equals the profile PAL; zinc keeps \"(LPI n mg/day)\" with n = phytateMgPerDay (600 when absent); \"Postmenopausal\" rows are kept only when the profile is postmenopausal AND such a row matches the age, otherwise they are dropped. Rows with no number (ND, NA.) and rows whose nutrientKey is null are ignored. Fields: ar_kcal -> energy point target (min = max); pri, else ai -> min; ri -> min/max range; ssi -> max, a limit not to exceed (min stays null unless a pri or ai sets it; it never sets upperLimit); ul -> upperLimit; ar in other units is not a target. Pregnancy and lactation rows (matched on \"Nth trimester\" or \"0–6\"/\">6 months post partum\" when the description names a period) are added to the base value when isIncrement, else replace it. Units: g/kg bw per day x weightKg; E% x energy target / (100 x kcal per g: carbohydrates 4, protein 4, fat 9, saturated fat 9), after any energy increment; g/mg/µg per day converted to the key's unit (suffix Kcal, G, Mg, Ug); U+03BC and U+00B5 are the same micro sign. Rounding half-up: kcal and g to whole numbers, mg and µg to one decimal. Output sorted by nutrientKey; sources are the links of the rows used, sorted and de-duplicated (a replaced base row is not cited). Under 1 year, and pregnancy or lactation under 18, are unsupported."
     },
     {
       "suite": "weight-for-day",
@@ -206,6 +206,96 @@
       "file": "self-comparison.json",
       "cases": 5,
       "description": "Today against the person's own recent days, for a nutrient with no target. Window: the 7 calendar days before the day (day - 7 to day - 1, inclusive), excluding the day itself; days whose total is null are skipped, not counted as 0. average = their mean rounded half-up to one decimal, null when there are none; percentOfAverage = round-half-up(total / unrounded mean x 100), null when total is null or the mean is 0."
+    },
+    {
+      "suite": "kcal-figure",
+      "file": "kcal-figure.json",
+      "cases": 10,
+      "description": "The day's key kcal figure on Aujourd'hui (meal-logging rework, topics 1 and 1d). consumedKcal = round-half-up of the day's unrounded kcal; with no target (null or <= 0, targets off) kind is \"consumed\" and kcal is that figure. Otherwise targetKcal = round-half-up of the target, left = targetKcal - consumedKcal computed on those two WHOLE numbers (so \"885 restantes\" and \"1 215 / 2 100\" add up on screen); left >= 0 -> kind \"remaining\", kcal = left; left < 0 -> kind \"beyond\", kcal = -left (\"120 kcal au-delà\", ink, never red). kcal is never negative."
+    },
+    {
+      "suite": "day-slot-totals",
+      "file": "day-slot-totals.json",
+      "cases": 6,
+      "description": "Sums of saved meals per slot and for the day (Aujourd'hui slot rows, Journal slot headers and day line). Output: slots, always the four in the order breakfast, lunch, snack, dinner, and day. Each figure is round-half-up of its own unrounded sum, whole kcal and whole grams, summed in input order; the day is NOT the sum of the rounded slots and may differ from it by one. meals counts the meals summed: a slot with 0 meals shows \"Pas encore noté\", never \"0 kcal\". Inputs are each meal's saved totals, which every meal has."
+    },
+    {
+      "suite": "salt-from-sodium",
+      "file": "salt-from-sodium.json",
+      "cases": 7,
+      "description": "Salt in grams from the API's sodium in mg, for the \"Sel\" line of the day card: sodiumMg x 2.5 / 1000, computed in that order, then round-half-up to one decimal. null (unknown) stays null. The same conversion the targets screens already use for the sodium limit, so the line and its \"limite 5 g\" agree."
+    },
+    {
+      "suite": "grouped-number",
+      "file": "grouped-number.json",
+      "cases": 10,
+      "description": "A number already rounded, as the day card and the slot rows print it. Integer part grouped by three from 1000 up, with U+202F NARROW NO-BREAK SPACE in French and a comma in English; decimal comma (fr) or point (en); no decimal part on a whole number. NOT a locale formatter: stringify, group, substitute, exactly as french-number and english-number do, which stay ungrouped for the screens that already use them."
+    },
+    {
+      "suite": "kcal-text",
+      "file": "kcal-text.json",
+      "cases": 5,
+      "description": "A whole kcal figure with its unit, as the slot headers, the food rows, the \"Comme hier\" lines and the add screen's strip print it: grouped-number of the value, then U+00A0 NO-BREAK SPACE, then \"kcal\", in both languages, so a wrapping line never splits the figure from its unit (website#225). The value is already whole."
+    },
+    {
+      "suite": "nutrient-line",
+      "file": "nutrient-line.json",
+      "cases": 17,
+      "description": "The value text of one line of the day card (topic 1b) and whether it draws a bar. Value rounded half-up in the key's unit (kcal and g whole, mg and µg one decimal; unit from the key suffix Kcal/Mg/Ug, else g); sodiumMg is shown as salt in g, one decimal (salt-from-sodium), target included. Numbers printed with grouped-number. total null -> \"—\", no bar. No target (null, or min and max both null) -> \"{v} {unit}\", no bar. Limit (max only) -> \"{v} {unit} · limite {max} {unit}\" (en \"limit\"), bar, limit: true. Otherwise \"{v} / {ref} {unit}\" with ref = min, else max (day-progress's reference), bar. The bar's fill is day-progress's percent, capped at 100. A U+00A0 NO-BREAK SPACE joins every figure to its unit, as kcal-text (website#225)."
+    },
+    {
+      "suite": "card-lines",
+      "file": "card-lines.json",
+      "cases": 11,
+      "description": "Which chosen nutrients (\"Nutriments affichés\", in the person's order) the day card draws. energyKcal and repeats are dropped (kcal is always on top, never a line). Up to 3 left -> layout \"compact\" (topic 1's card). More -> layout \"list\", at most 6 lines in order; hidden = the rest; more = the last row's label: null when nothing is hidden, \"Voir l’autre\" / \"See 1 more\" for one, \"Voir les N autres\" / \"See N more\" from two. That row opens Détail du jour, which shows every chosen nutrient."
+    },
+    {
+      "suite": "search-filter",
+      "file": "search-filter.json",
+      "cases": 5,
+      "description": "Which catalogue pill of the add screen an API search result belongs to, from IngredientSuggestionWithNutrition.productType: \"ingredient\" and \"recipe\" -> \"foods\" (Aliments), \"off_product\" -> \"products\" (Vendu en magasin). Any other value, including null and a value the API adds later, -> null: shown under Tout only, in neither pill."
+    },
+    {
+      "suite": "dish-name-match",
+      "file": "dish-name-match.json",
+      "cases": 11,
+      "description": "Whether a dish (Mes plats pill) or a favourite (Sur ce téléphone) matches the typed text. Both are folded: Unicode NFD, combining marks U+0300-U+036F removed, lower case, œ -> oe, æ -> ae, ’ -> ', whitespace runs collapsed to one space, trimmed. Match = the whole folded query is a substring of the folded name. The query is never split into terms. An empty or blank query matches nothing."
+    },
+    {
+      "suite": "search-filter-counts",
+      "file": "search-filter-counts.json",
+      "cases": 5,
+      "description": "The count on each pill while typing, in their on-screen order Tout · Aliments · Vendu en magasin · Mes plats (website#211). all = every API result (local matches are not added: \"Sur ce téléphone\" is a section of Tout, not part of its count); dishes = dishes whose name matches the query (dish-name-match); foods and products = API results by search-filter. A result in neither pill counts in all only. A pill at 0 stays in place, dimmed."
+    },
+    {
+      "suite": "tout-sections",
+      "file": "tout-sections.json",
+      "cases": 6,
+      "description": "Tout while typing as two sections (T3, website#211). foods = \"Aliments\": every API result that is not a product by search-filter (ingredient, recipe, and results in neither pill), in server order. products = \"Vendu en magasin\": the first two products, in server order. seeAllProducts = the N of \"Voir les N produits ›\" (the products pill's count), a row that selects that pill; null when no product is left out. An empty section is hidden. Above both, \"Sur ce téléphone\" is unchanged."
+    },
+    {
+      "suite": "dish-file-duplicate",
+      "file": "dish-file-duplicate.json",
+      "cases": 15,
+      "description": "Whether an imported dish is \"Déjà dans vos plats\": same name and same foods. Names are equal once folded as in dish-name-match (NFD, marks removed, lower case, œ/æ, ’ -> ', spaces collapsed, trimmed). Foods are equal as a multiset, order ignored, each food being: its identity (the ingredientId when it has one, else its folded label), its exact quantity, unit, cookingMethod and measuredState. servings and the favourite star are not compared. A food with an id never equals one without, even with the same label."
+    },
+    {
+      "suite": "dish-file",
+      "file": "dish-file.json",
+      "cases": 45,
+      "description": "Importing a shared dish file (.pndishes, schema contracts schemas/dish-file.v1.json). Input: the file as `text`, or as `file` (serialise it to JSON first); the catalogue (ingredient id -> name); the dishes and favourite pin keys already on the phone. Checks run in this order and the first failure decides: JSON parse after dropping a leading U+FEFF, else \"invalid\"; a JSON object whose format is \"pocket-nutrition/dishes\", else \"invalid\"; version an integer >= 1, else \"invalid\"; version > 1 -> \"newer-version\" (before the shape, which may have changed); then the v1 shape, where one bad dish or food refuses the whole file (\"invalid\"); no dish and no favourite -> \"empty\". Fields the reader does not know are ignored at every level; a null optional is absent. Each food resolves: id in catalogue -> \"catalogue\" (label kept, or the catalogue name when the file has none); no id -> \"label\"; unknown id with a label -> \"label-fallback\" (id dropped, flagged to check); unknown id and no label -> \"unresolved\" (kept by id, flagged). alreadyHere on a dish follows dish-file-duplicate against the existing dishes, on the foods as written. A favourite's key is \"food:<id>|<cookingMethod>|<measuredState>\" (null without an id), alreadyHere when the phone has that pin. Names are trimmed. No nutrition anywhere."
+    },
+    {
+      "suite": "dish-file-export",
+      "file": "dish-file-export.json",
+      "cases": 4,
+      "description": "The file an app writes for its dishes and favourite foods, compared as JSON (canonical, keys sorted), not as bytes. Input store: dishes (name, servings, favourite from the \"dish:<id>\" pin, foods) and favourite foods, each food as MealItem holds it (ingredientId or null, label, quantity = quantityG, unit = portion.unit or \"g\", cookingMethod, measuredState). Output: format \"pocket-nutrition/dishes\", version 1, exportedAt as given (UTC, seconds, \"Z\"), dishes in store order with names trimmed, favourite written only when true, a dish with no food left out, ingredientId written only when present, label always. Nothing else leaves the phone: no ids, dates, use counts, availability, portion data, and no nutrition value."
+    },
+    {
+      "suite": "dish-file-round-trip",
+      "file": "dish-file-round-trip.json",
+      "cases": 4,
+      "description": "Export the store (dish-file-export), serialise to JSON, then import it (dish-file) on an empty phone whose catalogue knows every id: the dishes and favourite foods the receiving store ends up with, in the store shape (ingredientId or null, label, quantity, unit, cookingMethod, measuredState). They must equal the sender's, less any dish with no food. A refused import returns its reason. Ids, dates and use counts are new on the receiving phone and not part of the comparison."
     }
   ]
 }

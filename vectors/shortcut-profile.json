@@ -1,6 +1,6 @@
 {
   "suite": "shortcut-profile",
-  "description": "The row of at most four quick buttons under the value field. With no usable serving unit it is the three base-portion multipliers (Demi / 1 Part / Double). With at least one, it becomes a single \"1 Part\" anchor plus up to three Knowledge increments. The item unit is excluded because the multipliers already cover it, and units rounding below 1 are dropped. INVARIANT: the result always has between 2 and 4 entries. The client never invents a volumetric unit — an absent one is a gap to fill in Knowledge.",
+  "description": "The row of at most four quick buttons under the value field. With no usable serving unit it is the three base-portion multipliers (Demi / 1 Part / Double). With at least one, it becomes a single \"1 Part\" anchor plus up to three Knowledge increments. The item unit is excluded because the multipliers already cover it, and units rounding below 1 are dropped. INVARIANT: the result always has between 2 and 4 entries. The client never invents a volumetric unit — an absent one is a gap to fill in Knowledge. A product's `package` and `serving` units are not increments: `basePortionG` (the API's `servingG`) already is the serving resolved from them. The pack comes back as a last `pack` chip, \"Le paquet\", when it differs from `basePortionG` after rounding, and it takes one of the four places (website#215). `basePortionG` is optional for older cases; without it the pack always gets its chip.",
   "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
   "cases": [
     {
@@ -270,6 +270,342 @@
           "kind": "increment",
           "label": "boule",
           "grams": 50
+        }
+      ]
+    },
+    {
+      "id": "product-pack-equal-to-the-portion-gives-three-multipliers",
+      "why": "Ristorante (EAN 4001724027430), as GET /ingredients/barcode answers on 2026-12-05: a 355 g pack and servingG 355. The pack is the portion, so no \"unité\" chip and no \"Le paquet\": Demi · 1 Part · Double on 355 g.",
+      "input": {
+        "servingUnits": [
+          {
+            "labelFr": "unité",
+            "volumeMl": 0,
+            "grams": 355,
+            "unit": "package"
+          }
+        ],
+        "displayUnit": "g",
+        "basePortionG": 355
+      },
+      "expected": [
+        {
+          "kind": "multiplier",
+          "label": "Demi",
+          "factor": 0.5
+        },
+        {
+          "kind": "multiplier",
+          "label": "1 Part",
+          "factor": 1
+        },
+        {
+          "kind": "multiplier",
+          "label": "Double",
+          "factor": 2
+        }
+      ]
+    },
+    {
+      "id": "product-pack-larger-than-the-portion-adds-le-paquet",
+      "why": "Barilla Spaghetti n°5 (EAN 8076800195057), live payload: a 500 g pack and servingG 250, the server's portion for a large pack. 1 Part is 250 g, and the whole pack is one more chip at the end, after the multipliers.",
+      "input": {
+        "servingUnits": [
+          {
+            "labelFr": "unité",
+            "volumeMl": 0,
+            "grams": 500,
+            "unit": "package"
+          }
+        ],
+        "displayUnit": "g",
+        "basePortionG": 250
+      },
+      "expected": [
+        {
+          "kind": "multiplier",
+          "label": "Demi",
+          "factor": 0.5
+        },
+        {
+          "kind": "multiplier",
+          "label": "1 Part",
+          "factor": 1
+        },
+        {
+          "kind": "multiplier",
+          "label": "Double",
+          "factor": 2
+        },
+        {
+          "kind": "pack",
+          "label": "Le paquet",
+          "grams": 500
+        }
+      ]
+    },
+    {
+      "id": "product-single-pot-has-no-pack-chip",
+      "why": "Danone Skyr (EAN 3033490004743), live payload: a 140 g pot with servingG 140. A pot eaten whole is 1 Part, so the row is the plain three multipliers.",
+      "input": {
+        "servingUnits": [
+          {
+            "labelFr": "unité",
+            "volumeMl": 0,
+            "grams": 140,
+            "unit": "package"
+          }
+        ],
+        "displayUnit": "g",
+        "basePortionG": 140
+      },
+      "expected": [
+        {
+          "kind": "multiplier",
+          "label": "Demi",
+          "factor": 0.5
+        },
+        {
+          "kind": "multiplier",
+          "label": "1 Part",
+          "factor": 1
+        },
+        {
+          "kind": "multiplier",
+          "label": "Double",
+          "factor": 2
+        }
+      ]
+    },
+    {
+      "id": "product-400-g-jar-is-its-own-portion",
+      "why": "Nutella (EAN 3017620422003), live payload: a 400 g jar and servingG 400. Whatever the server resolved is used as is; the client compares, it never applies a weight limit.",
+      "input": {
+        "servingUnits": [
+          {
+            "labelFr": "unité",
+            "volumeMl": 0,
+            "grams": 400,
+            "unit": "package"
+          }
+        ],
+        "displayUnit": "g",
+        "basePortionG": 400
+      },
+      "expected": [
+        {
+          "kind": "multiplier",
+          "label": "Demi",
+          "factor": 0.5
+        },
+        {
+          "kind": "multiplier",
+          "label": "1 Part",
+          "factor": 1
+        },
+        {
+          "kind": "multiplier",
+          "label": "Double",
+          "factor": 2
+        }
+      ]
+    },
+    {
+      "id": "product-125-g-yoghurt-has-no-pack-chip",
+      "why": "A 125 g yoghurt (EAN 2410868544673), live payload: pack 125 g and servingG 125. The pack and 1 Part are the same, so there is no extra chip.",
+      "input": {
+        "servingUnits": [
+          {
+            "labelFr": "unité",
+            "volumeMl": 0,
+            "grams": 125,
+            "unit": "package"
+          }
+        ],
+        "displayUnit": "g",
+        "basePortionG": 125
+      },
+      "expected": [
+        {
+          "kind": "multiplier",
+          "label": "Demi",
+          "factor": 0.5
+        },
+        {
+          "kind": "multiplier",
+          "label": "1 Part",
+          "factor": 1
+        },
+        {
+          "kind": "multiplier",
+          "label": "Double",
+          "factor": 2
+        }
+      ]
+    },
+    {
+      "id": "drink-pack-reads-volumeMl",
+      "why": "Tropicana juice (EAN 3168930156642), live payload: a 900 ml bottle, servingG 225, shown in millilitres. The pack chip reads volumeMl, like an increment does for an ml food.",
+      "input": {
+        "servingUnits": [
+          {
+            "labelFr": "unité",
+            "volumeMl": 900,
+            "grams": 900,
+            "unit": "package"
+          }
+        ],
+        "displayUnit": "ml",
+        "basePortionG": 225
+      },
+      "expected": [
+        {
+          "kind": "multiplier",
+          "label": "Demi",
+          "factor": 0.5
+        },
+        {
+          "kind": "multiplier",
+          "label": "1 Part",
+          "factor": 1
+        },
+        {
+          "kind": "multiplier",
+          "label": "Double",
+          "factor": 2
+        },
+        {
+          "kind": "pack",
+          "label": "Le paquet",
+          "grams": 900
+        }
+      ]
+    },
+    {
+      "id": "product-without-pack-gives-three-multipliers",
+      "why": "Coca-Cola Original Taste (EAN 5449000000996) is indexed with a 0 g pack and portion (website#214). The API leaves out the empty pack and answers servingG 100, its default, so the row is the plain multipliers on 100 g, never on 0 g.",
+      "input": {
+        "servingUnits": [],
+        "displayUnit": "g",
+        "basePortionG": 100
+      },
+      "expected": [
+        {
+          "kind": "multiplier",
+          "label": "Demi",
+          "factor": 0.5
+        },
+        {
+          "kind": "multiplier",
+          "label": "1 Part",
+          "factor": 1
+        },
+        {
+          "kind": "multiplier",
+          "label": "Double",
+          "factor": 2
+        }
+      ]
+    },
+    {
+      "id": "manufacturer-serving-is-the-portion-and-the-pack-a-chip",
+      "why": "SYNTHETIC: no indexed product carries a serving unit yet (website#220). Ristorante with a manufacturer serving of half a pizza: the API sends servingG 177.5 from it, so neither unit is a chip of its own and the 355 g pack is \"Le paquet\".",
+      "input": {
+        "servingUnits": [
+          {
+            "labelFr": "unité",
+            "volumeMl": 0,
+            "grams": 355,
+            "unit": "package"
+          },
+          {
+            "labelFr": "portion",
+            "volumeMl": 0,
+            "grams": 177.5,
+            "unit": "serving"
+          }
+        ],
+        "displayUnit": "g",
+        "basePortionG": 177.5
+      },
+      "expected": [
+        {
+          "kind": "multiplier",
+          "label": "Demi",
+          "factor": 0.5
+        },
+        {
+          "kind": "multiplier",
+          "label": "1 Part",
+          "factor": 1
+        },
+        {
+          "kind": "multiplier",
+          "label": "Double",
+          "factor": 2
+        },
+        {
+          "kind": "pack",
+          "label": "Le paquet",
+          "grams": 355
+        }
+      ]
+    },
+    {
+      "id": "pack-chip-takes-one-of-the-four-places",
+      "why": "SYNTHETIC: Knowledge units and a pack together. The anchor, then increments, then the pack last; the pack takes the fourth place, so only two increments fit.",
+      "input": {
+        "servingUnits": [
+          {
+            "labelFr": "c. à café",
+            "volumeMl": 0,
+            "grams": 5,
+            "unit": "teaspoon"
+          },
+          {
+            "labelFr": "c. à soupe",
+            "volumeMl": 0,
+            "grams": 15,
+            "unit": "tablespoon"
+          },
+          {
+            "labelFr": "tasse",
+            "volumeMl": 0,
+            "grams": 180,
+            "unit": "cup"
+          },
+          {
+            "labelFr": "unité",
+            "volumeMl": 0,
+            "grams": 650,
+            "unit": "package"
+          }
+        ],
+        "displayUnit": "g",
+        "basePortionG": 325
+      },
+      "expected": [
+        {
+          "kind": "multiplier",
+          "label": "1 Part",
+          "factor": 1
+        },
+        {
+          "kind": "increment",
+          "label": "c. à café",
+          "emoji": "🥄",
+          "grams": 5
+        },
+        {
+          "kind": "increment",
+          "label": "c. à soupe",
+          "emoji": "🥄",
+          "grams": 15
+        },
+        {
+          "kind": "pack",
+          "label": "Le paquet",
+          "grams": 650
         }
       ]
     }

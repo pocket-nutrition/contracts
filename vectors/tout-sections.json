@@ -1,0 +1,188 @@
+{
+  "suite": "tout-sections",
+  "description": "Tout while typing as two sections (T3, website#211). foods = \"Aliments\": every API result that is not a product by search-filter (ingredient, recipe, and results in neither pill), in server order. products = \"Vendu en magasin\": the first two products, in server order. seeAllProducts = the N of \"Voir les N produits ›\" (the products pill's count), a row that selects that pill; null when no product is left out. An empty section is hidden. Above both, \"Sur ce téléphone\" is unchanged.",
+  "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
+  "cases": [
+    {
+      "id": "pizza-foods-then-two-products",
+      "why": "The \"pizza\" frame of website#211: products ranked among the foods move below them; two show, and the row offers all five.",
+      "input": {
+        "results": [
+          {
+            "id": "pate-a-pizza",
+            "productType": "ingredient"
+          },
+          {
+            "id": "rustica",
+            "productType": "off_product"
+          },
+          {
+            "id": "chips-de-pita",
+            "productType": "ingredient"
+          },
+          {
+            "id": "bofrost",
+            "productType": "off_product"
+          },
+          {
+            "id": "le-grec",
+            "productType": "off_product"
+          },
+          {
+            "id": "pina-colada",
+            "productType": "recipe"
+          },
+          {
+            "id": "goldfish",
+            "productType": "off_product"
+          },
+          {
+            "id": "pizza-100-g",
+            "productType": "off_product"
+          }
+        ]
+      },
+      "expected": {
+        "foods": [
+          "pate-a-pizza",
+          "chips-de-pita",
+          "pina-colada"
+        ],
+        "products": [
+          "rustica",
+          "bofrost"
+        ],
+        "seeAllProducts": 5
+      }
+    },
+    {
+      "id": "two-products-no-link",
+      "why": "With exactly two products both are already in the section, so \"Voir les N produits\" would open nothing new and is left out.",
+      "input": {
+        "results": [
+          {
+            "id": "riz",
+            "productType": "ingredient"
+          },
+          {
+            "id": "riz-uncle-bens",
+            "productType": "off_product"
+          },
+          {
+            "id": "riz-taureau",
+            "productType": "off_product"
+          }
+        ]
+      },
+      "expected": {
+        "foods": [
+          "riz"
+        ],
+        "products": [
+          "riz-uncle-bens",
+          "riz-taureau"
+        ],
+        "seeAllProducts": null
+      }
+    },
+    {
+      "id": "no-product-hides-the-section",
+      "why": "A search with curated foods only shows \"Aliments\" alone: the \"Vendu en magasin\" section and its row are hidden.",
+      "input": {
+        "results": [
+          {
+            "id": "saumon",
+            "productType": "ingredient"
+          },
+          {
+            "id": "saumon-fume",
+            "productType": "ingredient"
+          }
+        ]
+      },
+      "expected": {
+        "foods": [
+          "saumon",
+          "saumon-fume"
+        ],
+        "products": [],
+        "seeAllProducts": null
+      }
+    },
+    {
+      "id": "products-only-hides-aliments",
+      "why": "A brand name finds products only: \"Aliments\" is hidden, and Tout still shows two products and the row to the others.",
+      "input": {
+        "results": [
+          {
+            "id": "nutella-750",
+            "productType": "off_product"
+          },
+          {
+            "id": "nutella-400",
+            "productType": "off_product"
+          },
+          {
+            "id": "nutella-b-ready",
+            "productType": "off_product"
+          }
+        ]
+      },
+      "expected": {
+        "foods": [],
+        "products": [
+          "nutella-750",
+          "nutella-400"
+        ],
+        "seeAllProducts": 3
+      }
+    },
+    {
+      "id": "untyped-result-stays-with-the-foods",
+      "why": "A result in neither pill (null or a later productType) is listed with the foods, so Tout still shows every non-product result.",
+      "input": {
+        "results": [
+          {
+            "id": "menu",
+            "productType": "menu_item"
+          },
+          {
+            "id": "pomme",
+            "productType": "ingredient"
+          },
+          {
+            "id": "legacy",
+            "productType": null
+          },
+          {
+            "id": "compote",
+            "productType": "off_product"
+          }
+        ]
+      },
+      "expected": {
+        "foods": [
+          "menu",
+          "pomme",
+          "legacy"
+        ],
+        "products": [
+          "compote"
+        ],
+        "seeAllProducts": null
+      }
+    },
+    {
+      "id": "no-result",
+      "why": "No API result gives two empty sections and no row: Tout then shows only \"Sur ce téléphone\" or \"Aucun résultat\".",
+      "input": {
+        "results": []
+      },
+      "expected": {
+        "foods": [],
+        "products": [],
+        "seeAllProducts": null
+      }
+    }
+  ]
+}

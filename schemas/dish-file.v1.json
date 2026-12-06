@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pocketnutrition.org/schemas/dish-file.v1.json",
+  "title": "Pocket Nutrition shared dish file, version 1",
+  "description": "\"Mes plats\" and the favourite foods, moved between phones as one file the same on iOS and Android. UTF-8 JSON, extension `.pndishes`, media type `application/vnd.pocketnutrition.dishes+json`. It carries no nutrition value: after import, kcal come from POST /nutrition. Readers ignore properties they do not know, so additions keep version 1. The vectors in vectors/dish-file*.json are normative and say what this schema cannot: check `format`, then `version` (higher than the reader knows -> refused as newer, before this shape is checked), and how foods resolve and duplicates are found. See docs/dish-file.md.",
+  "type": "object",
+  "required": ["format", "version", "dishes"],
+  "properties": {
+    "format": {
+      "const": "pocket-nutrition/dishes",
+      "description": "Identifies the file. Anything else is not a dishes file, whatever its version."
+    },
+    "version": {
+      "const": 1,
+      "description": "The format version, an integer. A reader refuses a file whose version is higher than the one it knows, with a plain message, before checking anything else. A version bump is reserved for a change an older reader cannot ignore."
+    },
+    "exportedAt": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "When the file was written, UTC with seconds and \"Z\" (2026-12-02T18:40:00Z). Informative: ignored on import."
+    },
+    "dishes": {
+      "type": "array",
+      "description": "Every dish, in the writer's order. May be empty when favourites is not; a file with neither is refused as empty.",
+      "items": { "$ref": "#/$defs/dish" }
+    },
+    "favourites": {
+      "type": ["array", "null"],
+      "description": "The favourite foods, merged into the receiver's favourites. Absent or null means none.",
+      "items": { "$ref": "#/$defs/food" }
+    }
+  },
+  "$defs": {
+    "dish": {
+      "type": "object",
+      "required": ["name", "servings", "ingredients"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "The dish name as shown in Mes plats. Trimmed on import; blank is refused."
+        },
+        "servings": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "How many portions the quantities make (a gratin for 4 is saved once, eaten a quarter at a time)."
+        },
+        "favourite": {
+          "type": ["boolean", "null"],
+          "description": "Starred in Mes plats. Written only when true; absent, null or false means not starred."
+        },
+        "ingredients": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/food" }
+        }
+      }
+    },
+    "food": {
+      "type": "object",
+      "description": "A food in a dish, or a favourite food: what it is, how much, how it is cooked and how it was weighed. Never its nutrition.",
+      "required": ["quantity", "unit", "cookingMethod", "measuredState"],
+      "anyOf": [
+        { "required": ["ingredientId"], "properties": { "ingredientId": { "type": "string" } } },
+        { "required": ["label"], "properties": { "label": { "type": "string" } } }
+      ],
+      "properties": {
+        "ingredientId": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "description": "The catalogue slug (as in IngredientSuggestion.id). Optional: a food the writer knew only by name has none. An id the receiver's catalogue no longer knows falls back to `label` and is flagged to check."
+        },
+        "label": {
+          "type": ["string", "null"],
+          "pattern": "\\S",
+          "description": "The name the person saw. Apps always write it. At least one of ingredientId and label is a non-null value."
+        },
+        "quantity": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The amount, in `unit`."
+        },
+        "unit": {
+          "enum": ["g", "ml"],
+          "description": "The units meal items store. The API's \"item\" is not one of them."
+        },
+        "cookingMethod": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "description": "As FoodItemRequest.cookingMethod: raw, boiled, steamed, grilled, roasted, fried, cooked. An open vocabulary like the API's: a lower-case value a reader does not know is kept and passed to POST /nutrition."
+        },
+        "measuredState": {
+          "enum": ["raw", "cooked"],
+          "description": "Whether `quantity` is a raw or a cooked weight."
+        }
+      }
+    }
+  }
+}

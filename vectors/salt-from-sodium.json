@@ -1,0 +1,63 @@
+{
+  "suite": "salt-from-sodium",
+  "description": "Salt in grams from the API's sodium in mg, for the \"Sel\" line of the day card: sodiumMg x 2.5 / 1000, computed in that order, then round-half-up to one decimal. null (unknown) stays null. The same conversion the targets screens already use for the sodium limit, so the line and its \"limite 5 g\" agree.",
+  "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
+  "cases": [
+    {
+      "id": "reference-day",
+      "why": "The mockups' day: 200 mg of sodium is 0,5 g of salt, the value on the \"Sel\" line.",
+      "input": {
+        "sodiumMg": 200
+      },
+      "expected": 0.5
+    },
+    {
+      "id": "the-sodium-limit",
+      "why": "The 2 000 mg sodium limit reads as 5 g of salt, so the line's \"limite 5 g\" comes from the same function.",
+      "input": {
+        "sodiumMg": 2000
+      },
+      "expected": 5
+    },
+    {
+      "id": "half-up-tie",
+      "why": "20 mg is 0,05 g exactly: half-up shows 0,1 g, where ties-to-even would show 0 g of salt for a known intake.",
+      "input": {
+        "sodiumMg": 20
+      },
+      "expected": 0.1
+    },
+    {
+      "id": "tiny-amount-rounds-to-zero",
+      "why": "1 mg is 0,0025 g: it rounds to 0 g, a known zero, which is not the same as an unknown.",
+      "input": {
+        "sodiumMg": 1
+      },
+      "expected": 0
+    },
+    {
+      "id": "zero",
+      "why": "No sodium is 0 g of salt, a real value shown as \"0 g\", not a dash.",
+      "input": {
+        "sodiumMg": 0
+      },
+      "expected": 0
+    },
+    {
+      "id": "one-decimal",
+      "why": "1 234 mg is 3,085 g: one decimal gives 3,1 g, never three decimals on the card.",
+      "input": {
+        "sodiumMg": 1234
+      },
+      "expected": 3.1
+    },
+    {
+      "id": "unknown-stays-unknown",
+      "why": "A day whose meals have no sodium figure shows \"—\", never 0 g: an unknown is not turned into a value.",
+      "input": {
+        "sodiumMg": null
+      },
+      "expected": null
+    }
+  ]
+}

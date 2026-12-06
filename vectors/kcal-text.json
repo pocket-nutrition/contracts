@@ -1,0 +1,52 @@
+{
+  "suite": "kcal-text",
+  "description": "A whole kcal figure with its unit, as the slot headers, the food rows, the \"Comme hier\" lines and the add screen's strip print it: grouped-number of the value, then U+00A0 NO-BREAK SPACE, then \"kcal\", in both languages, so a wrapping line never splits the figure from its unit (website#225). The value is already whole.",
+  "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
+  "cases": [
+    {
+      "id": "fr-no-break-before-unit",
+      "why": "A no-break space holds \"485 kcal\" together, so a wrapping \"Comme hier midi\" line never leaves \"kcal\" alone on the next line.",
+      "input": {
+        "value": 485,
+        "lang": "fr"
+      },
+      "expected": "485 kcal"
+    },
+    {
+      "id": "fr-grouped-figure",
+      "why": "A grouped figure keeps grouped-number's narrow no-break space inside it and adds a no-break space before the unit: \"1 215 kcal\".",
+      "input": {
+        "value": 1215,
+        "lang": "fr"
+      },
+      "expected": "1 215 kcal"
+    },
+    {
+      "id": "en-grouped-figure",
+      "why": "English groups with a comma and uses the same no-break space before the unit, \"1,215 kcal\": a line can wrap there in either language.",
+      "input": {
+        "value": 1215,
+        "lang": "en"
+      },
+      "expected": "1,215 kcal"
+    },
+    {
+      "id": "en-under-a-thousand",
+      "why": "English below a thousand is the bare figure and the same no-break space, \"485 kcal\", with no comma inserted.",
+      "input": {
+        "value": 485,
+        "lang": "en"
+      },
+      "expected": "485 kcal"
+    },
+    {
+      "id": "zero",
+      "why": "Zero prints \"0 kcal\" with the same space; the empty slot's \"Pas encore noté\" is the caller's choice, not this function's.",
+      "input": {
+        "value": 0,
+        "lang": "fr"
+      },
+      "expected": "0 kcal"
+    }
+  ]
+}

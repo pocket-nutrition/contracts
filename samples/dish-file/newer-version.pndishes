@@ -1,0 +1,20 @@
+{
+  "format": "pocket-nutrition/dishes",
+  "version": 2,
+  "exportedAt": "2026-12-02T18:40:00Z",
+  "recipes": [
+    {
+      "title": "Chili sin carne",
+      "portions": 4,
+      "parts": [
+        {
+          "ingredientId": "kidney_bean",
+          "amount": {
+            "value": 480,
+            "unit": "g"
+          }
+        }
+      ]
+    }
+  ]
+}

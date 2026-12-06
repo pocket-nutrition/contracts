@@ -1,0 +1,97 @@
+{
+  "suite": "grouped-number",
+  "description": "A number already rounded, as the day card and the slot rows print it. Integer part grouped by three from 1000 up, with U+202F NARROW NO-BREAK SPACE in French and a comma in English; decimal comma (fr) or point (en); no decimal part on a whole number. NOT a locale formatter: stringify, group, substitute, exactly as french-number and english-number do, which stay ungrouped for the screens that already use them.",
+  "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
+  "cases": [
+    {
+      "id": "fr-four-digits-grouped",
+      "why": "The mockups print \"1 215 kcal\": French groups from four digits, with a narrow no-break space so the figure never wraps.",
+      "input": {
+        "value": 1215,
+        "lang": "fr"
+      },
+      "expected": "1 215"
+    },
+    {
+      "id": "en-four-digits-grouped",
+      "why": "English groups the same figure with a comma, \"1,215\", the way an English reader expects a thousand.",
+      "input": {
+        "value": 1215,
+        "lang": "en"
+      },
+      "expected": "1,215"
+    },
+    {
+      "id": "fr-three-digits-ungrouped",
+      "why": "Below 1 000 nothing is inserted: \"885\", the ring's figure.",
+      "input": {
+        "value": 885,
+        "lang": "fr"
+      },
+      "expected": "885"
+    },
+    {
+      "id": "fr-round-thousand",
+      "why": "2 000 keeps its zeros, \"2 000\": grouping works on the string, not on a value that drops trailing zeros.",
+      "input": {
+        "value": 2000,
+        "lang": "fr"
+      },
+      "expected": "2 000"
+    },
+    {
+      "id": "fr-decimal-comma-and-group",
+      "why": "A grouped value with a decimal: \"12 345,6\" in French, decimal comma after the groups.",
+      "input": {
+        "value": 12345.6,
+        "lang": "fr"
+      },
+      "expected": "12 345,6"
+    },
+    {
+      "id": "en-decimal-point-and-group",
+      "why": "The same value in English: \"12,345.6\", comma for groups and point for the decimal, never swapped.",
+      "input": {
+        "value": 12345.6,
+        "lang": "en"
+      },
+      "expected": "12,345.6"
+    },
+    {
+      "id": "fr-seven-digits",
+      "why": "Several groups: \"1 234 567\", grouped from the right, so a leading group of one digit is kept as is.",
+      "input": {
+        "value": 1234567,
+        "lang": "fr"
+      },
+      "expected": "1 234 567"
+    },
+    {
+      "id": "fr-below-one",
+      "why": "0,5 keeps its leading zero and is not grouped: the salt line's figure.",
+      "input": {
+        "value": 0.5,
+        "lang": "fr"
+      },
+      "expected": "0,5"
+    },
+    {
+      "id": "en-below-one",
+      "why": "0.5 in English keeps its leading zero, as english-number does.",
+      "input": {
+        "value": 0.5,
+        "lang": "en"
+      },
+      "expected": "0.5"
+    },
+    {
+      "id": "zero",
+      "why": "Zero prints \"0\", for an empty day's figures, with no decimal part.",
+      "input": {
+        "value": 0,
+        "lang": "fr"
+      },
+      "expected": "0"
+    }
+  ]
+}
