@@ -1,6 +1,6 @@
 {
   "suite": "kcal-text",
-  "description": "A whole kcal figure with its unit, as the slot headers, the food rows, the \"Comme hier\" lines and the add screen's strip print it: grouped-number of the value, then U+00A0 NO-BREAK SPACE, then \"kcal\", in both languages, so a wrapping line never splits the figure from its unit (website#225). The value is already whole.",
+  "description": "A whole kcal figure with its unit, as the slot headers, the food rows, the \"Comme hier\" lines and the add screen's strip print it: grouped-number of the value, then U+00A0 NO-BREAK SPACE, then \"kcal\", in both languages, so a wrapping line never splits the figure from its unit. The value is already whole.",
   "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
   "cases": [
     {

@@ -1,11 +1,11 @@
 {
   "suite": "tout-sections",
-  "description": "Tout while typing as two sections (T3, website#211). foods = \"Aliments\": every API result that is not a product by search-filter (ingredient, recipe, and results in neither pill), in server order. products = \"Vendu en magasin\": the first two products, in server order. seeAllProducts = the N of \"Voir les N produits ›\" (the products pill's count), a row that selects that pill; null when no product is left out. An empty section is hidden. Above both, \"Sur ce téléphone\" is unchanged.",
+  "description": "Tout while typing as two sections (T3). foods = \"Aliments\": every API result that is not a product by search-filter (ingredient, recipe, and results in neither pill), in server order. products = \"Vendu en magasin\": the first two products, in server order. seeAllProducts = the N of \"Voir les N produits ›\" (the products pill's count), a row that selects that pill; null when no product is left out. An empty section is hidden. Above both, \"Sur ce téléphone\" is unchanged.",
   "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
   "cases": [
     {
       "id": "pizza-foods-then-two-products",
-      "why": "The \"pizza\" frame of website#211: products ranked among the foods move below them; two show, and the row offers all five.",
+      "why": "A \"pizza\" search: products ranked among the foods move below them; two show, and the row offers all five.",
       "input": {
         "results": [
           {

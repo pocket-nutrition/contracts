@@ -1,6 +1,6 @@
 {
   "suite": "serving-unit-emoji",
-  "description": "Cosmetic icon per serving-unit type. The vocabulary is closed and lives in pocket-nutrition-knowledge/serving_unit_types.yaml; this maps seven of its ten entries. shot, bowl and scoop have NO icon on purpose — no glyph reads unambiguously as any of them, and a wrong icon is worse than none — so `expected` is null for those, never an empty string. teaspoon and tablespoon deliberately share one glyph. An unknown unit outside the vocabulary also has none, so a client never needs a placeholder.",
+  "description": "Cosmetic icon per serving-unit type. The vocabulary is closed and lives in pocket-nutrition/knowledge/serving_unit_types.yaml; this maps seven of its ten entries. shot, bowl and scoop have NO icon on purpose — no glyph reads unambiguously as any of them, and a wrong icon is worse than none — so `expected` is null for those, never an empty string. teaspoon and tablespoon deliberately share one glyph. An unknown unit outside the vocabulary also has none, so a client never needs a placeholder.",
   "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
   "cases": [
     {

@@ -1,6 +1,6 @@
 {
   "suite": "shortcut-profile",
-  "description": "The row of at most four quick buttons under the value field. With no usable serving unit it is the three base-portion multipliers (Demi / 1 Part / Double). With at least one, it becomes a single \"1 Part\" anchor plus up to three Knowledge increments. The item unit is excluded because the multipliers already cover it, and units rounding below 1 are dropped. INVARIANT: the result always has between 2 and 4 entries. The client never invents a volumetric unit — an absent one is a gap to fill in Knowledge. A product's `package` and `serving` units are not increments: `basePortionG` (the API's `servingG`) already is the serving resolved from them. The pack comes back as a last `pack` chip, \"Le paquet\", when it differs from `basePortionG` after rounding, and it takes one of the four places (website#215). `basePortionG` is optional for older cases; without it the pack always gets its chip.",
+  "description": "The row of at most four quick buttons under the value field. With no usable serving unit it is the three base-portion multipliers (Demi / 1 Part / Double). With at least one, it becomes a single \"1 Part\" anchor plus up to three Knowledge increments. The item unit is excluded because the multipliers already cover it, and units rounding below 1 are dropped. INVARIANT: the result always has between 2 and 4 entries. The client never invents a volumetric unit — an absent one is a gap to fill in Knowledge. A product's `package` and `serving` units are not increments: `basePortionG` (the API's `servingG`) already is the serving resolved from them. The pack comes back as a last `pack` chip, \"Le paquet\", when it differs from `basePortionG` after rounding, and it takes one of the four places. `basePortionG` is optional for older cases; without it the pack always gets its chip.",
   "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
   "cases": [
     {
@@ -483,7 +483,7 @@
     },
     {
       "id": "product-without-pack-gives-three-multipliers",
-      "why": "Coca-Cola Original Taste (EAN 5449000000996) is indexed with a 0 g pack and portion (website#214). The API leaves out the empty pack and answers servingG 100, its default, so the row is the plain multipliers on 100 g, never on 0 g.",
+      "why": "Coca-Cola Original Taste (EAN 5449000000996) is indexed with a 0 g pack and portion. The API leaves out the empty pack and answers servingG 100, its default, so the row is the plain multipliers on 100 g, never on 0 g.",
       "input": {
         "servingUnits": [],
         "displayUnit": "g",
@@ -509,7 +509,7 @@
     },
     {
       "id": "manufacturer-serving-is-the-portion-and-the-pack-a-chip",
-      "why": "SYNTHETIC: no indexed product carries a serving unit yet (website#220). Ristorante with a manufacturer serving of half a pizza: the API sends servingG 177.5 from it, so neither unit is a chip of its own and the 355 g pack is \"Le paquet\".",
+      "why": "SYNTHETIC: no indexed product carries a serving unit yet. Ristorante with a manufacturer serving of half a pizza: the API sends servingG 177.5 from it, so neither unit is a chip of its own and the 355 g pack is \"Le paquet\".",
       "input": {
         "servingUnits": [
           {

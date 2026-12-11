@@ -1,6 +1,6 @@
 {
   "suite": "search-filter-counts",
-  "description": "The count on each pill while typing, in their on-screen order Tout · Aliments · Vendu en magasin · Mes plats (website#211). all = every API result (local matches are not added: \"Sur ce téléphone\" is a section of Tout, not part of its count); dishes = dishes whose name matches the query (dish-name-match); foods and products = API results by search-filter. A result in neither pill counts in all only. A pill at 0 stays in place, dimmed.",
+  "description": "The count on each pill while typing, in their on-screen order Tout · Aliments · Vendu en magasin · Mes plats. all = every API result (local matches are not added: \"Sur ce téléphone\" is a section of Tout, not part of its count); dishes = dishes whose name matches the query (dish-name-match); foods and products = API results by search-filter. A result in neither pill counts in all only. A pill at 0 stays in place, dimmed.",
   "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
   "cases": [
     {

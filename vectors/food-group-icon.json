@@ -1,6 +1,6 @@
 {
   "suite": "food-group-icon",
-  "description": "Category glyph for a curated ingredient, which never carries a product photo. The vocabulary is closed — 21 values enumerated in pocket-nutrition-knowledge/schemas/ingredient.schema.json — and this maps 18 of them. sauce, seaweed and other are unmapped on purpose: no glyph reads unambiguously as any of them and a wrong icon is worse than none, so `expected` is null, never an empty string. Every mapped glyph is distinct, because two groups sharing one icon would defeat the point of a list meant to tell rows apart. Products and recipes are always food_group \"other\" server-side, so this never distinguishes a product from an ingredient — productType does.",
+  "description": "Category glyph for a curated ingredient, which never carries a product photo. The vocabulary is closed — 21 values enumerated in pocket-nutrition/knowledge/schemas/ingredient.schema.json — and this maps 18 of them. sauce, seaweed and other are unmapped on purpose: no glyph reads unambiguously as any of them and a wrong icon is worse than none, so `expected` is null, never an empty string. Every mapped glyph is distinct, because two groups sharing one icon would defeat the point of a list meant to tell rows apart. Products and recipes are always food_group \"other\" server-side, so this never distinguishes a product from an ingredient — productType does.",
   "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
   "cases": [
     {

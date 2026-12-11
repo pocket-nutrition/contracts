@@ -55,13 +55,13 @@
       "suite": "serving-unit-emoji",
       "file": "serving-unit-emoji.json",
       "cases": 11,
-      "description": "Cosmetic icon per serving-unit type. The vocabulary is closed and lives in pocket-nutrition-knowledge/serving_unit_types.yaml; this maps seven of its ten entries. shot, bowl and scoop have NO icon on purpose — no glyph reads unambiguously as any of them, and a wrong icon is worse than none — so `expected` is null for those, never an empty string. teaspoon and tablespoon deliberately share one glyph. An unknown unit outside the vocabulary also has none, so a client never needs a placeholder."
+      "description": "Cosmetic icon per serving-unit type. The vocabulary is closed and lives in pocket-nutrition/knowledge/serving_unit_types.yaml; this maps seven of its ten entries. shot, bowl and scoop have NO icon on purpose — no glyph reads unambiguously as any of them, and a wrong icon is worse than none — so `expected` is null for those, never an empty string. teaspoon and tablespoon deliberately share one glyph. An unknown unit outside the vocabulary also has none, so a client never needs a placeholder."
     },
     {
       "suite": "food-group-icon",
       "file": "food-group-icon.json",
       "cases": 23,
-      "description": "Category glyph for a curated ingredient, which never carries a product photo. The vocabulary is closed — 21 values enumerated in pocket-nutrition-knowledge/schemas/ingredient.schema.json — and this maps 18 of them. sauce, seaweed and other are unmapped on purpose: no glyph reads unambiguously as any of them and a wrong icon is worse than none, so `expected` is null, never an empty string. Every mapped glyph is distinct, because two groups sharing one icon would defeat the point of a list meant to tell rows apart. Products and recipes are always food_group \"other\" server-side, so this never distinguishes a product from an ingredient — productType does."
+      "description": "Category glyph for a curated ingredient, which never carries a product photo. The vocabulary is closed — 21 values enumerated in pocket-nutrition/knowledge/schemas/ingredient.schema.json — and this maps 18 of them. sauce, seaweed and other are unmapped on purpose: no glyph reads unambiguously as any of them and a wrong icon is worse than none, so `expected` is null, never an empty string. Every mapped glyph is distinct, because two groups sharing one icon would defeat the point of a list meant to tell rows apart. Products and recipes are always food_group \"other\" server-side, so this never distinguishes a product from an ingredient — productType does."
     },
     {
       "suite": "build-anchors",
@@ -97,13 +97,13 @@
       "suite": "shortcut-profile",
       "file": "shortcut-profile.json",
       "cases": 17,
-      "description": "The row of at most four quick buttons under the value field. With no usable serving unit it is the three base-portion multipliers (Demi / 1 Part / Double). With at least one, it becomes a single \"1 Part\" anchor plus up to three Knowledge increments. The item unit is excluded because the multipliers already cover it, and units rounding below 1 are dropped. INVARIANT: the result always has between 2 and 4 entries. The client never invents a volumetric unit — an absent one is a gap to fill in Knowledge. A product's `package` and `serving` units are not increments: `basePortionG` (the API's `servingG`) already is the serving resolved from them. The pack comes back as a last `pack` chip, \"Le paquet\", when it differs from `basePortionG` after rounding, and it takes one of the four places (website#215). `basePortionG` is optional for older cases; without it the pack always gets its chip."
+      "description": "The row of at most four quick buttons under the value field. With no usable serving unit it is the three base-portion multipliers (Demi / 1 Part / Double). With at least one, it becomes a single \"1 Part\" anchor plus up to three Knowledge increments. The item unit is excluded because the multipliers already cover it, and units rounding below 1 are dropped. INVARIANT: the result always has between 2 and 4 entries. The client never invents a volumetric unit — an absent one is a gap to fill in Knowledge. A product's `package` and `serving` units are not increments: `basePortionG` (the API's `servingG`) already is the serving resolved from them. The pack comes back as a last `pack` chip, \"Le paquet\", when it differs from `basePortionG` after rounding, and it takes one of the four places. `basePortionG` is optional for older cases; without it the pack always gets its chip."
     },
     {
       "suite": "shortcut-profile-en",
       "file": "shortcut-profile-en.json",
       "cases": 12,
-      "description": "The English wording of shortcut-profile: Half / 1 Serving / Double, mirroring Demi / 1 Part / Double — a different label set from build-anchors-en's, same as the French pair. Same branch logic; only the fallback labels and the ServingUnit shape (labels: [{lang, text}]) differ. Added in contract 2.0.0. Hand-authored; the sandbox stays French-only and has no English reference implementation. Since 2.18.0 it also pins the `pack` chip, \"Whole pack\" (website#215)."
+      "description": "The English wording of shortcut-profile: Half / 1 Serving / Double, mirroring Demi / 1 Part / Double — a different label set from build-anchors-en's, same as the French pair. Same branch logic; only the fallback labels and the ServingUnit shape (labels: [{lang, text}]) differ. Added in contract 2.0.0. Hand-authored; the sandbox stays French-only and has no English reference implementation. Since 2.18.0 it also pins the `pack` chip, \"Whole pack\"."
     },
     {
       "suite": "deduplicate-suggestions",
@@ -235,13 +235,13 @@
       "suite": "kcal-text",
       "file": "kcal-text.json",
       "cases": 5,
-      "description": "A whole kcal figure with its unit, as the slot headers, the food rows, the \"Comme hier\" lines and the add screen's strip print it: grouped-number of the value, then U+00A0 NO-BREAK SPACE, then \"kcal\", in both languages, so a wrapping line never splits the figure from its unit (website#225). The value is already whole."
+      "description": "A whole kcal figure with its unit, as the slot headers, the food rows, the \"Comme hier\" lines and the add screen's strip print it: grouped-number of the value, then U+00A0 NO-BREAK SPACE, then \"kcal\", in both languages, so a wrapping line never splits the figure from its unit. The value is already whole."
     },
     {
       "suite": "nutrient-line",
       "file": "nutrient-line.json",
       "cases": 17,
-      "description": "The value text of one line of the day card (topic 1b) and whether it draws a bar. Value rounded half-up in the key's unit (kcal and g whole, mg and µg one decimal; unit from the key suffix Kcal/Mg/Ug, else g); sodiumMg is shown as salt in g, one decimal (salt-from-sodium), target included. Numbers printed with grouped-number. total null -> \"—\", no bar. No target (null, or min and max both null) -> \"{v} {unit}\", no bar. Limit (max only) -> \"{v} {unit} · limite {max} {unit}\" (en \"limit\"), bar, limit: true. Otherwise \"{v} / {ref} {unit}\" with ref = min, else max (day-progress's reference), bar. The bar's fill is day-progress's percent, capped at 100. A U+00A0 NO-BREAK SPACE joins every figure to its unit, as kcal-text (website#225)."
+      "description": "The value text of one line of the day card (topic 1b) and whether it draws a bar. Value rounded half-up in the key's unit (kcal and g whole, mg and µg one decimal; unit from the key suffix Kcal/Mg/Ug, else g); sodiumMg is shown as salt in g, one decimal (salt-from-sodium), target included. Numbers printed with grouped-number. total null -> \"—\", no bar. No target (null, or min and max both null) -> \"{v} {unit}\", no bar. Limit (max only) -> \"{v} {unit} · limite {max} {unit}\" (en \"limit\"), bar, limit: true. Otherwise \"{v} / {ref} {unit}\" with ref = min, else max (day-progress's reference), bar. The bar's fill is day-progress's percent, capped at 100. A U+00A0 NO-BREAK SPACE joins every figure to its unit, as kcal-text."
     },
     {
       "suite": "card-lines",
@@ -265,13 +265,13 @@
       "suite": "search-filter-counts",
       "file": "search-filter-counts.json",
       "cases": 5,
-      "description": "The count on each pill while typing, in their on-screen order Tout · Aliments · Vendu en magasin · Mes plats (website#211). all = every API result (local matches are not added: \"Sur ce téléphone\" is a section of Tout, not part of its count); dishes = dishes whose name matches the query (dish-name-match); foods and products = API results by search-filter. A result in neither pill counts in all only. A pill at 0 stays in place, dimmed."
+      "description": "The count on each pill while typing, in their on-screen order Tout · Aliments · Vendu en magasin · Mes plats. all = every API result (local matches are not added: \"Sur ce téléphone\" is a section of Tout, not part of its count); dishes = dishes whose name matches the query (dish-name-match); foods and products = API results by search-filter. A result in neither pill counts in all only. A pill at 0 stays in place, dimmed."
     },
     {
       "suite": "tout-sections",
       "file": "tout-sections.json",
       "cases": 6,
-      "description": "Tout while typing as two sections (T3, website#211). foods = \"Aliments\": every API result that is not a product by search-filter (ingredient, recipe, and results in neither pill), in server order. products = \"Vendu en magasin\": the first two products, in server order. seeAllProducts = the N of \"Voir les N produits ›\" (the products pill's count), a row that selects that pill; null when no product is left out. An empty section is hidden. Above both, \"Sur ce téléphone\" is unchanged."
+      "description": "Tout while typing as two sections (T3). foods = \"Aliments\": every API result that is not a product by search-filter (ingredient, recipe, and results in neither pill), in server order. products = \"Vendu en magasin\": the first two products, in server order. seeAllProducts = the N of \"Voir les N produits ›\" (the products pill's count), a row that selects that pill; null when no product is left out. An empty section is hidden. Above both, \"Sur ce téléphone\" is unchanged."
     },
     {
       "suite": "dish-file-duplicate",

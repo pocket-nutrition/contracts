@@ -137,7 +137,7 @@ The highest-risk area, covered by `build-meal-ingredient` and `apply-method-chan
 ### Never invent food data
 
 `yield-factor` pins it: a missing yield resolves to **1**, meaning no conversion. Not an estimate,
-not an average. A gap belongs in `pocket-nutrition-knowledge`, reported through the feedback channel
+not an average. A gap belongs in `pocket-nutrition/knowledge`, reported through the feedback channel
 — never guessed in a client.
 
 The same applies to the two label tables: they classify a label and carry no nutritional values.

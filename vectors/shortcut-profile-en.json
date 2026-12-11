@@ -1,6 +1,6 @@
 {
   "suite": "shortcut-profile-en",
-  "description": "The English wording of the shortcut-profile row: Half / 1 Serving / Double, mirroring the French Demi / 1 Part / Double — a different label set from build-anchors-en's, same distinction as the French pair (Petite/1 part/Grande vs Demi/1 Part/Double). Same branch logic as shortcut-profile; only the fallback labels and the ServingUnit shape (labels: [{lang, text}]) differ. Hand-authored: the sandbox stays French-only and has no English reference implementation to generate this from. Since contract 2.18.0 (website#215) a product's package and serving units are not increments, and a pack that differs from basePortionG (the API's servingG) is a last `pack` chip, \"Whole pack\".",
+  "description": "The English wording of the shortcut-profile row: Half / 1 Serving / Double, mirroring the French Demi / 1 Part / Double — a different label set from build-anchors-en's, same distinction as the French pair (Petite/1 part/Grande vs Demi/1 Part/Double). Same branch logic as shortcut-profile; only the fallback labels and the ServingUnit shape (labels: [{lang, text}]) differ. Hand-authored: the sandbox stays French-only and has no English reference implementation to generate this from. Since contract 2.18.0 a product's package and serving units are not increments, and a pack that differs from basePortionG (the API's servingG) is a last `pack` chip, \"Whole pack\".",
   "generatedBy": "hand-authored — sandbox is out of scope, no reference implementation exists",
   "cases": [
     {
@@ -256,7 +256,7 @@
     },
     {
       "id": "manufacturer-serving-is-the-portion-and-the-pack-a-chip",
-      "why": "SYNTHETIC: no indexed product carries a serving unit yet (website#220). Half a Ristorante as the manufacturer's serving: servingG 177.5 comes from it, neither unit is a chip, and the 355 g pack is \"Whole pack\".",
+      "why": "SYNTHETIC: no indexed product carries a serving unit yet. Half a Ristorante as the manufacturer's serving: servingG 177.5 comes from it, neither unit is a chip, and the 355 g pack is \"Whole pack\".",
       "input": {
         "servingUnits": [
           {
