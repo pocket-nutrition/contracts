@@ -215,7 +215,7 @@ Every entry carries a `scope`: `shared` (reproduce everywhere), `sandbox` (the u
 screen and the API-gaps panel, which are researcher surfaces and must not ship in a product app), or
 `app` (wording the native clients have and the prototype does not — the local food journal, the
 about screen with its licence and attribution obligations, and the language switcher itself).
-Currently **100 shared, 19 sandbox-only and 235 app-only**; CI prints the same numbers, plus an `en`
+Currently **100 shared, 19 sandbox-only and 283 app-only**; CI prints the same numbers, plus an `en`
 coverage check over the shared+app entries, on every run, so a stale count or a missing translation
 is visible.
 

@@ -1928,7 +1928,7 @@
       "fr": "Photo et dictée passent par votre coffre-fort.",
       "en": "Photo and dictation go through your vault.",
       "scope": "app",
-      "context": "Under the tiles when there is no vault: the tiles stay visible with a lock, and this line says why."
+      "context": "Under the tiles when there is no vault: the tiles stay visible with a lock, and this line says why. Since contract 2.26.0 also the text of the reminder box at the top of the photo and voice recognition screen (Settings › Servers) while the vault is not on, above servers.activateVault."
     },
     "vaultActivate": {
       "fr": "Activer",
@@ -1940,7 +1940,7 @@
       "fr": "Nécessite le coffre-fort",
       "en": "Needs the vault",
       "scope": "app",
-      "context": "Accessibility value of a locked tile."
+      "context": "Accessibility value of a locked tile. Since contract 2.26.0 also the visible status of the photo and voice recognition row in the Servers list while the vault is not on (servers.statusVaultOff), in place of servers.statusOfficial or servers.statusCustom: recognition needs the vault, whatever the recognition server."
     },
     "tabRecents": {
       "fr": "Récents",
@@ -2543,6 +2543,12 @@
     }
   },
   "vault": {
+    "title": {
+      "fr": "Coffre-fort",
+      "en": "Cloud vault",
+      "scope": "app",
+      "context": "Added in contract 2.26.0: the name of the cloud vault, until then an app-only string in both apps (iOS vaultTitle, Android VaultStrings.title), equal on both. Title of the vault screen and of its settings card, and the name of the vault row in the Servers list (servers.vaultSubtitle under it)."
+    },
     "transferHint": {
       "fr": "Vos {count} repas seront sauvegardés dans le coffre-fort tout de suite.",
       "en": "Your {count} meals will be saved to the vault right away.",
@@ -2602,24 +2608,24 @@
     }
   },
   "recognitionServer": {
-    "$comment": "Added in contract 2.23.0. Wholly `app`: the sandbox has no photo or voice recognition. The settings section where a person points the app at another recognition server. Meal photos and voice recordings both go to that server, so neither string names only one of them. recognitionClosed.body ends on the path to this section (and the deprecated recognitionNotice.body did too): change them together. Since contract 2.25.0 the section also shows a server card, \"About this server\", under the address: the server describes itself in the same response as its messages (name, operator, description, privacy policy link, version, every field optional and written by whoever runs the server, translated by the server). Only the card title, the privacy link label and the version line are app strings. Without a card (older server, 404, unreachable) only the address shows, and a missing field drops its line.",
+    "$comment": "Added in contract 2.23.0. Wholly `app`: the sandbox has no photo or voice recognition. The settings section where a person points the app at another recognition server. Meal photos and voice recordings both go to that server, so neither string names only one of them. recognitionClosed.body ends on the path to this section (and the deprecated recognitionNotice.body did too): change them together. Since contract 2.25.0 the section also shows a server card, \"About this server\", under the address: the server describes itself in the same response as its messages (name, operator, description, privacy policy link, version, every field optional and written by whoever runs the server, translated by the server). Only the card title, the privacy link label and the version line are app strings. Without a card (older server, 404, unreachable) only the address shows, and a missing field drops its line. DEPRECATED in contract 2.26.0: `title` and `body` are no longer shown by the apps, since the section became the photo and voice recognition screen of the Servers sub-menu (servers.recognitionTitle; the facts of `body` are now servers.howStep1-3 and servers.ownServerTrustHint). They are kept for apps pinned to older contracts and must not be used in new code. `aboutTitle`, `privacyPolicy` and `version` stay in use, on the server card of that screen, under servers.cardFrom.",
     "title": {
       "fr": "Serveur de reconnaissance",
       "en": "Recognition server",
       "scope": "app",
-      "context": "Title of the recognition server section in the settings tab, next to the nutrition API's own server section. recognitionClosed.body names it at the end of its path, so the two must stay equal."
+      "context": "Deprecated in contract 2.26.0: no longer shown by the apps (replaced by servers.recognitionTitle); kept for apps pinned to older contracts. Title of the recognition server section in the settings tab, next to the nutrition API's own server section. recognitionClosed.body names it at the end of its path, so the two must stay equal."
     },
     "body": {
       "fr": "Les photos de repas et les enregistrements de votre voix sont envoyés au serveur indiqué ici, qui y retrouve les aliments. Ils restent sur le téléphone jusqu’à la réception du résultat (7 jours au maximum), puis ils sont supprimés. N’indiquez qu’un serveur de confiance.",
       "en": "Meal photos and voice recordings are sent to the server set here, which finds the foods in them. They stay on the phone until the result has been received (7 days at most), then they are deleted. Only use a server you trust.",
       "scope": "app",
-      "context": "First paragraph of the recognition server section, above the server address and API key fields. Says only what the app does: what goes to the server (photos and recordings), what for, how long it stays on the phone, and to set only a server one trusts. What a given server is, who runs it and on what terms is said by that server in its own card (aboutTitle), not here. Until contract 2.25.0 recognitionNotice.body followed this paragraph; it no longer does."
+      "context": "Deprecated in contract 2.26.0: no longer shown by the apps (replaced by servers.howStep1, howStep2, howStep3 and ownServerTrustHint); kept for apps pinned to older contracts. First paragraph of the recognition server section, above the server address and API key fields. Says only what the app does: what goes to the server (photos and recordings), what for, how long it stays on the phone, and to set only a server one trusts. What a given server is, who runs it and on what terms is said by that server in its own card (aboutTitle), not here. Until contract 2.25.0 recognitionNotice.body followed this paragraph; it no longer does."
     },
     "aboutTitle": {
       "fr": "À propos de ce serveur",
       "en": "About this server",
       "scope": "app",
-      "context": "Title of the server card, under the server address and the API key and save buttons of this section. The card's body comes from the server: its name, its operator, its description, then the `privacyPolicy` link and the `version` line in small type. Refreshed at the same moments as the server's messages (serverNotice): when the server is added or turned on, then at most once a day when the add-meal screen opens. Not shown at all when the server gives no card."
+      "context": "Since contract 2.26.0: title of the current server's card on the photo and voice recognition screen (Settings › Servers), under servers.howTitle, with servers.cardFrom under it. Title of the server card, under the server address and the API key and save buttons of this section. The card's body comes from the server: its name, its operator, its description, then the `privacyPolicy` link and the `version` line in small type. Refreshed at the same moments as the server's messages (serverNotice): when the server is added or turned on, then at most once a day when the add-meal screen opens. Not shown at all when the server gives no card."
     },
     "privacyPolicy": {
       "fr": "Politique de confidentialité",
@@ -2637,16 +2643,16 @@
   "recognitionClosed": {
     "$comment": "Added in contract 2.24.0, owner's wording of 2026-12-05. Wholly `app`: the sandbox has no photo or voice recognition. The project's recognition server only takes captures from the vault accounts on its allow-list; any other account is told so instead of recording or photographing, and on the row of a capture the server refused (HTTP 403 with code `account_not_allowed`). No purchase, payment or donation link goes with it.",
     "body": {
-      "fr": "La reconnaissance photo et voix n’est pas encore ouverte. Vous pouvez utiliser votre propre serveur dans Réglages › Serveur de reconnaissance.",
-      "en": "Photo and voice recognition is not open yet. You can use your own server in Settings › Recognition server.",
+      "fr": "La reconnaissance photo et voix n’est pas encore ouverte. Vous pouvez utiliser votre propre serveur dans Réglages › Serveurs › Reconnaissance photo et voix.",
+      "en": "Photo and voice recognition is not open yet. You can use your own server in Settings › Servers › Photo and voice recognition.",
       "scope": "app",
       "platforms": {
         "android": {
-          "fr": "La reconnaissance photo et voix n’est pas encore ouverte. Vous pouvez utiliser votre propre serveur dans Paramètres › Serveur de reconnaissance.",
-          "en": "Photo and voice recognition is not open yet. You can use your own server in Settings › Recognition server."
+          "fr": "La reconnaissance photo et voix n’est pas encore ouverte. Vous pouvez utiliser votre propre serveur dans Paramètres › Serveurs › Reconnaissance photo et voix.",
+          "en": "Photo and voice recognition is not open yet. You can use your own server in Settings › Servers › Photo and voice recognition."
         }
       },
-      "context": "Shown when the recognition server answers that this account may not use it: in a dialog titled recognitionNotice.title, in place of starting a recording or opening the camera or library, when GET /access answers {\"allowed\": false}; and as the status line of a capture row the server refused at upload. Owner's wording: keep it. The path at the end names the app's real labels, like recognitionNotice.body: the settings tab (tabs.settings, \"Réglages\" on iOS, \"Paramètres\" on Android, hence `platforms.android`), a U+00A0 NO-BREAK SPACE before ›, then recognitionServer.title. If either label changes, change this path with it."
+      "context": "Shown when the recognition server answers that this account may not use it: in a dialog titled recognitionNotice.title, in place of starting a recording or opening the camera or library, when GET /access answers {\"allowed\": false}; and as the status line of a capture row the server refused at upload. Owner's wording: keep it. The path at the end names the app's real labels: the settings tab (tabs.settings, \"Réglages\" on iOS, \"Paramètres\" on Android, hence `platforms.android`), then servers.title, then servers.recognitionTitle, each preceded by a U+00A0 NO-BREAK SPACE before ›. Until contract 2.26.0 the path ended on recognitionServer.title (\"Serveur de reconnaissance\"), the section the Servers sub-menu replaced. If any of these labels changes, change this path with it."
     }
   },
   "serverNotice": {
@@ -2707,6 +2713,225 @@
       "en": "Open",
       "scope": "app",
       "context": "Primary button: opens the full address in the system browser, outside the app."
+    }
+  },
+  "servers": {
+    "$comment": "Added in contract 2.26.0, owner's wording of 2026-12-12. Wholly `app`: the sandbox has no server settings. The settings tab no longer shows three technical cards (the nutrition API's \"Server\", the recognition server, \"About this server\"): one \"Servers\" card at the root of the settings tab opens a Servers sub-menu, which lists, in this order, Nutrition data, Cloud vault (vault.title) and Photo and voice recognition, the vault before recognition because recognition depends on it. Each row shows a name, its role (subtitle), the host of its address and a status. The nutrition and recognition rows open a detail screen; the vault row opens the existing vault screen, whose address is still set when the vault is turned on. Recognition screen, top to bottom: the vault reminder (addScreen.vaultLine and activateVault) while the vault is not on; howTitle, folded by default; the current server (its card, recognitionServer.aboutTitle with cardFrom, or for a server that gives no card, addressLabel and the address); otherServer, folded by default. Nutrition data screen: addressLabel and the address with its status, nutritionBody, then otherServer folded by default. Nothing changes on the wire: same default addresses, same API key, same GET /notices. Several strings here were app-only until this contract and move into the deck as they were: useAddress, backToOfficial, addressInvalidNutrition (iOS aboutServer*, Android ABOUT_SERVER_*), addressLabel, save, addressInvalid, keyRequiredForNewHost, keySaveFailed (iOS recognition*, Android VOICE_*).",
+    "title": {
+      "fr": "Serveurs",
+      "en": "Servers",
+      "scope": "app",
+      "context": "Title of the card at the root of the settings tab that opens the Servers sub-menu, and title of that sub-menu. recognitionClosed.body names it in its path: change both together."
+    },
+    "summaryOfficial": {
+      "fr": "Vous utilisez actuellement les serveurs officiels de Pocket Nutrition.",
+      "en": "You’re using Pocket Nutrition’s official servers.",
+      "scope": "app",
+      "context": "First line of the Servers card at the root of the settings tab while the nutrition data and recognition addresses are both the official ones (the default), followed by summaryWhat."
+    },
+    "summaryCustom": {
+      "fr": "Vous utilisez au moins un serveur personnalisé.",
+      "en": "You’re using at least one custom server.",
+      "scope": "app",
+      "context": "Replaces summaryOfficial as soon as either the nutrition data or the recognition address is not the official one. Followed by summaryWhat."
+    },
+    "summaryWhat": {
+      "fr": "Ils permettent la recherche d’aliments, la reconnaissance photo et voix et la sauvegarde chiffrée de votre journal.",
+      "en": "They power food search, photo and voice recognition, and the encrypted backup of your journal.",
+      "scope": "app",
+      "context": "Second line of the Servers card, under summaryOfficial or summaryCustom, in smaller type: what the servers are for, one clause per row of the sub-menu (nutrition data, recognition, vault)."
+    },
+    "nutritionTitle": {
+      "fr": "Données nutritionnelles",
+      "en": "Nutrition data",
+      "scope": "app",
+      "context": "Name of the nutrition API's row in the Servers list and title of its screen. Replaces the app-only \"Serveur\" / \"Server\" section title (iOS aboutServerTitle, Android ABOUT_SERVER_TITLE), which said nothing about what the server does."
+    },
+    "nutritionSubtitle": {
+      "fr": "Recherche d’aliments et valeurs nutritionnelles",
+      "en": "Food search and nutritional values",
+      "scope": "app",
+      "context": "Role line under nutritionTitle in the Servers list, above the host and the status."
+    },
+    "nutritionBody": {
+      "fr": "Sert à rechercher les aliments, lire les codes-barres et calculer les valeurs nutritionnelles de vos repas. Ce serveur ne reçoit ni vos photos ni votre voix.",
+      "en": "Used to search for foods, read barcodes and work out the nutritional values of your meals. This server never receives your photos or your voice.",
+      "scope": "app",
+      "context": "Paragraph of the Nutrition data screen, under the address and its status. Says what the server does, and that photos and recordings go elsewhere (to the recognition server). Replaces the app-only aboutServerBody / ABOUT_SERVER_BODY."
+    },
+    "recognitionTitle": {
+      "fr": "Reconnaissance photo et voix",
+      "en": "Photo and voice recognition",
+      "scope": "app",
+      "context": "Name of the recognition server's row in the Servers list and title of its screen. Same wording as recognitionNotice.title, but its own entry. Replaces recognitionServer.title (deprecated). recognitionClosed.body names it at the end of its path: change both together."
+    },
+    "recognitionSubtitle": {
+      "fr": "Analyse les aliments de vos photos ou d’un enregistrement audio",
+      "en": "Analyzes the foods in your photos or in an audio recording",
+      "scope": "app",
+      "context": "Role line under recognitionTitle in the Servers list, above the host and the status. Same verb as howStep1."
+    },
+    "vaultSubtitle": {
+      "fr": "Copie chiffrée de votre journal, entre vos appareils",
+      "en": "Encrypted copy of your journal, across your devices",
+      "scope": "app",
+      "context": "Role line under vault.title in the Servers list, above the vault server's host and statusVaultOff, statusVaultOn or statusVaultLocked."
+    },
+    "statusOfficial": {
+      "fr": "Officiel",
+      "en": "Official",
+      "scope": "app",
+      "context": "Status chip of a nutrition data or recognition row, and next to the address on its screen, while the address is the official one. On the recognition row, shown only once the vault is on; before that the row shows addScreen.lockedA11y."
+    },
+    "statusCustom": {
+      "fr": "Personnalisé",
+      "en": "Custom",
+      "scope": "app",
+      "context": "Status chip in place of statusOfficial when the address is not the official one."
+    },
+    "statusVaultOff": {
+      "fr": "Non activé",
+      "en": "Off",
+      "scope": "app",
+      "context": "Status chip of the vault row: no vault session on this phone (never linked, signed out, or signed out by session expiry). A two-factor sign-in still waiting for its code is this state too. The recognition row then shows addScreen.lockedA11y."
+    },
+    "statusVaultOn": {
+      "fr": "Activé",
+      "en": "On",
+      "scope": "app",
+      "context": "Status chip of the vault row: a vault session is open on this phone."
+    },
+    "statusVaultLocked": {
+      "fr": "Verrouillé",
+      "en": "Locked",
+      "scope": "app",
+      "context": "Status chip of the vault row: a session is open but the vault screens are locked behind Face ID or the device lock after expiry. The keys stay in the keychain, so sync and recognition carry on; recognition keeps statusOfficial or statusCustom."
+    },
+    "activateVault": {
+      "fr": "Activer le coffre-fort",
+      "en": "Turn on the vault",
+      "scope": "app",
+      "context": "Primary button of the reminder box at the top of the recognition screen while the vault is not on, under addScreen.vaultLine. Opens the vault screen. Longer than addScreen.vaultActivate because, out of the add screen, the button has to say what it turns on."
+    },
+    "howTitle": {
+      "fr": "Comment ça marche",
+      "en": "How it works",
+      "scope": "app",
+      "context": "Title of a folding card on the recognition screen, folded by default, above the current server. Unfolded it shows howStep1, howStep2 and howStep3 as a numbered list. Its facts are those of recognitionServer.body (deprecated): keep them in agreement."
+    },
+    "howStep1": {
+      "fr": "Vos photos de repas et enregistrements audio sont envoyés au serveur de reconnaissance, qui en analyse les aliments.",
+      "en": "Your meal photos and audio recordings are sent to the recognition server, which analyzes the foods in them.",
+      "scope": "app",
+      "context": "First step of howTitle: what goes to the recognition server, and what for. Same verb as recognitionSubtitle."
+    },
+    "howStep2": {
+      "fr": "Ils restent sur le téléphone jusqu’à la réception du résultat (7 jours au maximum), puis ils sont supprimés.",
+      "en": "They stay on the phone until the result has been received (7 days at most), then they are deleted.",
+      "scope": "app",
+      "context": "Second step of howTitle: how long photos and recordings stay on the phone. Word for word the second sentence of recognitionServer.body (deprecated)."
+    },
+    "howStep3": {
+      "fr": "Le résultat est déposé dans votre coffre-fort, chiffré pour que seuls vos appareils puissent le lire.",
+      "en": "The result is placed in your vault, encrypted so that only your devices can read it.",
+      "scope": "app",
+      "context": "Third step of howTitle: the result arrives through the vault, which is why recognition needs it."
+    },
+    "cardFrom": {
+      "fr": "Présenté par {server}",
+      "en": "Provided by {server}",
+      "scope": "app",
+      "context": "Small line under recognitionServer.aboutTitle on the server card: the card's content (name, operator, description, privacy policy, version) is written by the server, not the app. {server} is the host of the recognition server address, as in serverNotice.from, not a name the server gives itself."
+    },
+    "otherServer": {
+      "fr": "Utiliser un autre serveur",
+      "en": "Use another server",
+      "scope": "app",
+      "context": "Title of the folding section at the bottom of the recognition and nutrition data screens, folded by default, with otherServerHint (recognition) or otherServerHintNutrition (nutrition data) under it. Unfolded: the address field (addressLabel), on the recognition screen the API key field (apiKeyLabel) and ownServerTrustHint, then the button (save or useAddress) and backToOfficial."
+    },
+    "otherServerHint": {
+      "fr": "Adresse et clé d’API d’un autre serveur",
+      "en": "Address and API key of another server",
+      "scope": "app",
+      "context": "Line under otherServer on the recognition screen."
+    },
+    "otherServerHintNutrition": {
+      "fr": "Adresse d’un autre serveur",
+      "en": "Address of another server",
+      "scope": "app",
+      "context": "Line under otherServer on the nutrition data screen: the nutrition API takes no key."
+    },
+    "ownServerTrustHint": {
+      "fr": "N’indiquez qu’un serveur de confiance : vos photos et enregistrements y sont envoyés.",
+      "en": "Only use a server you trust: your photos and recordings are sent to it.",
+      "scope": "app",
+      "context": "In the unfolded otherServer section of the recognition screen, between the fields and the save button. Takes over the last sentence of recognitionServer.body (deprecated). U+00A0 NO-BREAK SPACE before the colon."
+    },
+    "addressLabel": {
+      "fr": "Adresse du serveur",
+      "en": "Server address",
+      "scope": "app",
+      "context": "Small label above the current address on the nutrition data screen and, for a server that gives no card, on the recognition screen; and label (or placeholder) of the address field in otherServer. Was app-only until this contract (iOS recognitionServerLabel, Android VOICE_URL_LABEL), the same in both apps."
+    },
+    "apiKeyLabel": {
+      "fr": "Clé d’API, si nécessaire",
+      "en": "API key, if needed",
+      "scope": "app",
+      "context": "Label (or placeholder) of the masked API key field in otherServer, recognition screen only, while no key is saved. The same on both apps; replaces iOS \"Clé d’API\" and Android \"Clé d’API (serveurs auto-hébergés uniquement)\". The project's server needs none; a self-hosted one may."
+    },
+    "keyKeepHint": {
+      "fr": "Clé enregistrée — laissez vide pour la garder",
+      "en": "Key saved — leave empty to keep it",
+      "scope": "app",
+      "context": "Placeholder of the API key field in place of apiKeyLabel once a key is saved (the key itself is never shown). Replaces the app-only \"Clé enregistrée — laissez vide pour la conserver\" (iOS recognitionKeySavedPlaceholder, Android VOICE_KEY_STORED); English unchanged."
+    },
+    "save": {
+      "fr": "Enregistrer",
+      "en": "Save",
+      "scope": "app",
+      "context": "Primary button of otherServer on the recognition screen: saves the address and, if typed, the key (in the device keychain). Was app-only until this contract (iOS recognitionSave, Android VOICE_SAVE)."
+    },
+    "useAddress": {
+      "fr": "Utiliser cette adresse",
+      "en": "Use this address",
+      "scope": "app",
+      "context": "Primary button of otherServer on the nutrition data screen. Was app-only until this contract (iOS aboutServerApply, Android ABOUT_SERVER_APPLY)."
+    },
+    "backToOfficial": {
+      "fr": "Revenir au serveur officiel",
+      "en": "Back to official server",
+      "scope": "app",
+      "context": "Text button under save or useAddress in otherServer, shown only while the address is not the official one. Clears the custom address (and, for recognition, the saved key) and goes back to the official server. Was app-only until this contract (iOS aboutServerReset, Android ABOUT_SERVER_RESET, an accessibility label there); on the recognition screen it replaces the \"Effacer\" / \"Remove\" button."
+    },
+    "addressInvalid": {
+      "fr": "Adresse invalide. Utilisez une URL https:// complète, par exemple https://exemple.org",
+      "en": "Invalid address. Use a full https:// URL, for example https://example.org",
+      "scope": "app",
+      "context": "Error under the address field of otherServer on the recognition screen: recognition requires https. Was app-only until this contract (iOS recognitionInvalidURL, Android VOICE_URL_INVALID), the same in both apps. The example domains are reserved example names: keep them."
+    },
+    "addressInvalidNutrition": {
+      "fr": "Adresse invalide. Utilisez une URL complète, par exemple https://exemple.org",
+      "en": "Invalid address. Use a full URL, for example https://example.org",
+      "scope": "app",
+      "context": "The same error on the nutrition data screen, which does not require https. Was app-only until this contract (iOS aboutServerInvalid, Android ABOUT_SERVER_INVALID), the same in both apps."
+    },
+    "keyRequiredForNewHost": {
+      "fr": "Le serveur a changé : saisissez à nouveau la clé d’API pour ce serveur.",
+      "en": "The server changed: enter the API key again for this server.",
+      "scope": "app",
+      "context": "Error after save when the recognition address moves to another host while a key is saved: a key is never sent to a host it was not typed for. Was app-only until this contract (iOS recognitionKeyRequiredForNewHost, Android VOICE_KEY_REQUIRED_NEW_HOST), the same in both apps. U+00A0 NO-BREAK SPACE before the colon."
+    },
+    "keySaveFailed": {
+      "fr": "Impossible d’enregistrer la clé dans le trousseau de l’appareil.",
+      "en": "Could not store the key in the device Keychain.",
+      "scope": "app",
+      "platforms": {
+        "android": {
+          "fr": "Impossible de stocker la clé de façon sécurisée sur cet appareil.",
+          "en": "Could not store the key securely on this device."
+        }
+      },
+      "context": "Error after save when the device's secure storage refuses the key. Names each platform's own store, hence `platforms.android`. Was app-only until this contract (iOS recognitionSaveFailed, Android VOICE_SAVE_FAILED)."
     }
   }
 }
