@@ -1,0 +1,8 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+/* GENERATED FILE — DO NOT EDIT. */
+/* Source: pocket-nutrition-contracts/strings/*.json */
+/* Regenerate: python3 scripts/emit_strings.py */
+
+"NSCameraUsageDescription" = "Pocket Nutrition utilise l’appareil photo pour scanner le code-barres d’un produit, ou pour photographier un repas. La photo d’un repas est envoyée au serveur de reconnaissance pour en reconnaître les aliments.";
+"NSFaceIDUsageDescription" = "Pocket Nutrition utilise Face ID pour déverrouiller les réglages de votre coffre, si vous l’activez.";
+"NSMicrophoneUsageDescription" = "Pocket Nutrition enregistre votre voix pour décrire un repas. L’enregistrement est envoyé au serveur de reconnaissance vocale pour analyse, et reste sur le téléphone jusqu’à la réception du résultat, qui est déposé dans votre coffre-fort chiffré.";

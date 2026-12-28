@@ -20,7 +20,7 @@
 meta:
   overlayVersion: 1
   # Contract version this overlay was written against. patch_spec.py warns on mismatch.
-  appliesToContractVersion: "2.0.0"
+  appliesToContractVersion: "3.4.0"
 
 # ─────────────────────────────────────────────────────────────────────────────────────────
 # 1. Nullability the derivation cannot see
@@ -51,6 +51,24 @@ meta:
 # object (lang, text), both non-nullable, so derivation marks both required with no override —
 # same for the new list fields themselves, which are non-nullable arrays (an empty list is a valid
 # "no data for this ingredient" value, not the same as the field being absent).
+#
+# 3.0.0 (BREAKING) made energyKcal, proteinG, fatG and carbohydratesG of NutritionalProfileResponse
+# nullable (docs/contract-3.0.0.md). They are nullable scalars, so derivation drops them from
+# `required` with no override.
+#
+# 3.1.0 added IngredientSuggestionWithNutrition.exactMatch and nine nullable fields to
+# IngredientDetailResponse (those a search result already had), and an optional `lang` on
+# GET /ingredients/{id}. Same nullable shapes as above, no override.
+#
+# 3.2.0 added two optional request fields: FoodItemRequest.lang and FeedbackRequest.ingredientId. Both are
+# nullable scalars, so derivation leaves them out of `required` with no override.
+#
+# 3.3.0 changed descriptions only: the units and cooking methods GET /ingredients/search accepts. No
+# field and no type changed, so the generated clients stay the same.
+#
+# 3.4.0 added the optional Authorization and X-Vault-Url headers of POST /feedback and of the two vote
+# routes, their refusals (ContributionError), and three nullable fields on a report read by a moderator.
+# Same nullable shapes as above, no override.
 requiredOverrides: {}
   # Schema -> {include: [...], exclude: [...]}, applied after derivation. Example:
   #   IngredientSuggestionWithNutrition:

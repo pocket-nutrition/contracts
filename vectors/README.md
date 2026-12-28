@@ -130,7 +130,10 @@ The highest-risk area, covered by `build-meal-ingredient` and `apply-method-chan
   get it wrong and every nutrition number is off by the yield factor.
 - A recipe's component weight is always a **pre-cooking** weight, so a recipe override yields
   `measuredState: "raw"` even when `cookingMethod` is `"boiled"`.
-- The yield factor is applied only when a cooked weight is wanted from a raw base.
+- A portion is shown and sent in the state the server weighed it in: 225 g of cooked rice stays 225 g
+  cooked. `basePortionG` is always a raw weight, so that portion divided by the yield, unrounded.
+- A recipe component starts off the portion ladder (`portionFactor: 0`), so a method change keeps the
+  recipe's weight.
 - `quantity` and `basePortionG` are resolved by **different rules** and legitimately disagree — see
   `millilitre-food-without-serving-g-uses-the-unit-volume` (246 versus 200).
 

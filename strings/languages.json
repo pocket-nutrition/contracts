@@ -1,0 +1,19 @@
+{
+  "$description": "One entry per language the apps can offer. `name` is the language's own name, as the language list shows it. `hasBeenComplete` becomes true the day every key is translated and never goes back: Automatic follows the phone's language only when it is true. The beta badge is not recorded here, it is computed from the files.",
+  "languages": {
+    "en": {
+      "name": "English",
+      "hasBeenComplete": true
+    },
+    "fr": {
+      "name": "Français",
+      "hasBeenComplete": true
+    }
+  },
+  "testLanguages": {
+    "de": {
+      "name": "Deutsch",
+      "hasBeenComplete": false
+    }
+  }
+}

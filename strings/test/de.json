@@ -1,0 +1,6 @@
+{
+  "tabs.today": "Heute",
+  "settings.title": "Einstellungen",
+  "dishes.ingredients": "{count, plural, one {# Zutat} other {# Zutaten}}",
+  "search.recipePrefix": "Rezept: {label}"
+}

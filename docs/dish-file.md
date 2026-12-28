@@ -13,7 +13,7 @@ kcal per portion come from `POST /nutrition`, as when a dish is opened.
 | Schema | [`schemas/dish-file.v1.json`](../schemas/dish-file.v1.json) (JSON Schema 2020-12) |
 | Vectors (normative) | `vectors/dish-file.json` (import), `dish-file-duplicate`, `dish-file-export`, `dish-file-round-trip` |
 | Samples | `samples/dish-file/*.pndishes`, each byte for byte the `text` of a `sample-` case in `vectors/dish-file.json` |
-| Copy | `strings/fr.json`, group `dishFile` (menu entries, import sheet, the three refusal messages, the label flag) |
+| Copy | `strings/<lang>.json`, keys `dishFile.*` (menu entries, import sheet, the three refusal messages, the label flag) |
 | Encoding | UTF-8 JSON. A leading byte order mark is skipped on read, never written |
 | Extension | `.pndishes`; default name `Mes plats YYYY-MM-DD.pndishes` (`dishFile.fileName`) |
 | Media type | `application/vnd.pocketnutrition.dishes+json` (an exported UTType on iOS, an intent filter on Android) |

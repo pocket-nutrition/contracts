@@ -1,6 +1,6 @@
 {
   "suite": "build-meal-ingredient",
-  "description": "Search result or recipe component -> meal row, or null when the server did not supply the food data the row needs. THE CLIENT HOLDS NO FOOD DATA: there is no label->cooking-method table and no label->portion table, and nothing is substituted when a server field is absent. Cooking method comes from an explicit override, else from typicalState — which passes through when it is already a cooking method (boiled/steamed/grilled/roasted/fried), maps \"processed\" to \"raw\" (eaten as sold, no cooking transform), and gives null for the generic \"cooked\" because it does not say how. A null servingG, an unusable typicalState, or a missing portionMeasuredState on a cooked row each return null; the port must skip the item, never invent a weight. WEIGHT SEMANTICS: `measuredState` records whether `quantity` is a raw or a cooked weight, and the yield factor is applied only when a cooked weight is wanted from a raw base. A recipe `quantityG` is always a pre-cooking weight. The generated `id` is excluded from these vectors because it embeds a timestamp.",
+  "description": "Search result or recipe component -> meal row, or null when the server did not supply the food data the row needs. THE CLIENT HOLDS NO FOOD DATA: there is no label->cooking-method table and no label->portion table, and nothing is substituted when a server field is absent. Cooking method comes from an explicit override, else from typicalState — which passes through when it is already a cooking method (boiled/steamed/grilled/roasted/fried), maps \"processed\" to \"raw\" (eaten as sold, no cooking transform), and gives null for the generic \"cooked\" because it does not say how. A null servingG, an unusable typicalState, or a missing portionMeasuredState on a cooked row each return null; the port must skip the item, never invent a weight. WEIGHT SEMANTICS: `measuredState` records whether `quantity` is a raw or a cooked weight, and a weight keeps the state it was given in: the server's portion is shown and sent as it came, raw or cooked, never converted. `basePortionG` is always a raw weight, so a portion weighed cooked is divided by the yield of the row's method, unrounded, to give it (a millilitre food is not converted). A recipe `quantityG` is always a pre-cooking weight and opens off the portion ladder (portionFactor 0), with the food's usual portion as its base. The generated `id` is excluded from these vectors because it embeds a timestamp.",
   "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
   "cases": [
     {
@@ -55,7 +55,7 @@
     },
     {
       "id": "recipe-override-weight-is-measured-raw",
-      "why": "A recipe says \"200 g of potato\", which is what goes in the pan — a pre-cooking weight. So measuredState is \"raw\" even though cookingMethod is \"boiled\", and the yield is NOT applied to the given quantity. Getting this backwards skews every recipe by the yield.",
+      "why": "A recipe says \"200 g of potato\", which is what goes in the pan — a pre-cooking weight. So measuredState is \"raw\" even though cookingMethod is \"boiled\", and the yield is NOT applied to the given quantity. Getting this backwards skews every recipe by the yield. portionFactor is 0 because 200 g is the recipe's weight, not a multiple of the 80 g portion: with 1, a method change would replace it with the portion.",
       "input": {
         "item": {
           "suggestion": {
@@ -92,7 +92,7 @@
         "unit": "g",
         "measuredState": "raw",
         "basePortionG": 80,
-        "portionFactor": 1,
+        "portionFactor": 0,
         "servingUnits": [],
         "selectedUnit": null,
         "unitCount": 1,
@@ -144,7 +144,7 @@
         "unit": "g",
         "measuredState": "raw",
         "basePortionG": 80,
-        "portionFactor": 1,
+        "portionFactor": 0,
         "servingUnits": [],
         "selectedUnit": null,
         "unitCount": 1,
@@ -196,7 +196,7 @@
         "unit": "g",
         "measuredState": "raw",
         "basePortionG": 80,
-        "portionFactor": 1,
+        "portionFactor": 0,
         "servingUnits": [],
         "selectedUnit": null,
         "unitCount": 1,
@@ -323,7 +323,7 @@
     },
     {
       "id": "portion-measured-cooked-applies-the-yield",
-      "why": "The counterpart: the portion is stated as a cooked weight, so the raw base is converted through the generic \"cooked\" yield — 214 * 0.9 = 192.6, rounded half-up to 193. Proves the yield is applied exactly once, and only in this direction.",
+      "why": "The counterpart: the portion is stated as a cooked weight and the row opens cooked, so the 214 g is shown and sent as it came. The yield applies once, to the base only: 214 / 0.9, the raw weight the portion buttons and a method change scale from, kept unrounded so that \"1 Part\" gives 214 again. Multiplying the 214 g by the yield is the bug this case guards.",
       "input": {
         "item": {
           "suggestion": {
@@ -354,10 +354,10 @@
         "label": "épinard",
         "ingredientId": "spinach",
         "cookingMethod": "steamed",
-        "quantity": 193,
+        "quantity": 214,
         "unit": "g",
         "measuredState": "cooked",
-        "basePortionG": 214,
+        "basePortionG": 237.77777777777777,
         "portionFactor": 1,
         "servingUnits": [],
         "selectedUnit": null,
@@ -366,6 +366,114 @@
         "canEatRaw": false,
         "yieldFactors": {
           "cooked": 0.9
+        },
+        "imageUrl": null,
+        "servingMode": "weight"
+      }
+    },
+    {
+      "id": "white-rice-opens-at-its-cooked-portion",
+      "why": "The food users reported: rice's portion is 225 g of cooked rice and its yield is above 1. The row reads 225 g cooked, not 225 * 2.7 = 608 g, and its base is the 83.3 g of dry rice.",
+      "input": {
+        "item": {
+          "suggestion": {
+            "ingredientId": "rice_white",
+            "label": "riz blanc",
+            "lang": "fr",
+            "productType": "ingredient",
+            "servingG": 225,
+            "densityGMl": null,
+            "canEatRaw": false,
+            "canEatCooked": true,
+            "typicalState": "boiled",
+            "portionMeasuredState": "cooked",
+            "nutrition": null,
+            "servingUnits": [],
+            "displayUnit": "g",
+            "yieldFactors": {
+              "boiled": 2.7,
+              "steamed": 2.7,
+              "fried": 2.5713
+            },
+            "servingMode": "weight",
+            "unitLabelFr": null,
+            "unitLabelEn": null
+          }
+        },
+        "index": 0
+      },
+      "expected": {
+        "label": "riz blanc",
+        "ingredientId": "rice_white",
+        "cookingMethod": "boiled",
+        "quantity": 225,
+        "unit": "g",
+        "measuredState": "cooked",
+        "basePortionG": 83.33333333333333,
+        "portionFactor": 1,
+        "servingUnits": [],
+        "selectedUnit": null,
+        "unitCount": 1,
+        "displayUnit": "g",
+        "canEatRaw": false,
+        "yieldFactors": {
+          "boiled": 2.7,
+          "steamed": 2.7,
+          "fried": 2.5713
+        },
+        "imageUrl": null,
+        "servingMode": "weight"
+      }
+    },
+    {
+      "id": "recipe-override-base-is-the-usual-portion-as-a-raw-weight",
+      "why": "A recipe asks for 100 g of dry pasta, and pasta's usual portion is 116 g cooked. The row keeps the recipe's 100 g raw, while its base is that usual portion as a raw weight, through the yield of the recipe's method: 116 / 2.31. \"1 Part\" then means the same as when the food is added alone.",
+      "input": {
+        "item": {
+          "suggestion": {
+            "ingredientId": "pasta",
+            "label": "pâtes",
+            "lang": "fr",
+            "productType": "ingredient",
+            "servingG": 116,
+            "densityGMl": null,
+            "canEatRaw": false,
+            "canEatCooked": true,
+            "typicalState": "boiled",
+            "portionMeasuredState": "cooked",
+            "nutrition": null,
+            "servingUnits": [],
+            "displayUnit": "g",
+            "yieldFactors": {
+              "boiled": 2.31,
+              "roasted": 2.0663
+            },
+            "servingMode": "weight",
+            "unitLabelFr": null,
+            "unitLabelEn": null
+          },
+          "cookingMethod": "boiled",
+          "quantityG": 100
+        },
+        "index": 0
+      },
+      "expected": {
+        "label": "pâtes",
+        "ingredientId": "pasta",
+        "cookingMethod": "boiled",
+        "quantity": 100,
+        "unit": "g",
+        "measuredState": "raw",
+        "basePortionG": 50.21645021645021,
+        "portionFactor": 0,
+        "servingUnits": [],
+        "selectedUnit": null,
+        "unitCount": 1,
+        "displayUnit": "g",
+        "canEatRaw": false,
+        "yieldFactors": {
+          "boiled": 2.31,
+          "roasted": 2.0663
         },
         "imageUrl": null,
         "servingMode": "weight"

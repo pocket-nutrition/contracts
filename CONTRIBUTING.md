@@ -13,7 +13,7 @@ The only dependency is [PyYAML](https://pyyaml.org/), used by `scripts/patch_spe
 pip install pyyaml
 ```
 
-`scripts/emit_tokens.py` and `scripts/check_codegen_parity.py` use only the standard library.
+`scripts/emit_tokens.py`, `scripts/emit_strings.py` and `scripts/check_codegen_parity.py` use only the standard library.
 
 ## What each directory is
 
@@ -22,14 +22,14 @@ pip install pyyaml
 | `openapi/` | `openapi.upstream.json` (verbatim API snapshot), `overlay.yaml` (the patch, with a `WHY:` per entry), `openapi.patched.json` (generated — the only file clients consume) | `pocket-nutrition/api/contract/openapi.json` |
 | `vectors/` | Shared behavioural test corpus — 144 cases across 17 suites | `pocket-nutrition/sandbox/src/lib/__vectors__/` |
 | `tokens/` | Design tokens (`tokens.json`), UI-role mapping (`semantic-map.json`), the derived `cooking-palette.json`, and generated `generated/Tokens.{kt,swift}` | `pocket-nutrition/design/foundations/pocket-nutrition.css` |
-| `strings/` | `fr.json`, the FR copy deck, tagged by `scope` (`shared` / `sandbox` / `app`) | `pocket-nutrition/sandbox` |
+| `strings/` | The copy deck: one ICU file per language (`en.json` is the source), and generated `generated/Strings.{kt,swift}` | This repo |
 
-None of these four are edited directly except `overlay.yaml`. The others are refreshed from their
+Of these, only `overlay.yaml` and the language files of `strings/` are edited directly. The others are refreshed from their
 upstream and regenerated here — see below.
 
 ## Running the validation scripts
 
-Both scripts are byte-reproducible (no timestamps, no environment-dependent output), which is what
+These scripts are byte-reproducible (no timestamps, no environment-dependent output), which is what
 makes `--check` trustworthy in CI.
 
 ```bash
@@ -40,14 +40,19 @@ python3 scripts/patch_spec.py --check    # CI mode: exit 1 if the committed file
 # Design tokens: tokens.json + semantic-map.json -> native sources
 python3 scripts/emit_tokens.py           # regenerate tokens/generated/
 python3 scripts/emit_tokens.py --check   # CI mode: exit 1 if the committed files are stale
+
+# Copy deck: strings/*.json -> native sources
+python3 scripts/emit_strings.py          # check the deck and regenerate strings/generated/
+python3 scripts/emit_strings.py --check  # CI mode: exit 1 if the committed files are stale
+python3 -m unittest discover -s scripts/tests
 ```
 
-Run both `--check` invocations before opening a PR. If either fails, run the non-`--check` form and
+Run the `--check` invocations before opening a PR. If either fails, run the non-`--check` form and
 commit the resulting diff — do not hand-edit the generated files.
 
 `scripts/check_codegen_parity.py` needs generated Kotlin and Swift client output as input, so it
 only runs meaningfully alongside `pocket-nutrition/android` and `pocket-nutrition/ios` (see
-README.md, "Generating clients"). It is not part of the two `--check` commands above.
+README.md, "Generating clients"). It is not part of the `--check` commands above.
 
 ## Proposing a change to a shared contract
 
@@ -72,8 +77,8 @@ edit there, run `npm run vectors:build`, then commit the result here (see `vecto
 ## Pull requests
 
 1. Make the change in its actual source (sandbox for vectors, this repo's `overlay.yaml`/
-   `tokens.json`/`strings/fr.json` for the rest).
-2. Regenerate anything derived and run both `--check` commands above.
+   `tokens.json`/`strings/*.json` for the rest).
+2. Regenerate anything derived and run the `--check` commands above.
 3. Keep the diff reviewable: one logical change per PR, and include the `WHY:` for anything touching
    `overlay.yaml`.
 4. If the change is breaking (see "Requires approval" above), say so in the PR description and

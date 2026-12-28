@@ -1,6 +1,6 @@
 {
   "suite": "apply-method-change",
-  "description": "Re-derives the weight when the user changes cooking method. Branch order matters and is part of the contract: (1) target \"raw\" — from a portion factor recompute base * factor, else invert the current yield if the weight was cooked, else leave it alone; (2) a portion factor is present — recompute from the base and force the result cooked; (3) the weight was cooked — convert through the raw equivalent, leaving measuredState untouched; (4) otherwise only the method changes. `id` is supplied in the input here, so it is asserted too.",
+  "description": "Re-derives the weight when the user changes cooking method. Branch order matters and is part of the contract: (1) target \"raw\" — from a portion factor recompute base * factor, else invert the current yield if the weight was cooked, else leave it alone; (2) a portion factor is present — recompute from the base, as a cooked weight; (3) the weight was cooked — convert through the raw equivalent, still a cooked weight; (4) otherwise only the method changes. In (2) and (3) the result is cooked only when resolve-yield answers for the new method: without a yield nothing can be converted, so the weight is the raw one and measuredState is \"raw\". `id` is supplied in the input here, so it is asserted too.",
   "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
   "cases": [
     {
@@ -250,7 +250,7 @@
     },
     {
       "id": "method-swap-round-trips-through-the-raw-equivalent",
-      "why": "The double conversion, and the subtlest case in the corpus. Boiled 64 g -> raw equivalent 64/0.85 = 75.294 -> grilled 75.294*0.7 = 52.706 -> 53 g. Rounding happens ONCE, at the end: rounding the intermediate to 75 first also gives 53 here but drifts on other factor pairs. measuredState stays \"cooked\" — this branch does not touch it.",
+      "why": "The double conversion, and the subtlest case in the corpus. Boiled 64 g -> raw equivalent 64/0.85 = 75.294 -> grilled 75.294*0.7 = 52.706 -> 53 g. Rounding happens ONCE, at the end: rounding the intermediate to 75 first also gives 53 here but drifts on other factor pairs. measuredState stays \"cooked\": grilling has a yield.",
       "input": {
         "ingredient": {
           "id": "rice-fixture",
@@ -349,17 +349,121 @@
       }
     },
     {
-      "id": "to-cooked-without-yield-data-keeps-the-weight",
-      "why": "No yield in Knowledge means factor 1, so the weight is unchanged while measuredState still flips to \"cooked\". The state stays honest about what the number represents even when the conversion is unknown; that is not an excuse to invent one.",
+      "id": "method-swap-on-a-recipe-component-keeps-its-weight",
+      "why": "A recipe component as build-meal-ingredient opens it: 100 g of raw minced beef, fried, off the portion ladder (portionFactor 0) with a usual portion of 324 g. Grilling it instead leaves the recipe's 100 g raw. With portionFactor 1 it became 324 g times the yield.",
+      "input": {
+        "ingredient": {
+          "id": "rice-fixture",
+          "label": "bœuf haché",
+          "ingredientId": "ground_beef",
+          "cookingMethod": "fried",
+          "quantity": 100,
+          "unit": "g",
+          "measuredState": "raw",
+          "basePortionG": 324,
+          "portionFactor": 0,
+          "servingUnits": [],
+          "selectedUnit": null,
+          "unitCount": 1,
+          "displayUnit": "g",
+          "canEatRaw": false,
+          "yieldFactors": {
+            "fried": 0.7,
+            "grilled": 0.72
+          },
+          "imageUrl": null,
+          "servingMode": "weight"
+        },
+        "newMethod": "grilled"
+      },
+      "expected": {
+        "id": "rice-fixture",
+        "label": "bœuf haché",
+        "ingredientId": "ground_beef",
+        "cookingMethod": "grilled",
+        "quantity": 100,
+        "unit": "g",
+        "measuredState": "raw",
+        "basePortionG": 324,
+        "portionFactor": 0,
+        "servingUnits": [],
+        "selectedUnit": null,
+        "unitCount": 1,
+        "displayUnit": "g",
+        "canEatRaw": false,
+        "yieldFactors": {
+          "fried": 0.7,
+          "grilled": 0.72
+        },
+        "imageUrl": null,
+        "servingMode": "weight"
+      }
+    },
+    {
+      "id": "method-swap-from-a-cooked-portion-goes-through-its-raw-base",
+      "why": "White rice as the search opens it: 225 g boiled, base 225 / 2.7. Fried, the same dry rice weighs 83.33 * 2.5713 = 214.3, so 214 g. An unconverted base of 225 would give 579 g.",
+      "input": {
+        "ingredient": {
+          "id": "rice-fixture",
+          "label": "riz blanc",
+          "ingredientId": "rice_white",
+          "cookingMethod": "boiled",
+          "quantity": 225,
+          "unit": "g",
+          "measuredState": "cooked",
+          "basePortionG": 83.33333333333333,
+          "portionFactor": 1,
+          "servingUnits": [],
+          "selectedUnit": null,
+          "unitCount": 1,
+          "displayUnit": "g",
+          "canEatRaw": false,
+          "yieldFactors": {
+            "boiled": 2.7,
+            "steamed": 2.7,
+            "fried": 2.5713
+          },
+          "imageUrl": null,
+          "servingMode": "weight"
+        },
+        "newMethod": "fried"
+      },
+      "expected": {
+        "id": "rice-fixture",
+        "label": "riz blanc",
+        "ingredientId": "rice_white",
+        "cookingMethod": "fried",
+        "quantity": 214,
+        "unit": "g",
+        "measuredState": "cooked",
+        "basePortionG": 83.33333333333333,
+        "portionFactor": 1,
+        "servingUnits": [],
+        "selectedUnit": null,
+        "unitCount": 1,
+        "displayUnit": "g",
+        "canEatRaw": false,
+        "yieldFactors": {
+          "boiled": 2.7,
+          "steamed": 2.7,
+          "fried": 2.5713
+        },
+        "imageUrl": null,
+        "servingMode": "weight"
+      }
+    },
+    {
+      "id": "to-cooked-without-yield-data-stays-raw",
+      "why": "The food has no yield at all, so the weight cannot be converted: it is still the 75 g that went in the pan, and it stays marked raw. Marking the unchanged number as cooked would claim a weighing nobody made.",
       "input": {
         "ingredient": {
           "id": "rice-fixture",
           "label": "riz",
           "ingredientId": "rice",
-          "cookingMethod": "boiled",
-          "quantity": 64,
+          "cookingMethod": "raw",
+          "quantity": 75,
           "unit": "g",
-          "measuredState": "cooked",
+          "measuredState": "raw",
           "basePortionG": 75,
           "portionFactor": 1,
           "servingUnits": [],
@@ -380,7 +484,7 @@
         "cookingMethod": "boiled",
         "quantity": 75,
         "unit": "g",
-        "measuredState": "cooked",
+        "measuredState": "raw",
         "basePortionG": 75,
         "portionFactor": 1,
         "servingUnits": [],
@@ -389,6 +493,100 @@
         "displayUnit": "g",
         "canEatRaw": false,
         "yieldFactors": {},
+        "imageUrl": null,
+        "servingMode": "weight"
+      }
+    },
+    {
+      "id": "typed-cooked-weight-without-yield-data-becomes-raw",
+      "why": "A row that opened as cooked, with a typed weight, for a food without any yield. The number does not move, and choosing a method puts it back to raw like any other weight of this food.",
+      "input": {
+        "ingredient": {
+          "id": "rice-fixture",
+          "label": "riz",
+          "ingredientId": "rice",
+          "cookingMethod": "boiled",
+          "quantity": 120,
+          "unit": "g",
+          "measuredState": "cooked",
+          "basePortionG": 75,
+          "portionFactor": 0,
+          "servingUnits": [],
+          "selectedUnit": null,
+          "unitCount": 1,
+          "displayUnit": "g",
+          "canEatRaw": false,
+          "yieldFactors": {},
+          "imageUrl": null,
+          "servingMode": "weight"
+        },
+        "newMethod": "grilled"
+      },
+      "expected": {
+        "id": "rice-fixture",
+        "label": "riz",
+        "ingredientId": "rice",
+        "cookingMethod": "grilled",
+        "quantity": 120,
+        "unit": "g",
+        "measuredState": "raw",
+        "basePortionG": 75,
+        "portionFactor": 0,
+        "servingUnits": [],
+        "selectedUnit": null,
+        "unitCount": 1,
+        "displayUnit": "g",
+        "canEatRaw": false,
+        "yieldFactors": {},
+        "imageUrl": null,
+        "servingMode": "weight"
+      }
+    },
+    {
+      "id": "method-swap-to-a-method-without-yield-gives-the-raw-weight",
+      "why": "Knowledge has a yield for frying only, and boiling borrows nothing from it. 70 g fried is 70/0.7 = 100 g raw, and that raw weight cannot be turned into a boiled one: 100 g, raw.",
+      "input": {
+        "ingredient": {
+          "id": "rice-fixture",
+          "label": "riz",
+          "ingredientId": "rice",
+          "cookingMethod": "fried",
+          "quantity": 70,
+          "unit": "g",
+          "measuredState": "cooked",
+          "basePortionG": 75,
+          "portionFactor": 0,
+          "servingUnits": [],
+          "selectedUnit": null,
+          "unitCount": 1,
+          "displayUnit": "g",
+          "canEatRaw": false,
+          "yieldFactors": {
+            "fried": 0.7
+          },
+          "imageUrl": null,
+          "servingMode": "weight"
+        },
+        "newMethod": "boiled"
+      },
+      "expected": {
+        "id": "rice-fixture",
+        "label": "riz",
+        "ingredientId": "rice",
+        "cookingMethod": "boiled",
+        "quantity": 100,
+        "unit": "g",
+        "measuredState": "raw",
+        "basePortionG": 75,
+        "portionFactor": 0,
+        "servingUnits": [],
+        "selectedUnit": null,
+        "unitCount": 1,
+        "displayUnit": "g",
+        "canEatRaw": false,
+        "yieldFactors": {
+          "fried": 0.7
+        },
         "imageUrl": null,
         "servingMode": "weight"
       }

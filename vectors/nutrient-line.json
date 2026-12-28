@@ -1,6 +1,6 @@
 {
   "suite": "nutrient-line",
-  "description": "The value text of one line of the day card (topic 1b) and whether it draws a bar. Value rounded half-up in the key's unit (kcal and g whole, mg and µg one decimal; unit from the key suffix Kcal/Mg/Ug, else g); sodiumMg is shown as salt in g, one decimal (salt-from-sodium), target included. Numbers printed with grouped-number. total null -> \"—\", no bar. No target (null, or min and max both null) -> \"{v} {unit}\", no bar. Limit (max only) -> \"{v} {unit} · limite {max} {unit}\" (en \"limit\"), bar, limit: true. Otherwise \"{v} / {ref} {unit}\" with ref = min, else max (day-progress's reference), bar. The bar's fill is day-progress's percent, capped at 100. A U+00A0 NO-BREAK SPACE joins every figure to its unit, as kcal-text.",
+  "description": "The value text of one line of the day card (topic 1b) and whether it draws a bar. Value rounded half-up in the key's unit (kcal and g whole, mg and µg one decimal; unit from the key suffix Kcal/Mg/Ug, else g); sodiumMg is shown as salt in g, one decimal (salt-from-sodium), target included. Numbers printed with grouped-number. total null -> \"—\", no bar. No target (null, or min and max both null) -> \"{v} {unit}\", no bar. Limit (max only) -> \"{v} {unit} · limite {max} {unit}\" (en \"limit\"), bar, limit: true. Otherwise \"{v} / {ref} {unit}\" with ref = min, else max (day-progress's reference), bar. The bar's fill is day-progress's percent, capped at 100. A U+00A0 NO-BREAK SPACE joins every figure to its unit, as kcal-text. minimum (absent = false): the total is a sum with missing data, and \"≥\" plus a U+00A0 comes before it, target or not; an unknown total stays \"—\".",
   "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
   "cases": [
     {
@@ -228,6 +228,111 @@
       "expected": {
         "text": "—",
         "bar": false,
+        "limit": false
+      }
+    },
+    {
+      "id": "minimum-with-a-goal",
+      "why": "One food without a protein figure: \"≥ 62 / 75 g\" says at least 62 g were eaten; the target keeps no sign.",
+      "input": {
+        "lang": "fr",
+        "nutrientKey": "proteinG",
+        "total": 62.3,
+        "minimum": true,
+        "target": {
+          "min": 75,
+          "max": null
+        }
+      },
+      "expected": {
+        "text": "≥ 62 / 75 g",
+        "bar": true,
+        "limit": false
+      }
+    },
+    {
+      "id": "minimum-without-target",
+      "why": "Without a target the sign stands alone in front of the amount: \"≥ 49 g\", the brief's \"≥ 12 g\" form.",
+      "input": {
+        "lang": "fr",
+        "nutrientKey": "sugarsG",
+        "total": 49,
+        "minimum": true,
+        "target": null
+      },
+      "expected": {
+        "text": "≥ 49 g",
+        "bar": false,
+        "limit": false
+      }
+    },
+    {
+      "id": "minimum-salt-limit",
+      "why": "A limit keeps its text: \"≥ 0,5 g · limite 5 g\", salt converted as usual and only the consumed figure signed.",
+      "input": {
+        "lang": "fr",
+        "nutrientKey": "sodiumMg",
+        "total": 200,
+        "minimum": true,
+        "target": {
+          "min": null,
+          "max": 2000
+        }
+      },
+      "expected": {
+        "text": "≥ 0,5 g · limite 5 g",
+        "bar": true,
+        "limit": true
+      }
+    },
+    {
+      "id": "minimum-zero",
+      "why": "A known 0 beside an unknown reads \"≥ 0 g\": a plain \"0 g\" would be a false claim for the unknown food.",
+      "input": {
+        "lang": "fr",
+        "nutrientKey": "alcoholG",
+        "total": 0,
+        "minimum": true,
+        "target": null
+      },
+      "expected": {
+        "text": "≥ 0 g",
+        "bar": false,
+        "limit": false
+      }
+    },
+    {
+      "id": "unknown-has-no-minimum-sign",
+      "why": "An unknown total stays a dash whatever minimum says: \"≥ —\" means nothing.",
+      "input": {
+        "lang": "fr",
+        "nutrientKey": "fiberG",
+        "total": null,
+        "minimum": true,
+        "target": null
+      },
+      "expected": {
+        "text": "—",
+        "bar": false,
+        "limit": false
+      }
+    },
+    {
+      "id": "en-minimum",
+      "why": "English prints the same sign in the same place: \"≥ 5.2 / 11 mg\".",
+      "input": {
+        "lang": "en",
+        "nutrientKey": "ironMg",
+        "total": 5.24,
+        "minimum": true,
+        "target": {
+          "min": 11,
+          "max": null
+        }
+      },
+      "expected": {
+        "text": "≥ 5.2 / 11 mg",
+        "bar": true,
         "limit": false
       }
     },

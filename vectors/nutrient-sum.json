@@ -1,0 +1,102 @@
+{
+  "suite": "nutrient-sum",
+  "description": "The one rule for a sum of any of the 25 nutrients over several foods, on every screen. One value per food, null when the food does not know it. total = the sum of the known values, unrounded, in input order; null when there are values and none is known. minimum = at least one value is known and at least one is not: the figure is printed after \"≥\" and a U+00A0 NO-BREAK SPACE. No value at all is a real zero: an empty day ate nothing.",
+  "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
+  "cases": [
+    {
+      "id": "every-food-knows",
+      "why": "Every food has a figure, so the sum is exact and is printed plain, with no minimum sign.",
+      "input": {
+        "values": [
+          12,
+          8.5,
+          3
+        ]
+      },
+      "expected": {
+        "total": 23.5,
+        "minimum": false
+      }
+    },
+    {
+      "id": "one-food-does-not-know",
+      "why": "A beer whose label has no protein beside a food with 12 g: at least 12 g were eaten, shown \"≥ 12 g\", never a plain 12 g.",
+      "input": {
+        "values": [
+          12,
+          null
+        ]
+      },
+      "expected": {
+        "total": 12,
+        "minimum": true
+      }
+    },
+    {
+      "id": "no-food-knows",
+      "why": "When no food knows the value there is nothing to add: the screen shows a dash, never 0 and never \"≥ 0\".",
+      "input": {
+        "values": [
+          null,
+          null
+        ]
+      },
+      "expected": {
+        "total": null,
+        "minimum": false
+      }
+    },
+    {
+      "id": "real-zeros-are-known",
+      "why": "Water and oil both publish 0 g of protein: that is a real zero, shown \"0 g\" with no minimum sign.",
+      "input": {
+        "values": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "total": 0,
+        "minimum": false
+      }
+    },
+    {
+      "id": "zero-beside-unknown-is-a-minimum",
+      "why": "A known 0 beside an unknown is \"≥ 0 g\": printing a plain 0 would claim the unknown food has none.",
+      "input": {
+        "values": [
+          0,
+          null
+        ]
+      },
+      "expected": {
+        "total": 0,
+        "minimum": true
+      }
+    },
+    {
+      "id": "single-unknown",
+      "why": "One food alone without the value is a dash, the same answer the food's own row gives.",
+      "input": {
+        "values": [
+          null
+        ]
+      },
+      "expected": {
+        "total": null,
+        "minimum": false
+      }
+    },
+    {
+      "id": "no-food-at-all",
+      "why": "An empty day has eaten nothing: 0 is a real figure there, not an unknown, so an empty ring starts at 0.",
+      "input": {
+        "values": []
+      },
+      "expected": {
+        "total": 0,
+        "minimum": false
+      }
+    }
+  ]
+}

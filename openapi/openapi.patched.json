@@ -3,7 +3,7 @@
   "info": {
     "title": "Pocket Nutrition API",
     "description": "Predicts cooked nutritional profiles from raw ingredients and cooking methods. Results are served from an Elasticsearch cache on repeat queries; cache misses are forwarded to the pocket-nutrition-ml prediction service.",
-    "version": "2.6.0"
+    "version": "3.4.0"
   },
   "servers": [
     {
@@ -12,6 +12,10 @@
     }
   ],
   "tags": [
+    {
+      "name": "Mapping votes",
+      "description": "Confidence votes on ingredient↔source mapping associations"
+    },
     {
       "name": "Nutrition",
       "description": "Nutritional profile prediction"
@@ -26,15 +30,11 @@
     },
     {
       "name": "Relationship votes",
-      "description": "Anonymous confidence votes on curated cooking relationships"
-    },
-    {
-      "name": "Mapping votes",
-      "description": "Anonymous confidence votes on ingredient↔source mapping associations"
+      "description": "Confidence votes on curated cooking relationships"
     },
     {
       "name": "Feedback",
-      "description": "Anonymous user feedback on ingredient data quality"
+      "description": "Reports on ingredient data quality: sent with a Vault account, read by moderators only"
     }
   ],
   "paths": {
@@ -45,6 +45,27 @@
         ],
         "summary": "Upvote or downvote confidence in one curated cooking relationship",
         "operationId": "vote",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer contributor token, from POST /v1/contributor-tokens of the person's Vault. Never an owner key.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Vault-Url",
+            "in": "header",
+            "description": "Address of the Vault that issued the token. It must be one this server trusts.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "https://vault.pocketnutrition.org"
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -57,7 +78,7 @@
         },
         "responses": {
           "201": {
-            "description": "Vote recorded",
+            "description": "Vote recorded. One vote counts per account: voting again replaces the previous vote",
             "content": {
               "*/*": {
                 "schema": {
@@ -72,6 +93,46 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/RelationshipVoteTallyResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No account (account_required) or a token that is no longer valid (invalid_token)",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContributionError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Blocked account (account_blocked) or a Vault this server does not trust (vault_not_trusted)",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContributionError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Above the quota of the account; Retry-After gives the wait in seconds",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContributionError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The Vault cannot be reached (vault_unavailable)",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContributionError"
                 }
               }
             }
@@ -114,7 +175,7 @@
             }
           },
           "400": {
-            "description": "Empty list or unsupported unit",
+            "description": "Empty list, unsupported unit or unsupported cooking method",
             "content": {
               "*/*": {
                 "schema": {
@@ -136,6 +197,27 @@
         ],
         "summary": "Upvote or downvote confidence in one ingredient↔source mapping association",
         "operationId": "vote_1",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer contributor token, from POST /v1/contributor-tokens of the person's Vault. Never an owner key.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Vault-Url",
+            "in": "header",
+            "description": "Address of the Vault that issued the token. It must be one this server trusts.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "https://vault.pocketnutrition.org"
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -148,7 +230,7 @@
         },
         "responses": {
           "201": {
-            "description": "Vote recorded",
+            "description": "Vote recorded. One vote counts per account: voting again replaces the previous vote",
             "content": {
               "*/*": {
                 "schema": {
@@ -166,6 +248,46 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "No account (account_required) or a token that is no longer valid (invalid_token)",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContributionError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Blocked account (account_blocked) or a Vault this server does not trust (vault_not_trusted)",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContributionError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Above the quota of the account; Retry-After gives the wait in seconds",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContributionError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The Vault cannot be reached (vault_unavailable)",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContributionError"
+                }
+              }
+            }
           }
         }
       }
@@ -175,13 +297,14 @@
         "tags": [
           "Feedback"
         ],
-        "summary": "List public feedback reports for one ingredient, newest first",
+        "summary": "List feedback reports, newest first, for one ingredient or for all. Moderators only",
         "operationId": "list",
         "parameters": [
           {
             "name": "ingredientId",
             "in": "query",
-            "required": true,
+            "description": "Only the reports on this ingredient. Omitted, every report",
+            "required": false,
             "schema": {
               "type": "string"
             }
@@ -205,11 +328,30 @@
               "format": "int32",
               "default": 5
             }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer contributor token, from POST /v1/contributor-tokens of the person's Vault. Never an owner key.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Vault-Url",
+            "in": "header",
+            "description": "Address of the Vault that issued the token. It must be one this server trusts.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "https://vault.pocketnutrition.org"
           }
         ],
         "responses": {
           "200": {
-            "description": "Reports for the ingredient, with moderation-only fields stripped",
+            "description": "The reports, without the IP hash, user agent and status",
             "content": {
               "*/*": {
                 "schema": {
@@ -227,6 +369,36 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "No account (account_required) or a token that is no longer valid (invalid_token)",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContributionError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not a moderator (moderator_required) or a Vault this server does not trust (vault_not_trusted)",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContributionError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The Vault cannot be reached (vault_unavailable)",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContributionError"
+                }
+              }
+            }
           }
         }
       },
@@ -236,6 +408,27 @@
         ],
         "summary": "Submit structured corrections and/or a comment about an ingredient",
         "operationId": "submit",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer contributor token, from POST /v1/contributor-tokens of the person's Vault. Never an owner key.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Vault-Url",
+            "in": "header",
+            "description": "Address of the Vault that issued the token. It must be one this server trusts.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "https://vault.pocketnutrition.org"
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -269,6 +462,46 @@
                   "additionalProperties": {
                     "type": "string"
                   }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No account (account_required) or a token that is no longer valid (invalid_token)",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContributionError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Blocked account (account_blocked) or a Vault this server does not trust (vault_not_trusted)",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContributionError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Above the quota of the account; Retry-After gives the wait in seconds",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContributionError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The Vault cannot be reached (vault_unavailable)",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContributionError"
                 }
               }
             }
@@ -418,7 +651,7 @@
           "Ingredients"
         ],
         "summary": "Get full reference detail for one ingredient",
-        "description": "Returns the knowledge-base detail behind one ingredient or product — name, food group, reference weight, serving units, and reference nutrition per 100 g. Used to show current known values alongside a correction form (e.g. the feedback dialog).",
+        "description": "Returns the knowledge-base detail behind one ingredient or product — name, food group, reference weight, serving units, and reference nutrition per 100 g. Used to show current known values alongside a correction form (e.g. the feedback dialog), and to log a food known only by its id: it carries the portion, yields and components of a search result.",
         "operationId": "detail",
         "parameters": [
           {
@@ -426,6 +659,15 @@
             "in": "path",
             "description": "Ingredient id, as returned by /ingredients/search",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "description": "Preferred language code (fr, en) for the names of a recipe's components",
+            "required": false,
             "schema": {
               "type": "string"
             }
@@ -461,7 +703,7 @@
           "Ingredients"
         ],
         "summary": "Search ingredients as you type",
-        "description": "Returns matching suggestions. When quantity + cooking_method are provided, each suggestion also includes its nutritional profile (cache or ML prediction).",
+        "description": "Returns matching suggestions. When quantity + cooking_method are provided, each suggestion except recipes also includes its nutritional profile, the one POST /nutrition answers for the same food and quantity.",
         "operationId": "search",
         "parameters": [
           {
@@ -506,7 +748,7 @@
           {
             "name": "unit",
             "in": "query",
-            "description": "Unit of quantity ('g' or 'ml', default 'g')",
+            "description": "Unit of quantity: 'g' (default), 'ml' or 'item'. As in POST /nutrition, an item is the ingredient's portion or one serving of a product, and a suggestion whose weight is unknown is answered as unavailable. Any other value is refused, even without a quantity.",
             "required": false,
             "schema": {
               "type": "string",
@@ -516,7 +758,7 @@
           {
             "name": "cooking_method",
             "in": "query",
-            "description": "Cooking method (required when quantity is set)",
+            "description": "Cooking method, needed for the nutritional profile: 'raw', 'boiled', 'steamed', 'grilled', 'roasted', 'fried' or 'cooked'. Any other value is refused, even without a quantity.",
             "required": false,
             "schema": {
               "type": "string"
@@ -559,7 +801,7 @@
             }
           },
           "400": {
-            "description": "Blank query",
+            "description": "Blank query, unsupported unit or unsupported cooking method",
             "content": {
               "*/*": {
                 "schema": {
@@ -660,7 +902,7 @@
     "schemas": {
       "RelationshipVoteRequest": {
         "type": "object",
-        "description": "An anonymous confidence vote on one curated cooking relationship",
+        "description": "A confidence vote on one curated cooking relationship",
         "properties": {
           "ingredientId": {
             "type": "string",
@@ -692,6 +934,25 @@
           "direction"
         ]
       },
+      "ContributionError": {
+        "type": "object",
+        "description": "Why a report, a vote or the list of reports was refused",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Stable code: account_required, invalid_token, vault_not_trusted, account_blocked, moderator_required, quota_exceeded or vault_unavailable. Tolerant readers: new values may appear.",
+            "example": "quota_exceeded"
+          },
+          "message": {
+            "type": "string",
+            "description": "The same reason as a plain sentence, in English"
+          }
+        },
+        "required": [
+          "error",
+          "message"
+        ]
+      },
       "RelationshipVoteTallyResponse": {
         "type": "object",
         "description": "Current confidence tally for one cooking relationship",
@@ -719,7 +980,7 @@
               "string",
               "null"
             ],
-            "description": "Ingredient name (free text); optional when ingredientId is provided",
+            "description": "Ingredient name; optional when ingredientId is provided. It must equal a name, plural or alias of the catalogue, accents and case aside: any other name, a misspelled one included, is answered as unavailable. Use /ingredients/search, which tolerates typos, to find the right name.",
             "example": "chicken breast"
           },
           "quantity": {
@@ -786,6 +1047,14 @@
             ],
             "description": "Pre-resolved canonical ingredient slug from /ingredients/search; bypasses name resolution when provided",
             "example": "poulet_filet"
+          },
+          "lang": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Language `name` is written in (two-letter code). It decides between two ingredients that share a name: \"raisin\" is grapes in French and raisins in English. Omitted, the French name wins.",
+            "example": "en"
           }
         },
         "required": [
@@ -797,7 +1066,7 @@
       },
       "NutritionalProfileResponse": {
         "type": "object",
-        "description": "Predicted nutritional profile for one food item (values per portion)",
+        "description": "Predicted nutritional profile for one food item (values per portion). A nutrient is null when its value is unknown; 0 is always a real zero.",
         "properties": {
           "name": {
             "type": "string"
@@ -827,22 +1096,34 @@
             ]
           },
           "energyKcal": {
-            "type": "number",
+            "type": [
+              "number",
+              "null"
+            ],
             "format": "double",
             "description": "Energy (kcal)"
           },
           "proteinG": {
-            "type": "number",
+            "type": [
+              "number",
+              "null"
+            ],
             "format": "double",
             "description": "Protein (g)"
           },
           "fatG": {
-            "type": "number",
+            "type": [
+              "number",
+              "null"
+            ],
             "format": "double",
             "description": "Total fat (g)"
           },
           "carbohydratesG": {
-            "type": "number",
+            "type": [
+              "number",
+              "null"
+            ],
             "format": "double",
             "description": "Carbohydrates (g)"
           },
@@ -1006,6 +1287,23 @@
             "format": "double",
             "description": "Niacin / Vitamin B3 (mg)"
           },
+          "alcoholG": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Alcohol, as ethanol (g). 0 when the sources publish 0, null when it is unknown."
+          },
+          "alcoholVolPct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Alcohol by volume (% vol), for display: as published for an Open Food Facts product, derived from the alcohol per 100 g and the density for a knowledge-base ingredient. Does not depend on the quantity or the cooking method. 0 when the sources publish 0, null when it is unknown.",
+            "example": 8.4
+          },
           "confidence": {
             "type": "number",
             "format": "double",
@@ -1039,10 +1337,6 @@
           "unit",
           "cookingMethod",
           "measuredState",
-          "energyKcal",
-          "proteinG",
-          "fatG",
-          "carbohydratesG",
           "confidence",
           "source",
           "available"
@@ -1050,7 +1344,7 @@
       },
       "MappingVoteRequest": {
         "type": "object",
-        "description": "An anonymous confidence vote on one ingredient↔source mapping association",
+        "description": "A confidence vote on one ingredient↔source mapping association",
         "properties": {
           "source": {
             "type": "string",
@@ -1144,7 +1438,7 @@
       },
       "FeedbackRequest": {
         "type": "object",
-        "description": "Anonymous report: structured corrections and/or a free-text comment about an ingredient",
+        "description": "Report: structured corrections and/or a free-text comment about an ingredient",
         "properties": {
           "name": {
             "type": "string",
@@ -1191,8 +1485,16 @@
               "string",
               "null"
             ],
-            "description": "Which client surface this report came from",
+            "description": "Which client surface this report came from: sandbox, calculator, community, ios or android. Omitted, the report is stored as unknown.",
             "example": "community"
+          },
+          "ingredientId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Id of the ingredient or product the user was looking at, as returned by /ingredients/search. The report is stored on it. Omitted, the report is stored on the ingredient whose name, plural or alias equals `name`, or on none.",
+            "example": "black_pepper"
           }
         },
         "required": [
@@ -1464,117 +1766,87 @@
           },
           "referenceNutrition": {
             "$ref": "#/components/schemas/ReferenceNutritionResponse",
-            "description": "Reference macro-nutrient profile per 100 g; null when no nutrient data is available"
+            "description": "Reference macro-nutrient profile per 100 g, present as soon as one of its values is known; null when none is"
+          },
+          "servingG": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "One serving (\"1 Part\") in the display unit, as in a search result: never 0, and 100 when nothing better is known. `referenceWeightG` is the same figure without the fallbacks.",
+            "example": 100.0
+          },
+          "portionMeasuredState": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Whether servingG is measured before cooking ('raw') or after ('cooked'), as in a search result. Defaults to 'cooked' when the knowledge base has no value."
+          },
+          "yieldFactors": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "Per-method yield factor (cooked_weight / raw_weight) from the knowledge base; null when unknown"
+          },
+          "servingMode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Natural measurement mode: 'item' = countable whole units, 'weight' = grams, 'volume' = mL, 'measure' = culinary units; null = weight by default"
+          },
+          "unitLabels": {
+            "type": "array",
+            "description": "Display label for one whole unit per available language, when serving_mode is 'item' (e.g. 'oeuf'/'egg')",
+            "items": {
+              "$ref": "#/components/schemas/LocalizedText"
+            }
+          },
+          "brand": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Brand that sells this Open Food Facts product; null for canonical ingredients and recipes"
+          },
+          "productType": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Source type: 'ingredient', 'recipe' or 'off_product'"
+          },
+          "imageUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Product front image URL from Open Food Facts; null for canonical ingredients or when unavailable"
+          },
+          "recipeComponents": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "Recipe components with per-person default weights; only present when productType is 'recipe'",
+            "items": {
+              "$ref": "#/components/schemas/RecipeComponentResponse"
+            }
           }
         },
         "required": [
           "ingredientId",
           "names",
           "aliases",
-          "servingUnits"
-        ]
-      },
-      "LocalizedText": {
-        "type": "object",
-        "description": "One piece of text in one language",
-        "properties": {
-          "lang": {
-            "type": "string",
-            "description": "BCP-47 language code (fr, en, ...)",
-            "example": "fr"
-          },
-          "text": {
-            "type": "string",
-            "description": "The text itself in that language",
-            "example": "Poulet, filet"
-          }
-        },
-        "required": [
-          "lang",
-          "text"
-        ]
-      },
-      "ReferenceNutritionResponse": {
-        "type": "object",
-        "description": "Reference macro-nutrient values per 100 g, from the Ciqual-aligned source",
-        "properties": {
-          "energyKcal": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "Energy (kcal) per 100 g"
-          },
-          "proteinG": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "Protein (g) per 100 g"
-          },
-          "fatG": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "Total fat (g) per 100 g"
-          },
-          "carbohydratesG": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "Carbohydrates (g) per 100 g"
-          },
-          "fiberG": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "Dietary fibre (g) per 100 g"
-          }
-        },
-        "required": []
-      },
-      "ServingUnit": {
-        "type": "object",
-        "description": "A culinary unit with its gram equivalent for a specific ingredient",
-        "properties": {
-          "unit": {
-            "type": "string",
-            "description": "Unit identifier (e.g. 'teaspoon')",
-            "example": "teaspoon"
-          },
-          "labels": {
-            "type": "array",
-            "description": "Display label per available language; at least one entry",
-            "items": {
-              "$ref": "#/components/schemas/LocalizedText"
-            }
-          },
-          "volumeMl": {
-            "type": "number",
-            "format": "double",
-            "description": "Volume in mL",
-            "example": 5.0
-          },
-          "grams": {
-            "type": "number",
-            "format": "double",
-            "description": "Mass in grams (volume_ml × density_g_ml)",
-            "example": 6.0
-          }
-        },
-        "required": [
-          "unit",
-          "labels",
-          "volumeMl",
-          "grams"
+          "servingUnits",
+          "unitLabels"
         ]
       },
       "IngredientSuggestionWithNutrition": {
@@ -1692,6 +1964,15 @@
             "description": "Knowledge-base food group, a 21-value closed vocabulary (see pocket-nutrition/knowledge/schemas/ingredient.schema.json). Lets a client show a category icon for a curated ingredient, which has no photo. Always 'other' for OFF products and recipes, so it distinguishes curated entries from each other, not from products — use `productType` for that.",
             "example": "vegetable"
           },
+          "alcoholVolPct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Alcohol by volume (% vol), for display: as published for an Open Food Facts product, derived from the alcohol per 100 g and the density for a knowledge-base ingredient. Does not depend on the quantity. 0 when the sources publish 0, null when it is unknown.",
+            "example": 8.4
+          },
           "servingMode": {
             "type": [
               "string",
@@ -1715,6 +1996,13 @@
             "items": {
               "$ref": "#/components/schemas/RecipeComponentResponse"
             }
+          },
+          "exactMatch": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether the whole query is exactly a name, plural or alias of this result in the requested language, ignoring case, accents and punctuation. Computed here because plurals are never sent to a client. Says nothing about the kind of result: a packaged product can match exactly too, see `productType`. Null outside a search (barcode, recipe components)."
           }
         },
         "required": [
@@ -1723,6 +2011,26 @@
           "lang",
           "servingUnits",
           "unitLabels"
+        ]
+      },
+      "LocalizedText": {
+        "type": "object",
+        "description": "One piece of text in one language",
+        "properties": {
+          "lang": {
+            "type": "string",
+            "description": "BCP-47 language code (fr, en, ...)",
+            "example": "fr"
+          },
+          "text": {
+            "type": "string",
+            "description": "The text itself in that language",
+            "example": "Poulet, filet"
+          }
+        },
+        "required": [
+          "lang",
+          "text"
         ]
       },
       "RecipeComponentResponse": {
@@ -1751,13 +2059,117 @@
           "ingredient"
         ]
       },
+      "ReferenceNutritionResponse": {
+        "type": "object",
+        "description": "Reference macro-nutrient values per 100 g, from the Ciqual-aligned source",
+        "properties": {
+          "energyKcal": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Energy (kcal) per 100 g"
+          },
+          "proteinG": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Protein (g) per 100 g"
+          },
+          "fatG": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Total fat (g) per 100 g"
+          },
+          "carbohydratesG": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Carbohydrates (g) per 100 g"
+          },
+          "fiberG": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Dietary fibre (g) per 100 g"
+          }
+        },
+        "required": []
+      },
+      "ServingUnit": {
+        "type": "object",
+        "description": "A culinary unit with its gram equivalent for a specific ingredient",
+        "properties": {
+          "unit": {
+            "type": "string",
+            "description": "Unit identifier (e.g. 'teaspoon')",
+            "example": "teaspoon"
+          },
+          "labels": {
+            "type": "array",
+            "description": "Display label per available language; at least one entry",
+            "items": {
+              "$ref": "#/components/schemas/LocalizedText"
+            }
+          },
+          "volumeMl": {
+            "type": "number",
+            "format": "double",
+            "description": "Volume in mL",
+            "example": 5.0
+          },
+          "grams": {
+            "type": "number",
+            "format": "double",
+            "description": "Mass in grams (volume_ml × density_g_ml)",
+            "example": 6.0
+          }
+        },
+        "required": [
+          "unit",
+          "labels",
+          "volumeMl",
+          "grams"
+        ]
+      },
       "FeedbackReportResponse": {
         "type": "object",
-        "description": "One public feedback report about an ingredient — moderation-only fields (reporter name, IP hash, user agent, status) are never exposed here",
+        "description": "One feedback report, for moderators. The IP hash, user agent and status are never exposed here",
         "properties": {
           "id": {
             "type": "integer",
             "format": "int64"
+          },
+          "name": {
+            "type": "string",
+            "description": "The food name the reporter saw",
+            "example": "poivre noir"
+          },
+          "ingredientId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The ingredient the report is about, or null when it names no known one",
+            "example": "black_pepper"
+          },
+          "contributorCode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Code of the sender's account, always the same for one account. Only the operator of the Vault can tell which account it is. Null for a report sent before accounts were required.",
+            "example": "3f2a9c0e5b7d41c8a6e0f1b2c3d4e5f6"
           },
           "corrections": {
             "type": "array",
@@ -1786,7 +2198,7 @@
           },
           "sourceSurface": {
             "type": "string",
-            "description": "Which client surface this report came from",
+            "description": "Which client surface this report came from, or unknown when the client did not say. Tolerant readers: new values may appear.",
             "example": "community"
           },
           "createdAt": {
@@ -1796,6 +2208,7 @@
         },
         "required": [
           "id",
+          "name",
           "corrections",
           "sourceSurface",
           "createdAt"
@@ -1803,7 +2216,7 @@
       },
       "FeedbackReportsResponse": {
         "type": "object",
-        "description": "A page of public feedback reports for one ingredient",
+        "description": "A page of feedback reports",
         "properties": {
           "reports": {
             "type": "array",
@@ -1814,7 +2227,7 @@
           "total": {
             "type": "integer",
             "format": "int64",
-            "description": "Total number of reports for this ingredient, for deciding whether to offer 'load more'"
+            "description": "Total number of reports for this query, for deciding whether to offer 'load more'"
           }
         },
         "required": [
@@ -1825,9 +2238,9 @@
     }
   },
   "x-pn-overlay": {
-    "contractsVersion": "2.26.1",
+    "contractsVersion": "4.6.1",
     "overlayVersion": 1,
-    "upstreamContractVersion": "2.6.0",
+    "upstreamContractVersion": "3.4.0",
     "generatedBy": "scripts/patch_spec.py",
     "note": "Generated file. Edit overlay.yaml and re-run; never edit this document."
   }

@@ -1,6 +1,6 @@
 {
   "suite": "kcal-text",
-  "description": "A whole kcal figure with its unit, as the slot headers, the food rows, the \"Comme hier\" lines and the add screen's strip print it: grouped-number of the value, then U+00A0 NO-BREAK SPACE, then \"kcal\", in both languages, so a wrapping line never splits the figure from its unit. The value is already whole.",
+  "description": "A whole kcal figure with its unit, as the slot headers, the food rows, the \"Comme hier\" lines and the add screen's strip print it: grouped-number of the value, then U+00A0 NO-BREAK SPACE, then \"kcal\", in both languages, so a wrapping line never splits the figure from its unit. The value is already whole. minimum (absent = false) puts \"≥\" and a U+00A0 in front, for a sum with missing data; a null value is \"—\" alone, with no unit.",
   "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
   "cases": [
     {
@@ -38,6 +38,35 @@
         "lang": "en"
       },
       "expected": "485 kcal"
+    },
+    {
+      "id": "fr-minimum",
+      "why": "One food of the slot has no energy figure: the header reads \"≥ 1 215 kcal\", the sign held to the figure by a no-break space.",
+      "input": {
+        "value": 1215,
+        "lang": "fr",
+        "minimum": true
+      },
+      "expected": "≥ 1 215 kcal"
+    },
+    {
+      "id": "en-minimum",
+      "why": "The same sign in English, \"≥ 1,215 kcal\": only the grouping changes.",
+      "input": {
+        "value": 1215,
+        "lang": "en",
+        "minimum": true
+      },
+      "expected": "≥ 1,215 kcal"
+    },
+    {
+      "id": "unknown-is-a-dash",
+      "why": "No food knows its energy: a dash alone, never \"0 kcal\" and never \"— kcal\".",
+      "input": {
+        "value": null,
+        "lang": "fr"
+      },
+      "expected": "—"
     },
     {
       "id": "zero",

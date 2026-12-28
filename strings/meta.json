@@ -1,0 +1,1257 @@
+{
+  "about.close": {
+    "context": "Dismisses the screen. Distinct from feedback.close only by group; same word."
+  },
+  "about.languageAuto": {
+    "context": "First option in the 3-way language switcher: follow the device's system language, falling back to English when the device is not French. The default state, and what a cleared override returns to."
+  },
+  "about.languageTitle": {
+    "context": "Section title for the language switcher, added in contract 2.0.0. Placed above the server section: language is an every-user setting, the server override is a contributor-only escape hatch."
+  },
+  "about.licenceBody": {
+    "context": "MPL-2.0 §3.2 requires that recipients of the executable be informed of these rights. The repository LICENSE file reaches developers; this screen is what reaches the person who installed the app."
+  },
+  "about.privacyLink": {
+    "context": "Opens the hosted policy. The same URL the store listings declare."
+  },
+  "about.privacyNetwork": {
+    "context": "The two endpoints the app contacts, stated in the app rather than only in the policy. This is the sentence that keeps privacySummary honest."
+  },
+  "about.privacySummary": {
+    "context": "Condenses the policy's own \"En résumé\" line. Deliberately makes no claim about the network — privacyNetwork does that, because a summary that stopped here would read as \"nothing is ever sent\", which is false."
+  },
+  "about.sourceLink": {
+    "context": "Opens the public repository. Verified unauthenticated-reachable before shipping — a source link behind a login would make the licenceBody claim untrue in practice."
+  },
+  "about.thirdPartyAnd": {
+    "args": {
+      "components": "text",
+      "last": "text"
+    }
+  },
+  "about.thirdPartyIncluding": {
+    "args": {
+      "component": "text",
+      "included": "text"
+    }
+  },
+  "about.thirdPartyLicence": {
+    "args": {
+      "component": "text",
+      "licence": "text"
+    }
+  },
+  "about.thirdPartyPartOf": {
+    "args": {
+      "component": "text",
+      "parent": "text"
+    }
+  },
+  "about.thirdPartyTitle": {
+    "context": "Heads the list of bundled third-party components. Each client renders that list itself: component names and licence identifiers are proper nouns, not translatable copy."
+  },
+  "about.title": {
+    "context": "Screen title, reached from the journal."
+  },
+  "about.version": {
+    "context": "{version} is the marketing version — CalVer YYYY.MM.PATCH, e.g. 2026.08.3. Shown because a bug report without it is unactionable.",
+    "args": {
+      "version": "text"
+    }
+  },
+  "addScreen.addA11y": {
+    "context": "Accessible label of a result's \"+\": adds the food at once with its usual portion.",
+    "args": {
+      "name": "text"
+    }
+  },
+  "addScreen.addedA11y": {
+    "context": "Accessible label once the \"+\" has turned into a tick. Since 2.16.0 a tap on a ticked row opens the food's sheet, announced with slotFoods.editA11y.",
+    "args": {
+      "name": "text"
+    }
+  },
+  "addScreen.close": {
+    "context": "Added in 2.13.0, replacing the tray’s \"Enregistrer\" (addScreen.save, removed) and the top-left \"Annuler\": every add is saved at once, so leaving discards nothing. iOS: the text button at the top left; Android: the content description of the back arrow."
+  },
+  "addScreen.dishDiscardBody": {
+    "context": "Added in 2.13.0. The dialog’s message under dishDiscardTitle."
+  },
+  "addScreen.dishDiscardConfirm": {
+    "context": "Added in 2.13.0. The dialog’s destructive action: closes the dish screen without saving."
+  },
+  "addScreen.dishDiscardKeep": {
+    "context": "Added in 2.13.0. The dialog’s cancel action: back to the dish."
+  },
+  "addScreen.dishDiscardTitle": {
+    "context": "Added in 2.13.0. Dish mode only, which still saves with saveDish: asked when its \"Annuler\" (search.cancel) or the system back would drop a new dish or changes holding foods."
+  },
+  "addScreen.done": {
+    "context": "Added in 2.15.0: filled primary button at the right of the collapsed tray, after the kcal and P/G/L. Closes the add screen like `close`; every food is already saved. Not shown in dish mode (`saveDish` instead)."
+  },
+  "addScreen.favouriteAdd": {
+    "context": "Accessible label of an empty ★. Any catalogue food can be starred (decision 4)."
+  },
+  "addScreen.favouriteRemove": {
+    "context": "Accessible label of a filled ★."
+  },
+  "addScreen.lastAdded": {
+    "context": "Added in 2.16.0. Accessibility label of the strip at the top of the collapsed tray that shows the last food added: its name and live kcal with slotFoods.undo, the portion ladder (portionScale) and the weight row; OK (rowDone) while the weight is typed. Several foods added at once show slotFoods.added and their kcal with slotFoods.undo, without the ladder. On the add screen it replaces the addedFood / added snackbars. Since 2.19.0 the open strip replaces the tray's summary (traySummary, the kcal, P/G/L and `done` are hidden) and ends with its own rowDone, which only closes it: every change is already saved, and the summary with `done` comes back. It also closes on the next add, a new search, or when its food leaves the slot. While the weight is typed, only the OK beside the field shows."
+  },
+  "addScreen.lockedA11y": {
+    "context": "Accessibility value of a locked tile. Since contract 2.26.0 also the visible status of the photo and voice recognition row in the Servers list while the vault is not on (servers.statusVaultOff), in place of servers.statusOfficial or servers.statusCustom: recognition needs the vault, whatever the recognition server."
+  },
+  "addScreen.menuQuickAdd": {
+    "context": "Item of the add screen's ••• / ⋮ menu, for people who never discover that typing \"350\" offers \"Ajouter 350 kcal\"."
+  },
+  "addScreen.pillA11y": {
+    "args": {
+      "filter": "text",
+      "count": "int"
+    }
+  },
+  "addScreen.pillAll": {
+    "context": "Typing pill, first: every API result (search-filter-counts `all`), with \"Sur ce téléphone\" on top, then the results in two sections (tout-sections, 2.16.0): pillFoods as a header, then pillProducts with two products and seeAllProducts. Order since 2.16.0: Tout · Aliments · Vendu en magasin · Mes plats."
+  },
+  "addScreen.pillDishes": {
+    "context": "Typing pill, last since 2.16.0: the phone's dishes matching the text (dish-name-match). The one local filter kept while typing."
+  },
+  "addScreen.pillFoods": {
+    "context": "Typing pill, second: API results with productType ingredient or recipe (search-filter). Also the header of Tout's first section (tout-sections `foods`), upper-cased as every add-screen section header."
+  },
+  "addScreen.pillProducts": {
+    "context": "Typing pill, third: API results with productType off_product (search-filter). Changed in 2.16.0 from \"Produits\" / \"Products\", which read as unclear, and moved from last to third so it is never cut by the screen edge (pill side padding 8, the row's right edge faded). Also the header of Tout's second section (tout-sections `products`). The row badge stays search.productBadge."
+  },
+  "addScreen.quickAddField": {
+    "context": "The single field of the quick-add sheet; same bounds as parse-quick-add-kcal (1 to 5000)."
+  },
+  "addScreen.saveDish": {
+    "context": "The tray's button in dish mode (\"Nouveau plat\")."
+  },
+  "addScreen.sectionCatalogue": {
+    "context": "Section of the API results under Aliments and Vendu en magasin. Under Tout, since 2.16.0, the results are split under the pillFoods and pillProducts headers instead (tout-sections)."
+  },
+  "addScreen.sectionOnPhone": {
+    "context": "Section on top of Tout: matching dishes and favourites. Hidden under Aliments and Vendu en magasin."
+  },
+  "addScreen.seeAllProducts": {
+    "context": "Added in 2.16.0 (T3): the last row of Tout's \"Vendu en magasin\" section, followed by a chevron ›. Selects the pillProducts pill. {count} is that pill's count (tout-sections `seeAllProducts`), always 3 or more: the row is left out when every product is already shown.",
+    "args": {
+      "count": "int"
+    }
+  },
+  "addScreen.tabDishes": {
+    "context": "Empty-field tab: the phone's dishes."
+  },
+  "addScreen.tabFavourites": {
+    "context": "Empty-field tab: the starred foods."
+  },
+  "addScreen.tabRecents": {
+    "context": "Empty-field tab (phone data), selected first: mealSlots.yesterday then mealSlots.usually."
+  },
+  "addScreen.tileBarcode": {
+    "context": "Capture tile, visible while the field is empty. Works without a vault."
+  },
+  "addScreen.tileDictate": {
+    "context": "Capture tile; locked without a vault."
+  },
+  "addScreen.tilePhoto": {
+    "context": "Capture tile; locked without a vault."
+  },
+  "addScreen.trayCollapse": {
+    "context": "Button of the pulled-up tray."
+  },
+  "addScreen.trayExpandA11y": {
+    "context": "Accessible label of the collapsed tray's handle and chevron."
+  },
+  "addScreen.trayFoods": {
+    "args": {
+      "count": "int"
+    }
+  },
+  "addScreen.traySummary": {
+    "args": {
+      "slot": "text",
+      "count": "int"
+    }
+  },
+  "addScreen.vaultActivate": {
+    "context": "Link at the end of vaultLine; opens the vault setup."
+  },
+  "addScreen.vaultLine": {
+    "context": "Under the tiles when there is no vault: the tiles stay visible with a lock, and this line says why. Since contract 2.26.0 also the text of the reminder box at the top of the photo and voice recognition screen (Settings › Servers) while the vault is not on, above servers.activateVault."
+  },
+  "addScreen.yourPortion": {
+    "context": "Detail of a favourite or recent row, after its weight: \"125 g · votre portion\"."
+  },
+  "app.brand": {
+    "context": "Product name. Never translated."
+  },
+  "cookingMethods.cookedGeneric": {
+    "context": "Appears only in the feedback form's method list, never as a selectable cooking option."
+  },
+  "dayCard.consumed": {
+    "context": "Label over \"1 215 / 2 100 kcal\" beside the ring (targets on)."
+  },
+  "dayCard.consumedToday": {
+    "context": "Label over the large kcal figure, targets off."
+  },
+  "dayCard.limit": {
+    "context": "The word in a limit line, \"0,5 g · limite 5 g\" (nutrient-line, which pins the whole text in both languages)."
+  },
+  "dayCard.lineLimit": {
+    "context": "\"0.5 g · limit 5 g\": both figures come with their unit.",
+    "args": {
+      "value": "text",
+      "limit": "text"
+    }
+  },
+  "dayCard.openDetailA11y": {
+    "context": "Accessible label of the card, which opens Détail du jour."
+  },
+  "dayCard.ringA11yBeyond": {
+    "context": "Accessible label of the ring, kind \"beyond\".",
+    "args": {
+      "kcal": "text",
+      "target": "text"
+    }
+  },
+  "dayCard.ringA11yRemaining": {
+    "context": "Accessible label of the ring, kind \"remaining\".",
+    "args": {
+      "kcal": "text",
+      "target": "text"
+    }
+  },
+  "dayCard.ringBeyond": {
+    "context": "Same place, kind \"beyond\": the ring stays full and the figure is the kcal past the target."
+  },
+  "dayCard.ringRemaining": {
+    "context": "Small word under the ring's figure (\"885\" / \"restantes\"), kcal-figure kind \"remaining\"."
+  },
+  "dayCard.seeOthers": {
+    "args": {
+      "count": "int"
+    }
+  },
+  "dictation.erase": {
+    "context": "Text button under `send`, in the destructive colour: erases the clip, nothing is sent. Also the destructive action of the `eraseConfirmTitle` dialog. \"Annuler\" is kept for undo only."
+  },
+  "dictation.eraseA11y": {
+    "context": "Accessible label of `erase`."
+  },
+  "dictation.eraseConfirmBody": {
+    "context": "The dialog's message under eraseConfirmTitle."
+  },
+  "dictation.eraseConfirmTitle": {
+    "context": "Asked once when `erase` is tapped after 10 s of recording or more; before that, `erase` erases at once. The recording goes on while the dialog shows."
+  },
+  "dictation.eraseKeep": {
+    "context": "The dialog's cancel action: back to the recording."
+  },
+  "dictation.erased": {
+    "context": "Snackbar after `erase`, 3 s, no undo."
+  },
+  "dictation.hint": {
+    "context": "One line under the title while recording, before 50 s."
+  },
+  "dictation.hintLimit": {
+    "context": "Replaces `hint` from 50 s, in amber. At 60 s the clip stops and is sent, with the same 5 s `sent` and slotFoods.undo."
+  },
+  "dictation.ofLimit": {
+    "context": "Under `seconds` inside the ring before 50 s (\"sur 60 s\").",
+    "args": {
+      "limit": "int"
+    }
+  },
+  "dictation.panelTitle": {
+    "context": "Title of the panel while recording, after a red dot; {slot} is mealSlots.name (\"Dîner\").",
+    "args": {
+      "slot": "text"
+    }
+  },
+  "dictation.remaining": {
+    "context": "Replaces `ofLimit` from 50 s, in amber (\"encore 8 s\"). Lower case.",
+    "args": {
+      "seconds": "int"
+    }
+  },
+  "dictation.remainingA11y": {
+    "context": "Announced once by VoiceOver/TalkBack when the recording reaches 50 s ({seconds} is 10).",
+    "args": {
+      "seconds": "int"
+    }
+  },
+  "dictation.seconds": {
+    "context": "The large figure inside the ring: the whole seconds recorded so far (\"12 s\").",
+    "args": {
+      "seconds": "int"
+    }
+  },
+  "dictation.send": {
+    "context": "The panel's one wide primary button: stops the recording and sends it, after the 5 s `sent` with slotFoods.undo. Replaces the old recording row's text button of the same words."
+  },
+  "dictation.sent": {
+    "context": "Snackbar after a stop (`send`, 60 s, or leaving the panel with system back on Android), 5 s, with slotFoods.undo. The clip is uploaded only when it closes; \"Annuler\" deletes the clip from the phone, so nothing was sent. Plain: no countdown line."
+  },
+  "dictation.skipped": {
+    "args": {
+      "added": "int",
+      "names": "text"
+    }
+  },
+  "dictation.timeA11y": {
+    "args": {
+      "seconds": "int",
+      "limit": "int"
+    }
+  },
+  "dish.partsOfServings": {
+    "args": {
+      "servings": "int"
+    }
+  },
+  "dish.servings": {
+    "args": {
+      "count": "int"
+    }
+  },
+  "dishFile.alreadyHere": {
+    "context": "Badge on a dish already on the phone (same name ignoring case, same foods); that row starts unticked."
+  },
+  "dishFile.cancel": {
+    "context": "Secondary button of the import sheet."
+  },
+  "dishFile.errorEmpty": {
+    "context": "A valid file with no dish and no favourite."
+  },
+  "dishFile.errorInvalid": {
+    "context": "Not JSON, wrong `format`, or a field that fails the schema (a file edited by hand)."
+  },
+  "dishFile.errorNewer": {
+    "context": "The file's `version` is higher than the one the app knows: refused with this message, never a crash."
+  },
+  "dishFile.export": {
+    "context": "Mes plats ••• / ⋮ menu: writes the file and opens the share sheet."
+  },
+  "dishFile.fileName": {
+    "context": "Default file name; {date} is YYYY-MM-DD, never localised, so files sort by name.",
+    "args": {
+      "date": "text"
+    }
+  },
+  "dishFile.import": {
+    "context": "Same menu: opens the file picker. Also the import sheet's title."
+  },
+  "dishFile.importAction": {
+    "args": {
+      "count": "int"
+    }
+  },
+  "dishFile.imported": {
+    "args": {
+      "count": "int"
+    }
+  },
+  "dishFile.labelFallback": {
+    "context": "Shown on a food whose ingredientId the catalogue no longer knows and that was found again by its `label`. Nothing is guessed silently."
+  },
+  "dishFile.recalculated": {
+    "context": "The file carries no nutrition: kcal per portion come from POST /nutrition after import."
+  },
+  "dishFile.summaryDishes": {
+    "args": {
+      "count": "int"
+    }
+  },
+  "dishFile.summaryFavourites": {
+    "args": {
+      "count": "int"
+    }
+  },
+  "dishes.addIngredient": {
+    "context": "Last row of the foods; opens the add screen in dish mode."
+  },
+  "dishes.chooseOtherMeal": {
+    "context": "Under the main button (mealSlots.addTo + \" · {time}\"): adds the dish to another slot."
+  },
+  "dishes.delete": {
+    "context": "Detail ••• / ⋮ menu; asks first."
+  },
+  "dishes.deleteBody": {
+    "context": "Confirmation body: dishes are local, and deleting one never touches the journal."
+  },
+  "dishes.deleteConfirm": {
+    "context": "Confirmation title.",
+    "args": {
+      "name": "text"
+    }
+  },
+  "dishes.duplicate": {
+    "context": "Detail ••• / ⋮ menu."
+  },
+  "dishes.duplicateName": {
+    "context": "Name given to a duplicated dish.",
+    "args": {
+      "name": "text"
+    }
+  },
+  "dishes.emptyAction": {
+    "context": "Empty state's one button; opens dish mode."
+  },
+  "dishes.emptyTitle": {
+    "context": "Empty state, one line."
+  },
+  "dishes.filterPlaceholder": {
+    "context": "Filter field on the list; matches with the dish-name-match rule."
+  },
+  "dishes.ingredients": {
+    "args": {
+      "count": "int"
+    }
+  },
+  "dishes.ingredientsHeader": {
+    "context": "Section label of the dish's foods."
+  },
+  "dishes.kcalPerPortion": {
+    "context": "After the figure in the dish detail's total: \"357 kcal la portion\"."
+  },
+  "dishes.new": {
+    "context": "iOS \"+\" label and Android extended FAB: opens the add screen in dish mode."
+  },
+  "dishes.perPortion": {
+    "context": "Under the kcal of a dish row: \"357 kcal\" / \"la portion\"."
+  },
+  "dishes.renameA11y": {
+    "context": "Pencil beside the dish name."
+  },
+  "dishes.servings": {
+    "args": {
+      "count": "int"
+    }
+  },
+  "dishes.servingsLabel": {
+    "context": "Left of the servings stepper: \"Pour\" / \"1 portion\"."
+  },
+  "dishes.title": {
+    "context": "Screen title (tabs.dishes is the tab)."
+  },
+  "dishes.toCheck": {
+    "context": "Badge on a dish food that needs a look, such as one imported by its label only (dishFile.labelFallback)."
+  },
+  "errors.badStatus": {
+    "args": {
+      "code": "int"
+    }
+  },
+  "errors.prefix": {
+    "args": {
+      "message": "text"
+    }
+  },
+  "explanation.age": {
+    "args": {
+      "age": "int",
+      "band": "text"
+    }
+  },
+  "explanation.ageBand": {
+    "args": {
+      "from": "int",
+      "to": "int"
+    }
+  },
+  "explanation.ageBandOpen": {
+    "args": {
+      "from": "int"
+    }
+  },
+  "explanation.inputsLine": {
+    "args": {
+      "age": "int",
+      "population": "text",
+      "pal": "text",
+      "weight": "text",
+      "basis": "text"
+    }
+  },
+  "explanation.inputsLineWithSituation": {
+    "args": {
+      "age": "int",
+      "population": "text",
+      "pal": "text",
+      "weight": "text",
+      "basis": "text",
+      "situation": "text"
+    }
+  },
+  "explanation.pal": {
+    "args": {
+      "pal": "text"
+    }
+  },
+  "explanation.profileUpdated": {
+    "args": {
+      "date": "text"
+    }
+  },
+  "explanation.situation": {
+    "args": {
+      "situation": "text"
+    }
+  },
+  "explanation.weight": {
+    "args": {
+      "weight": "text"
+    }
+  },
+  "feedback.accountTitle": {
+    "context": "Shown instead of the report form, and on the barcode card, when the phone is linked to no vault account."
+  },
+  "feedback.add": {
+    "context": "Adds one correction to the pending list."
+  },
+  "feedback.correction": {
+    "args": {
+      "field": "text",
+      "value": "text"
+    }
+  },
+  "feedback.current": {
+    "args": {
+      "value": "text"
+    }
+  },
+  "feedback.errQuotaHours": {
+    "args": {
+      "hours": "int"
+    },
+    "context": "The report was refused because the account reached its limit; one hour or more to wait."
+  },
+  "feedback.errQuotaMinutes": {
+    "args": {
+      "minutes": "int"
+    },
+    "context": "As errQuotaHours, with less than an hour to wait."
+  },
+  "feedback.errVaultNotTrusted": {
+    "context": "A self-hosted nutrition server only accepts the vault servers its operator listed."
+  },
+  "feedback.nutrition.carbs": {
+    "args": {
+      "value": "text"
+    }
+  },
+  "feedback.nutrition.energy": {
+    "args": {
+      "value": "text"
+    }
+  },
+  "feedback.nutrition.fat": {
+    "args": {
+      "value": "text"
+    }
+  },
+  "feedback.nutrition.fiber": {
+    "args": {
+      "value": "text"
+    }
+  },
+  "feedback.nutrition.protein": {
+    "args": {
+      "value": "text"
+    }
+  },
+  "feedback.privacyNote": {
+    "context": "Next to the comment field. Same wording as the Food Dataset site and the privacy policy: change the three together. 12 months is the public server's retention."
+  },
+  "ingredientCard.changeCooking": {
+    "context": "Accessibility label on the method pill."
+  },
+  "ingredientCard.report": {
+    "context": "Discreet footer link opening the feedback dialog."
+  },
+  "ingredientCard.weighedLabel": {
+    "context": "Non-breaking space before the colon in the source (Pesé&nbsp;:)."
+  },
+  "journal.add": {
+    "context": "Primary action. Opens the meal builder."
+  },
+  "journal.delete": {
+    "context": "Removes one saved meal. Destructive and unconfirmed — an entry is cheap to re-add."
+  },
+  "journal.empty": {
+    "context": "Empty state, paired with a 🥗 glyph, as mealBuilder.empty is."
+  },
+  "journal.privacy": {
+    "context": "Shown on the empty state, where the user is deciding whether to start a diary at all. REQUIRED, not optional: welcome.privacy (\"Aucune donnée personnelle n’est conservée\") is FALSE for the apps, so shipping that line there would be a false privacy claim."
+  },
+  "journalCapture.dictationAnalysed": {
+    "args": {
+      "time": "text"
+    }
+  },
+  "journalCapture.dictationAnalysing": {
+    "args": {
+      "time": "text"
+    }
+  },
+  "journalCapture.dictationFailed": {
+    "args": {
+      "time": "text"
+    }
+  },
+  "journalCapture.photoAnalysed": {
+    "args": {
+      "time": "text"
+    }
+  },
+  "journalCapture.photoAnalysing": {
+    "args": {
+      "time": "text"
+    }
+  },
+  "journalCapture.photoFailed": {
+    "args": {
+      "time": "text"
+    }
+  },
+  "journalDay.calendarA11y": {
+    "context": "Calendar button beside the week strip; jumps further back."
+  },
+  "journalDay.foodDetail": {
+    "args": {
+      "quantity": "text",
+      "unit": "text",
+      "method": "text"
+    }
+  },
+  "journalDay.loggedDayA11y": {
+    "context": "Accessible label of a week-strip day with a dot; {date} in the platform's long date format.",
+    "args": {
+      "date": "text"
+    }
+  },
+  "journalDay.macroSummary": {
+    "context": "Under the day line and under each slot header (whole grams from day-slot-totals). Letters as nutrients.proteinAbbr / carbsAbbr / fatAbbr.",
+    "args": {
+      "protein": "text",
+      "carbs": "text",
+      "fat": "text"
+    }
+  },
+  "journalDay.slotPickerA11y": {
+    "context": "The \"Déjeuner ⌄\" control heading the add screen: picking another slot changes where the next foods go and moves nothing. Since 2.19.0 the food sheet has no slot control.",
+    "args": {
+      "slot": "text"
+    }
+  },
+  "journalDay.slotPickerHint": {
+    "context": "Accessibility hint of that control."
+  },
+  "language.beta": {
+    "context": "Badge beside a language that is not fully translated yet."
+  },
+  "language.betaHint": {
+    "context": "Under the language list, when the chosen language is in beta."
+  },
+  "mealBuilder.cooking": {
+    "context": "Label above the cooking-method picker."
+  },
+  "mealBuilder.empty": {
+    "context": "Empty state, paired with a 🥗 glyph."
+  },
+  "mealBuilder.remove": {
+    "context": "Removes one row from the meal being composed."
+  },
+  "measuredState.afterLong": {
+    "context": "Toggle button, paired with 🍽️."
+  },
+  "measuredState.beforeLong": {
+    "context": "Toggle button, paired with 🌿."
+  },
+  "nutrients.salt": {
+    "context": "Shown for the sodiumMg key everywhere a person reads a value: salt in g from sodium (salt-from-sodium vector). The apps already call it this on the targets screens."
+  },
+  "nutrients.saturatedFatShort": {
+    "context": "Short name of saturatedFatG for the day card's lines and the Nutriments affichés list, where \"Acides gras saturés\" does not fit."
+  },
+  "nutrientsShown.capBand": {
+    "context": "Band drawn after the sixth ticked row, so the card's six-line cap (card-lines) is visible where it is set."
+  },
+  "nutrientsShown.others": {
+    "context": "Header of the unticked list."
+  },
+  "nutrientsShown.reorderA11y": {
+    "context": "Accessible label of a ticked row's drag handle.",
+    "args": {
+      "nutrient": "text"
+    }
+  },
+  "nutrientsShown.reset": {
+    "context": "Navigation-bar button: back to the three macros."
+  },
+  "nutrientsShown.sectionChosen": {
+    "args": {
+      "count": "int"
+    }
+  },
+  "nutrientsShown.subtitle": {
+    "context": "Under the title: kcal is not in the list."
+  },
+  "nutrientsShown.title": {
+    "context": "Screen title and the settings row that opens it."
+  },
+  "openLink.body": {
+    "context": "Text of the dialog, followed on its own line by the full address, shown whole (never truncated), in a monospace face. {server} is the host of the recognition server address the link came from, as in serverNotice.from. A U+00A0 NO-BREAK SPACE before the colon.",
+    "args": {
+      "server": "text"
+    }
+  },
+  "openLink.cancel": {
+    "context": "Secondary button: closes the dialog and goes back to where the link was, nothing opened. Same wording as the deck's other dialog cancels (search.cancel, slotMenu.cancel, dishFile.cancel); each dialog carries its own entry."
+  },
+  "openLink.open": {
+    "context": "Primary button: opens the full address in the system browser, outside the app."
+  },
+  "openLink.title": {
+    "context": "Title of the dialog. A U+00A0 NO-BREAK SPACE before ? keeps the mark off the start of a line, as in the deck's other French questions."
+  },
+  "portionAnchors.half": {
+    "context": "Shortcut-row multiplier only, not a scale anchor."
+  },
+  "portionAnchors.onePart": {
+    "context": "Shortcut chip for one portion. Written with a capital, unlike portionAnchors.one."
+  },
+  "portionAnchors.portionUnit": {
+    "context": "Name of one portion, as in \"≈ 1.3 serving\". Pluralised like a food unit, with the rule of its own language."
+  },
+  "portionAnchors.wholePack": {
+    "context": "Added in 2.18.0. Last chip of the shortcut row (shortcut-profile `pack`) for a product whose pack differs from 1 Part (the API's servingG): sets the portion to the whole pack."
+  },
+  "questionnaire.step": {
+    "args": {
+      "step": "int",
+      "total": "int"
+    }
+  },
+  "quickAdd.row": {
+    "args": {
+      "kcal": "int"
+    }
+  },
+  "recents.detail": {
+    "args": {
+      "quantity": "text",
+      "method": "text"
+    }
+  },
+  "recognitionClosed.body": {
+    "context": "Shown when the recognition server answers that this account may not use it."
+  },
+  "recognitionNotice.title": {
+    "context": "Title of the dialog that shows recognitionClosed.body. Still in use after contract 2.25.0. Until then it also titled the dialog that showed `body` in full (deprecated)."
+  },
+  "recognitionServer.aboutTitle": {
+    "context": "Since contract 2.26.0: title of the current server's card on the photo and voice recognition screen (Settings › Servers), under servers.howTitle, with servers.cardFrom under it. Title of the server card, under the server address and the API key and save buttons of this section. The card's body comes from the server: its name, its operator, its description, then the `privacyPolicy` link and the `version` line in small type. Refreshed at the same moments as the server's messages (serverNotice): when the server is added or turned on, then at most once a day when the add-meal screen opens. Not shown at all when the server gives no card."
+  },
+  "recognitionServer.privacyPolicy": {
+    "context": "Link at the bottom of the server card, shown only when the server gives a privacy policy address (https). The label is the app's, the target is the server's. A tap never leaves the app at once: it opens the openLink confirmation, which names the server and shows the full address."
+  },
+  "recognitionServer.version": {
+    "context": "Last line of the server card, in small type. {version} is the server's own version, copied as the server gives it (for the project's server, its build version, e.g. 2026.12.3); it is not the app's version (about.version). The line is dropped when the server gives none.",
+    "args": {
+      "version": "text"
+    }
+  },
+  "results.incomplete": {
+    "context": "Short note on one food whose energy, protein, fat or carbohydrate is unknown. Never on a quick add, nor on an unavailable food, which has its own text."
+  },
+  "results.unavailable": {
+    "context": "Shown when available is false. Must NOT be replaced by zeros."
+  },
+  "results.unavailableLabel": {
+    "args": {
+      "label": "text"
+    }
+  },
+  "review.addedDictation": {
+    "context": "Header of the foods a dictation added by itself, under `title`."
+  },
+  "review.addedPhoto": {
+    "context": "As `addedDictation`, for a meal photo."
+  },
+  "review.heard": {
+    "context": "What was said for one food, quoted, on its row in `title`. The no-break spaces inside the guillemets are part of the text.",
+    "args": {
+      "text": "text"
+    }
+  },
+  "review.ignore": {
+    "context": "On a food of `title`: leaves it out of the meal. The capture is deleted once each of its foods is added or ignored."
+  },
+  "review.otherChoices": {
+    "context": "Above the other foods proposed for the same words, on an open food of `title`."
+  },
+  "review.searchOther": {
+    "context": "On an open food of `title`: fills the search field with what was said; the result chosen takes the spoken quantity and cooking."
+  },
+  "review.searchingFor": {
+    "context": "Line above the search results while `searchOther` is running, with search.cancel beside it.",
+    "args": {
+      "text": "text"
+    }
+  },
+  "review.title": {
+    "context": "Header of the section at the top of the add screen that lists the foods of a dictation or a photo that were not added by themselves. Also, with a count, the line shown in its place while the person types a search."
+  },
+  "review.usualPortion": {
+    "context": "After the weight of a food added from a dictation with no spoken quantity (\"225 g · portion habituelle\"), while the add screen is open. Lower case."
+  },
+  "search.placeholder": {
+    "context": "The parenthetical teaches multi-term search, which is what makes X-Segment-Count meaningful."
+  },
+  "search.productBadge": {
+    "context": "Marks an Open Food Facts packaged product rather than a Knowledge ingredient."
+  },
+  "search.recipeComponentCount": {
+    "context": "Not pluralised in the source, so a single-component recipe reads \"1 ingrédients\". Defect, recorded verbatim.",
+    "args": {
+      "count": "int"
+    }
+  },
+  "search.recipePrefix": {
+    "context": "Recipe row title. Space before the colon — French typography.",
+    "args": {
+      "label": "text"
+    }
+  },
+  "serverLink.vaultKept": {
+    "args": {
+      "current": "text",
+      "requested": "text"
+    }
+  },
+  "serverNotice.dismiss": {
+    "context": "Button at the bottom right of the card, folded or unfolded. Hides the card: the app keeps on the phone, per recognition server address, the highest message id seen, and the card comes back only for a message with a higher id. With several unseen messages the card shows the most recent, and this marks all of them as seen."
+  },
+  "serverNotice.from": {
+    "context": "First line of the card, small, above the message title. {server} is the host of the recognition server address set in Settings › Recognition server (e.g. recognition.pocketnutrition.org), not a name the server gives itself, so a server cannot pass for another one.",
+    "args": {
+      "server": "text"
+    }
+  },
+  "serverNotice.learnMore": {
+    "context": "Link at the bottom left of the unfolded card, shown only when the message carries a link (https). The label is always the app's: the server gives the target, never the label. A tap never leaves the app at once: it opens the openLink confirmation, which names the server and shows the full address."
+  },
+  "serverNotice.readMore": {
+    "context": "Inline link at the end of the second visible line of the message body, while the card is folded (title and two body lines). Unfolds the whole body and, if the message has one, the `learnMore` link. Folding and unfolding are done by this link and `showLess` only: there is no chevron, and a tap on the card itself does nothing. Not shown when the body fits in two lines."
+  },
+  "serverNotice.showLess": {
+    "context": "Inline link at the end of the unfolded body: folds the card back to its title and two body lines. Same French word as ingredientCard.collapse and addScreen.trayCollapse, but a text link here, hence its own entry and its own English wording."
+  },
+  "servers.activateVault": {
+    "context": "Primary button of the reminder box at the top of the recognition screen while the vault is not on, under addScreen.vaultLine. Opens the vault screen. Longer than addScreen.vaultActivate because, out of the add screen, the button has to say what it turns on."
+  },
+  "servers.addressInvalid": {
+    "context": "Error under the address field of otherServer on the recognition screen: recognition requires https. Was app-only until this contract (iOS recognitionInvalidURL, Android VOICE_URL_INVALID), the same in both apps. The example domains are reserved example names: keep them."
+  },
+  "servers.addressInvalidNutrition": {
+    "context": "The same error on the nutrition data screen. Since 2.27.0 the nutrition server also requires https (neither app allows cleartext traffic, so an http:// address could never work), so the text equals addressInvalid; the key stays so pinned apps keep building and can merge into addressInvalid at the next major. Was app-only until this contract (iOS aboutServerInvalid, Android ABOUT_SERVER_INVALID), the same in both apps."
+  },
+  "servers.addressLabel": {
+    "context": "Small label above the current address on the nutrition data screen and, for a server that gives no card, on the recognition screen; and label (or placeholder) of the address field in otherServer. Was app-only until this contract (iOS recognitionServerLabel, Android VOICE_URL_LABEL), the same in both apps."
+  },
+  "servers.apiKeyLabel": {
+    "context": "Label (or placeholder) of the masked API key field in otherServer, recognition screen only, while no key is saved. The same on both apps; replaces iOS \"Clé d’API\" and Android \"Clé d’API (serveurs auto-hébergés uniquement)\". The project's server needs none; a self-hosted one may."
+  },
+  "servers.backToOfficial": {
+    "context": "Text button under save or useAddress in otherServer, shown only while the address is not the official one. Clears the custom address (and, for recognition, the saved key) and goes back to the official server. Was app-only until this contract (iOS aboutServerReset, Android ABOUT_SERVER_RESET, an accessibility label there); on the recognition screen it replaces the \"Effacer\" / \"Remove\" button."
+  },
+  "servers.cardFrom": {
+    "context": "Small line under recognitionServer.aboutTitle on the server card: the card's content (name, operator, description, privacy policy, version) is written by the server, not the app. {server} is the host of the recognition server address, as in serverNotice.from, not a name the server gives itself.",
+    "args": {
+      "server": "text"
+    }
+  },
+  "servers.howStep1": {
+    "context": "First step of howTitle: what goes to the recognition server, and what for. Same verb as recognitionSubtitle."
+  },
+  "servers.howStep2": {
+    "context": "Second step of howTitle: how long photos and recordings stay on the phone. Word for word the second sentence of recognitionServer.body (deprecated)."
+  },
+  "servers.howStep3": {
+    "context": "Third step of howTitle: the result arrives through the vault, which is why recognition needs it."
+  },
+  "servers.howTitle": {
+    "context": "Title of a folding card on the recognition screen, folded by default, above the current server. Unfolded it shows howStep1, howStep2 and howStep3 as a numbered list. Its facts are those of recognitionServer.body (deprecated): keep them in agreement."
+  },
+  "servers.keyKeepHint": {
+    "context": "Placeholder of the API key field in place of apiKeyLabel once a key is saved (the key itself is never shown). Replaces the app-only \"Clé enregistrée — laissez vide pour la conserver\" (iOS recognitionKeySavedPlaceholder, Android VOICE_KEY_STORED); English unchanged."
+  },
+  "servers.keySaveFailed": {
+    "context": "Error after saving a key when the secure storage of the device refuses it. Each platform names its own store."
+  },
+  "servers.nutritionBody": {
+    "context": "Paragraph of the Nutrition data screen, under the address and its status. Says what the server does, and that photos and recordings go elsewhere (to the recognition server). Replaces the app-only aboutServerBody / ABOUT_SERVER_BODY."
+  },
+  "servers.nutritionSubtitle": {
+    "context": "Role line under nutritionTitle in the Servers list, above the host and the status."
+  },
+  "servers.nutritionTitle": {
+    "context": "Name of the nutrition API's row in the Servers list and title of its screen. Replaces the app-only \"Serveur\" / \"Server\" section title (iOS aboutServerTitle, Android ABOUT_SERVER_TITLE), which said nothing about what the server does."
+  },
+  "servers.otherServer": {
+    "context": "Title of the folding section at the bottom of the recognition and nutrition data screens, folded by default, with otherServerHint (recognition) or otherServerHintNutrition (nutrition data) under it. Unfolded: the address field (addressLabel), on the recognition screen the API key field (apiKeyLabel) and ownServerTrustHint, then the button (save or useAddress) and backToOfficial."
+  },
+  "servers.otherServerHint": {
+    "context": "Line under otherServer on the recognition screen."
+  },
+  "servers.otherServerHintNutrition": {
+    "context": "Line under otherServer on the nutrition data screen: the nutrition API takes no key."
+  },
+  "servers.ownServerTrustHint": {
+    "context": "In the unfolded otherServer section of the recognition screen, between the fields and the save button. Takes over the last sentence of recognitionServer.body (deprecated). U+00A0 NO-BREAK SPACE before the colon."
+  },
+  "servers.recognitionSubtitle": {
+    "context": "Role line under recognitionTitle in the Servers list, above the host and the status. Same verb as howStep1."
+  },
+  "servers.recognitionTitle": {
+    "context": "Name of the recognition server's row in the Servers list and title of its screen. Same wording as recognitionNotice.title, but its own entry. Replaces recognitionServer.title (deprecated). recognitionClosed.body names it at the end of its path: change both together."
+  },
+  "servers.save": {
+    "context": "Primary button of otherServer on the recognition screen: saves the address and, if typed, the key (in the device keychain). Was app-only until this contract (iOS recognitionSave, Android VOICE_SAVE)."
+  },
+  "servers.statusCustom": {
+    "context": "Status chip in place of statusOfficial when the address is not the official one."
+  },
+  "servers.statusOfficial": {
+    "context": "Status chip of a nutrition data or recognition row, and next to the address on its screen, while the address is the official one. On the recognition row, shown only once the vault is on; before that the row shows addScreen.lockedA11y."
+  },
+  "servers.statusVaultLocked": {
+    "context": "Status chip of the vault row: a session is open but the vault screens are locked behind Face ID or the device lock after expiry. The keys stay in the keychain, so sync and recognition carry on; recognition keeps statusOfficial or statusCustom."
+  },
+  "servers.statusVaultOff": {
+    "context": "Status chip of the vault row: no vault session on this phone (never linked, signed out, or signed out by session expiry). A two-factor sign-in still waiting for its code is this state too. The recognition row then shows addScreen.lockedA11y."
+  },
+  "servers.statusVaultOn": {
+    "context": "Status chip of the vault row: a vault session is open on this phone."
+  },
+  "servers.summaryCustom": {
+    "context": "Replaces summaryOfficial as soon as either the nutrition data or the recognition address is not the official one. Followed by summaryWhat."
+  },
+  "servers.summaryOfficial": {
+    "context": "First line of the Servers card at the root of the settings tab while the nutrition data and recognition addresses are both the official ones (the default), followed by summaryWhat."
+  },
+  "servers.summaryWhat": {
+    "context": "Second line of the Servers card, under summaryOfficial or summaryCustom, in smaller type: what the servers are for, one clause per row of the sub-menu (nutrition data, recognition, vault)."
+  },
+  "servers.title": {
+    "context": "Title of the card at the root of the settings tab that opens the Servers sub-menu, and title of that sub-menu. recognitionClosed.body names it in its path: change both together."
+  },
+  "servers.useAddress": {
+    "context": "Primary button of otherServer on the nutrition data screen. Was app-only until this contract (iOS aboutServerApply, Android ABOUT_SERVER_APPLY)."
+  },
+  "servers.vaultSubtitle": {
+    "context": "Role line under vault.title in the Servers list, above the vault server's host and statusVaultOff, statusVaultOn or statusVaultLocked."
+  },
+  "settings.title": {
+    "context": "Settings screen title, reached from the journal's menu. Also the label of that menu row — About's own row reuses about.title the same way."
+  },
+  "slotFoods.added": {
+    "args": {
+      "count": "int"
+    }
+  },
+  "slotFoods.addedFood": {
+    "context": "Added in 2.13.0. Undo snackbar after one food is added outside the add screen (a dish of one food from its detail), 5 s, with `undo`. Since 2.16.0 the add screen shows no add snackbar: its strip (addScreen.lastAdded) carries `undo`. Same guillemets rule as `deleted`.",
+    "args": {
+      "food": "text"
+    }
+  },
+  "slotFoods.computing": {
+    "context": "After the food sheet’s P/G/L line while POST /nutrition answers a change: \"P 6 g · G 70 g · L 1 g · calcul…\". Lower case: it continues the line."
+  },
+  "slotFoods.deleteFood": {
+    "context": "Destructive text button at the bottom of the food sheet, under its OK (addScreen.rowDone). Deletes at once, then the `deleted` snackbar."
+  },
+  "slotFoods.deleted": {
+    "context": "Undo snackbar after a food is deleted (swipe or the sheet), 5 s, with `undo`. {food} is the food’s label; the guillemets keep the participle agreeing with the entry rather than with the food’s own gender and number. French puts a no-break space inside the guillemets.",
+    "args": {
+      "food": "text"
+    }
+  },
+  "slotFoods.editA11y": {
+    "context": "VoiceOver/TalkBack action on a food row of a slot: opens the food’s sheet. The row’s second action is journal.delete."
+  },
+  "slotFoods.retryOffline": {
+    "context": "Added in 2.17.0, replacing toComputeNote (removed). One line under a slot holding a food `toCompute`, in that food’s sheet and in the add screen’s strip (addScreen.lastAdded), with errors.retry at its right. The last request found no connection (no network, DNS failure, no route). {seconds} counts down from 30 to 1, one attempt every 30 s while the app is in front; during an attempt the line reads `computing`. French puts a no-break space before the unit.",
+    "args": {
+      "seconds": "int"
+    }
+  },
+  "slotFoods.retryOfflineA11y": {
+    "context": "Added in 2.17.0. VoiceOver/TalkBack label of `retryOffline`: static, so a screen reader is not interrupted by the countdown every second."
+  },
+  "slotFoods.retryUnreachable": {
+    "context": "Added in 2.17.0. The same line when the phone is online but the API did not answer: a timeout, a refused connection or a 5xx.",
+    "args": {
+      "seconds": "int"
+    }
+  },
+  "slotFoods.retryUnreachableA11y": {
+    "context": "Added in 2.17.0. VoiceOver/TalkBack label of `retryUnreachable`, static for the same reason."
+  },
+  "slotFoods.sameAsLastNight": {
+    "context": "Added in 2.19.0. Second line of the same offer: copies yesterday’s Dîner. Shown only when yesterday’s Dîner held foods; with neither line, the slot shows today.notLoggedYet alone."
+  },
+  "slotFoods.sameAsYesterday": {
+    "context": "Action in an empty Petit-déjeuner or En-cas on Aujourd’hui when the same slot held foods yesterday. Copies those foods into today’s slot at once, with the same figures, then the `added` snackbar. Never offered on a past day. Since 2.19.0 an empty Déjeuner or Dîner offers sameAsYesterdayLunch and sameAsLastNight instead."
+  },
+  "slotFoods.sameAsYesterdayLunch": {
+    "context": "Added in 2.19.0. First of the two lines of an empty Déjeuner or Dîner on Aujourd’hui, for leftovers: copies yesterday’s Déjeuner into today’s empty slot at once, with the same figures, then the `added` snackbar. Under it, as for sameAsYesterday, the foods and their kcal. Shown only when yesterday’s Déjeuner held foods."
+  },
+  "slotFoods.saved": {
+    "context": "The same place once the answer is written to the journal: \"P 6 g · G 70 g · L 1 g · enregistré\"."
+  },
+  "slotFoods.toCompute": {
+    "context": "Added in 2.13.0. A food saved without its figures yet (added or edited offline, or the server could not be reached): in place of the row’s kcal, after a cloud icon, and after the food sheet’s P/G/L line. Lower case. It is asked again every 30 s while the app is in front (see `retryOffline`), when the app comes back to the front, and on iOS when the connection returns."
+  },
+  "slotFoods.trayComputing": {
+    "context": "Added in 2.13.0. After the add screen’s collapsed slot bar total while foods of the slot wait for POST /nutrition: \"512 kcal + 1 en calcul…\". The total leaves them out until they are computed.",
+    "args": {
+      "count": "int"
+    }
+  },
+  "slotFoods.trayToCompute": {
+    "context": "Added in 2.13.0. The same place for foods saved offline (`toCompute`).",
+    "args": {
+      "count": "int"
+    }
+  },
+  "slotFoods.undo": {
+    "context": "Action of the snackbars (`deleted`, `added`) and, since 2.16.0, of the add screen's strip (addScreen.lastAdded): puts back exactly what the action changed."
+  },
+  "slotMenu.deleteAction": {
+    "context": "Destructive button of that confirmation."
+  },
+  "slotMenu.deleteBody": {
+    "context": "Body of the confirmation under mealSlots.deleteConfirm."
+  },
+  "slotMenu.saveAsDish": {
+    "context": "Opens SaveDishSheet / SaveDishDialog. The apps' existing wording."
+  },
+  "tabs.dishes": {
+    "context": "Third tab. \"Mes plats\", not \"Recettes\": \"Recette : …\" already labels the catalogue's composite foods."
+  },
+  "tabs.journal": {
+    "context": "Second tab: one day at a time, slot by slot."
+  },
+  "tabs.settings": {
+    "context": "Fourth tab. Each platform uses the word its own system uses for its settings app."
+  },
+  "tabs.today": {
+    "context": "First tab: today only."
+  },
+  "targets.aboveUpperLimit": {
+    "args": {
+      "value": "text"
+    }
+  },
+  "targets.coverage": {
+    "args": {
+      "known": "int",
+      "total": "int"
+    }
+  },
+  "targets.usual": {
+    "args": {
+      "value": "text"
+    }
+  },
+  "today.add": {
+    "context": "Android's extended FAB on Aujourd’hui and Journal; opens the add screen on the slot of the current time. iOS uses a \"+\" in the navigation bar labelled journal.add."
+  },
+  "today.headerBeyond": {
+    "context": "Same line, kcal-figure kind \"beyond\": \"120 kcal au-delà · 2 220 / 2 100\". Ink, never red.",
+    "args": {
+      "kcal": "text",
+      "consumed": "text",
+      "target": "text"
+    }
+  },
+  "today.headerConsumed": {
+    "context": "Same line with targets off (kcal-figure kind \"consumed\"): \"1 215 kcal aujourd’hui\".",
+    "args": {
+      "kcal": "text"
+    }
+  },
+  "today.headerRemaining": {
+    "context": "The one-line key figure with targets on, kcal-figure kind \"remaining\": \"885 kcal restantes · 1 215 / 2 100\". {kcal} is in serif, the rest in sans, after a small ring glyph. Since 2.20.0 a U+00A0 no-break space joins {kcal} and \"kcal\" in the three header lines, so they never wrap apart (as the kcal-text vector).",
+    "args": {
+      "kcal": "text",
+      "consumed": "text",
+      "target": "text"
+    }
+  },
+  "today.mealsHeader": {
+    "context": "Section label above the four slot rows."
+  },
+  "today.notLoggedYet": {
+    "context": "Second line of an empty slot row (day-slot-totals meals = 0), beside its \"+\". Never \"0 kcal\"."
+  },
+  "today.summaryHeader": {
+    "context": "Section label above the stats card, under the slots."
+  },
+  "today.title": {
+    "context": "Screen title, above the date (platform long date format, \"Mercredi 2 décembre\")."
+  },
+  "trends.range": {
+    "args": {
+      "days": "int"
+    }
+  },
+  "vault.deviceLinked": {
+    "args": {
+      "date": "text"
+    }
+  },
+  "vault.errTooManyAttemptsRetry": {
+    "args": {
+      "minutes": "int"
+    }
+  },
+  "vault.kitText": {
+    "args": {
+      "host": "text",
+      "username": "text",
+      "passphrase": "text",
+      "recoveryKey": "text"
+    }
+  },
+  "vault.kitTextNoPassphrase": {
+    "context": "vault.kitText when the passphrase is not known on this phone.",
+    "args": {
+      "host": "text",
+      "username": "text",
+      "recoveryKey": "text"
+    }
+  },
+  "vault.kitWordPrompt": {
+    "args": {
+      "position": "int"
+    }
+  },
+  "vault.lockToggle": {
+    "args": {
+      "method": "text"
+    }
+  },
+  "vault.officialServer": {
+    "args": {
+      "host": "text"
+    }
+  },
+  "vault.recoveryCodesText": {
+    "args": {
+      "codes": "text"
+    }
+  },
+  "vault.resetDoneBody": {
+    "args": {
+      "count": "int"
+    }
+  },
+  "vault.revokeTitle": {
+    "args": {
+      "device": "text"
+    }
+  },
+  "vault.serverFound": {
+    "args": {
+      "name": "text"
+    }
+  },
+  "vault.signedInAs": {
+    "args": {
+      "username": "text",
+      "host": "text"
+    }
+  },
+  "vault.syncUnsupported": {
+    "args": {
+      "count": "int"
+    }
+  },
+  "vault.synced": {
+    "context": "The vault screen's status once the journal is up to date, two meals or more. {count} as in transferHint.",
+    "args": {
+      "count": "int"
+    }
+  },
+  "vault.timeout.hours": {
+    "args": {
+      "count": "int"
+    }
+  },
+  "vault.timeout.minutes": {
+    "args": {
+      "count": "int"
+    }
+  },
+  "vault.title": {
+    "context": "Added in contract 2.26.0: the name of the cloud vault, until then an app-only string in both apps (iOS vaultTitle, Android VaultStrings.title), equal on both. Title of the vault screen and of its settings card, and the name of the vault row in the Servers list (servers.vaultSubtitle under it)."
+  },
+  "vault.transferHint": {
+    "context": "Under the vault's create form when the journal holds two meals or more. {count} counts meals, one per day and slot holding at least one food, never journal records, since each food is saved as its own record.",
+    "args": {
+      "count": "int"
+    }
+  },
+  "vault.twoFactorOnBody": {
+    "args": {
+      "count": "int"
+    }
+  },
+  "vault.viewerOnComputer": {
+    "args": {
+      "address": "text"
+    }
+  },
+  "voice.messageKept": {
+    "args": {
+      "message": "text"
+    }
+  },
+  "voice.readyItems": {
+    "args": {
+      "count": "int"
+    }
+  },
+  "voice.skippedItem": {
+    "args": {
+      "text": "text",
+      "reason": "text"
+    }
+  },
+  "week.daysWithData": {
+    "args": {
+      "count": "int"
+    }
+  },
+  "weight.value": {
+    "args": {
+      "value": "text"
+    }
+  },
+  "yieldHint.heavier": {
+    "args": {
+      "factor": "text"
+    }
+  },
+  "yieldHint.lighter": {
+    "args": {
+      "factor": "text"
+    }
+  }
+}

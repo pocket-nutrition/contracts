@@ -1,7 +1,7 @@
 # Shared client contract
 
 One pinnable coordinate for everything the Pocket Nutrition clients must agree on: the API schema,
-the design tokens, the FR copy deck, and the shared behavioural test vectors.
+the design tokens, the copy deck, and the shared behavioural test vectors.
 
 - API: <https://api.pocketnutrition.org>
 - Organisation: <https://github.com/pocket-nutrition>
@@ -37,13 +37,14 @@ openapi/
   openapi.patched.json         # GENERATED + COMMITTED — the only file clients consume
 scripts/
   patch_spec.py                # upstream + overlay -> patched   (--check for CI)
+  emit_strings.py              # strings/*.json -> Strings.swift, Strings.kt   (--check for CI)
   check_codegen_parity.py      # compares the two GENERATED clients against the spec
 tokens/                        # design tokens, semantic map, cooking palette
-strings/                       # FR copy deck
+strings/                       # copy deck: one ICU file per language, and the generated accessors
 vectors/                       # shared behavioural test corpus
 schemas/                       # JSON Schemas of files the apps exchange (dish-file.v1.json)
 samples/                       # GENERATED example files for those schemas, from the sandbox
-docs/                          # one page per exchanged file format (dish-file.md)
+docs/                          # exchanged file formats (dish-file.md), migration of a major version (contract-4.0.0.md)
 ```
 
 ## Why the upstream spec is not used directly
@@ -53,7 +54,7 @@ unusable for client generation, all addressed by `overlay.yaml` + `patch_spec.py
 
 | Problem | Consequence if unfixed |
 |---|---|
-| No `required` arrays on any schema | Every field optional in both languages, including `energyKcal`. Not a domain type but a bag of maybes, with a `?? 0` decision at every call site, in two languages, made independently |
+| No `required` arrays on any schema | Every field optional in both languages, including `name`. Not a domain type but a bag of maybes, with a `?? 0` decision at every call site, in two languages, made independently |
 | `X-Segment-Count` undocumented | No generator emits an accessor, so multi-select search (spec §7.1) silently disappears |
 | `/health` is `@Hidden` | The apps need it to validate a user-entered server address — the core of the configurable-server feature |
 | Closed enums | A shipped binary cannot learn a new value, and cannot be fixed after release |
@@ -152,7 +153,7 @@ that is where divergence is invisible: two independent implementations of "round
 to one decimal" fail no compiler and no test either team writes, and show the user two different
 numbers.
 
-`vectors/` closes that gap — 450 cases across 49 suites, each with an `input`, an `expected`, and a
+`vectors/` closes that gap — 480 cases across 51 suites, each with an `input`, an `expected`, and a
 `why` explaining the invariant it pins. All three clients assert against the same files.
 
 The corpus is **generated from the sandbox's reference implementation**, which is the only place the
@@ -203,26 +204,39 @@ Two things worth knowing before using them:
   which required inverting the label to dark on grilled and roasted, where white reaches only 3.0:1
   and 3.2:1. That file's `$extensions` carries the full derivation.
 
-## French/English copy
+## Copy deck
 
-`strings/fr.json` started as a verbatim French extraction from the sandbox. The sandbox itself
-stays French-only and the spec requires identical French wording across clients, so `fr` is what a
-porter copies from. Since contract 2.0.0, every `shared`/`app` entry also carries an `en` value,
-hand-translated (not machine-translated) for the native apps' language switcher — the sandbox has
-no English UI and never gets one.
+Every text of the iOS and Android apps is in `strings/`, one file per language. The sandbox keeps its own
+French texts and does not read these files.
 
-Every entry carries a `scope`: `shared` (reproduce everywhere), `sandbox` (the usability-test welcome
-screen and the API-gaps panel, which are researcher surfaces and must not ship in a product app), or
-`app` (wording the native clients have and the prototype does not — the local food journal, the
-about screen with its licence and attribution obligations, and the language switcher itself).
-Currently **100 shared, 19 sandbox-only and 283 app-only**; CI prints the same numbers, plus an `en`
-coverage check over the shared+app entries, on every run, so a stale count or a missing translation
-is visible.
+| File | Holds |
+|---|---|
+| `en.json` | The source language: every key, flat, with an [ICU MessageFormat](https://unicode-org.github.io/icu/userguide/format_parse/messages/) text |
+| `fr.json` | The full French translation, same keys |
+| `<lang>.json` | Another language. It may miss keys: the apps show those texts in English |
+| `languages.json` | The languages the apps ship, each with its own name (`Deutsch`) and whether it has ever been complete |
+| `meta.json` | For each key that needs it: context for translators, and the arguments in the order the apps pass them |
+| `plurals.json` | The CLDR plural rules for whole numbers, in CLDR's own syntax |
+| `test/` | `de.json`, a language no app ships, for their tests; `messages.json`, the message cases both apps' formatters must pass |
+| `generated/` | `Strings.swift`, `Strings.kt` and the iOS permission prompts. Never edit them |
 
-Two defects are **recorded rather than silently fixed**, because normalising copy is the design
-owner's call: the sandbox mixes ASCII `'` with typographic `’`, and it uses two different emoji for
-`boiled`. The palette resolves the emoji to one value (🫧); the apostrophes are still mixed and
-flagged in `$extensions`.
+What a text may use: plain text, `{name}`, and `{count, plural, =0 {…} one {…} other {…}}` with `#` for the
+number. `select` is refused: one key per case reads better in a translation tool. An apostrophe is written as
+is; ICU only treats it as a quote in front of a brace (or `#` in a plural).
+
+A key ending in `.android` or `.ios` replaces its base key on that platform, where the phone itself uses
+another word ("Réglages" on iOS, "Paramètres" on Android).
+
+**A language is complete** when every key of `en.json` is translated. Until then the apps show it with a beta
+badge, computed from the files. The Automatic setting follows the phone's language only once that language has
+been complete: `hasBeenComplete` in `languages.json` records it, the check asks for it the day the last key is
+translated, and it stays true when newer texts are not translated yet: never set it back to false.
+
+**To add a language**, add `strings/<lang>.json` and its entry in `languages.json`, then run
+`python3 scripts/emit_strings.py`. The apps need no change beyond the version they vendor.
+
+**To see an unfinished language in an app**, generate with the test languages into the app's vendored files,
+without committing the result: `python3 scripts/emit_strings.py --out DIR --with-test-languages`.
 
 ## Shared dish file
 
@@ -251,7 +265,7 @@ pointer is silent, which is the exact failure mode this repo exists to prevent.
 ## Contributing
 
 Backend and two mobile clients all vendor this repository at a pinned tag, so changes here need
-more care than an ordinary PR. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to run the two
+more care than an ordinary PR. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to run the
 `--check` scripts, what belongs in each directory, and which changes need approval first (also
 see `AGENTS.md`). Found a stale vector, a stale spec snapshot, or a token that has drifted from
 the stylesheet? Use the templates under `.github/ISSUE_TEMPLATE/`.

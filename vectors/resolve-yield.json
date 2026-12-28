@@ -1,0 +1,129 @@
+{
+  "suite": "resolve-yield",
+  "description": "Resolves a cooking method's yield and whether it is measured or estimated: raw is 1 and measured; the method's own key is measured; otherwise the nearest method of the same kind (boiled ↔ steamed; grilled → roasted → fried, roasted → grilled → fried, fried → grilled → roasted), then the generic \"cooked\" key, both estimated; otherwise null. The server already files a \"cooked\" yield under the food's default method, so that method resolves as measured. Mirrors ml resolve_yield.",
+  "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
+  "cases": [
+    {
+      "id": "raw-is-measured-one",
+      "why": "Raw needs no conversion and is a fact, not an estimate, even when the food has cooked yields.",
+      "input": {
+        "yieldFactors": {
+          "cooked": 2.2286
+        },
+        "method": "raw"
+      },
+      "expected": {
+        "factor": 1,
+        "estimated": false
+      }
+    },
+    {
+      "id": "own-method-is-measured",
+      "why": "Rice as served by the API: its cooked yield is filed under boiled, its default method, so boiled rice resolves as measured.",
+      "input": {
+        "yieldFactors": {
+          "cooked": 2.2286,
+          "boiled": 2.2286
+        },
+        "method": "boiled"
+      },
+      "expected": {
+        "factor": 2.2286,
+        "estimated": false
+      }
+    },
+    {
+      "id": "steamed-borrows-boiled",
+      "why": "Rice weighed after steaming was counted as raw rice, twice the calories. Steamed has no yield of its own, so it borrows boiled, marked estimated.",
+      "input": {
+        "yieldFactors": {
+          "cooked": 2.2286,
+          "boiled": 2.2286
+        },
+        "method": "steamed"
+      },
+      "expected": {
+        "factor": 2.2286,
+        "estimated": true
+      }
+    },
+    {
+      "id": "fried-prefers-grilled-over-roasted",
+      "why": "Dry-heat neighbours are tried in a fixed order so every platform borrows the same yield: fried looks at grilled before roasted.",
+      "input": {
+        "yieldFactors": {
+          "roasted": 0.8,
+          "grilled": 0.7
+        },
+        "method": "fried"
+      },
+      "expected": {
+        "factor": 0.7,
+        "estimated": true
+      }
+    },
+    {
+      "id": "grilled-prefers-roasted-over-fried",
+      "why": "Grilled looks at roasted before fried: roasting is the closer dry heat without added fat.",
+      "input": {
+        "yieldFactors": {
+          "fried": 0.6,
+          "roasted": 0.8
+        },
+        "method": "grilled"
+      },
+      "expected": {
+        "factor": 0.8,
+        "estimated": true
+      }
+    },
+    {
+      "id": "generic-cooked-is-the-last-estimate",
+      "why": "A food raw by default (carrot) keeps its cooked yield only under the generic key: any cooking method falls back to it, estimated, rather than counting cooked grams as raw.",
+      "input": {
+        "yieldFactors": {
+          "cooked": 0.85
+        },
+        "method": "grilled"
+      },
+      "expected": {
+        "factor": 0.85,
+        "estimated": true
+      }
+    },
+    {
+      "id": "cooked-method-is-measured",
+      "why": "\"cooked\" is a method value the API accepts: asked for directly, its own key is measured.",
+      "input": {
+        "yieldFactors": {
+          "cooked": 0.85
+        },
+        "method": "cooked"
+      },
+      "expected": {
+        "factor": 0.85,
+        "estimated": false
+      }
+    },
+    {
+      "id": "other-kind-is-not-borrowed",
+      "why": "A grilled yield says nothing about boiling (meat loses water on the grill, gains none in the pot): with no wet-heat or generic yield there is no answer.",
+      "input": {
+        "yieldFactors": {
+          "grilled": 0.7
+        },
+        "method": "boiled"
+      },
+      "expected": null
+    },
+    {
+      "id": "no-data-is-null",
+      "why": "No yield at all is a Knowledge gap: null, so the app hides the weighed-after-cooking choice.",
+      "input": {
+        "yieldFactors": {},
+        "method": "boiled"
+      },
+      "expected": null
+    }
+  ]
+}

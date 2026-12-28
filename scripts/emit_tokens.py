@@ -400,7 +400,7 @@ def kotlin(data: dict[str, Any]) -> str:
     lines += [
         "/**",
         " * Cooking methods, in picker order. Labels are NOT here — they are translatable and live in",
-        " * strings/fr.json under `cookingMethods`, keyed by [id].",
+        " * the copy deck under `cookingMethods`, keyed by [id].",
         " *",
         " * `onBase` is dark rather than white for grilled and roasted, because white on those fills is",
         " * only 3.0:1 and 3.2:1. An active chip must also keep a border: those two fills are below the",
@@ -559,7 +559,7 @@ def swift(data: dict[str, Any]) -> str:
 
     lines += [
         "/// Cooking methods, in picker order. Labels are NOT here — they are translatable and live in",
-        "/// strings/fr.json under `cookingMethods`, keyed by `id`.",
+        "/// the copy deck under `cookingMethods`, keyed by `id`.",
         "///",
         "/// `onBase` is dark rather than white for grilled and roasted, because white on those fills is",
         "/// only 3.0:1 and 3.2:1. An active chip must also keep a border: those two fills are below the",

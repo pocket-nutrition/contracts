@@ -1,0 +1,45 @@
+{
+  "$description": "What the message reader of each app must produce. `languages` stands in for the shipped files, so the cases do not move when a wording does. `plurals` names a plural case per number, for the rules the shipped and test languages use.",
+  "languages": {
+    "en": {
+      "plain": "Today",
+      "quote": "EFSA's own grid",
+      "braces": "Use '{' and '}' or '{name}', it''s fine",
+      "hash": "Item #2",
+      "greeting": "Delete “{name}”?",
+      "order": "{first} then {second}",
+      "foods": "{count, plural, one {# food} other {# foods}}",
+      "exact": "{count, plural, =0 {No device.} one {# device.} other {# devices.}}",
+      "mixed": "{count, plural, one {{filter}, # result} other {{filter}, # results}} shown",
+      "untranslated": "{count, plural, one {# day} other {# days}}"
+    },
+    "fr": {
+      "plain": "Aujourd’hui",
+      "foods": "{count, plural, one {# aliment} other {# aliments}}",
+      "order": "{second} après {first}"
+    }
+  },
+  "messages": [
+    {"id": "plain", "language": "fr", "key": "plain", "args": {}, "expected": "Aujourd’hui"},
+    {"id": "apostrophe-is-a-letter", "language": "en", "key": "quote", "args": {}, "expected": "EFSA's own grid"},
+    {"id": "quoted-braces", "language": "en", "key": "braces", "args": {}, "expected": "Use { and } or {name}, it's fine"},
+    {"id": "hash-outside-a-plural", "language": "en", "key": "hash", "args": {}, "expected": "Item #2"},
+    {"id": "argument", "language": "en", "key": "greeting", "args": {"name": "Soup"}, "expected": "Delete “Soup”?"},
+    {"id": "argument-is-never-read-as-a-message", "language": "en", "key": "greeting", "args": {"name": "{name} '# "}, "expected": "Delete “{name} '# ”?"},
+    {"id": "translation-reorders", "language": "fr", "key": "order", "args": {"first": "A", "second": "B"}, "expected": "B après A"},
+    {"id": "zero-is-plural-in-english", "language": "en", "key": "foods", "args": {"count": 0}, "expected": "0 foods"},
+    {"id": "one-english", "language": "en", "key": "foods", "args": {"count": 1}, "expected": "1 food"},
+    {"id": "zero-is-singular-in-french", "language": "fr", "key": "foods", "args": {"count": 0}, "expected": "0 aliment"},
+    {"id": "two-french", "language": "fr", "key": "foods", "args": {"count": 2}, "expected": "2 aliments"},
+    {"id": "category-without-a-branch-uses-other", "language": "fr", "key": "foods", "args": {"count": 1000000}, "expected": "1000000 aliments"},
+    {"id": "exact-number-wins", "language": "en", "key": "exact", "args": {"count": 0}, "expected": "No device."},
+    {"id": "argument-inside-a-branch", "language": "en", "key": "mixed", "args": {"filter": "Recipes", "count": 3}, "expected": "Recipes, 3 results shown"},
+    {"id": "missing-text-uses-english-and-its-plural-rule", "language": "fr", "key": "untranslated", "args": {"count": 0}, "expected": "0 days"},
+    {"id": "unknown-language-uses-english", "language": "xx", "key": "plain", "args": {}, "expected": "Today"}
+  ],
+  "plurals": [
+    {"language": "en", "one": [1], "other": [0, 2, 21, 100]},
+    {"language": "fr", "one": [0, 1], "many": [1000000], "other": [2, 21, 100]},
+    {"language": "de", "one": [1], "other": [0, 2, 21]}
+  ]
+}

@@ -1,0 +1,8 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+/* GENERATED FILE — DO NOT EDIT. */
+/* Source: pocket-nutrition-contracts/strings/*.json */
+/* Regenerate: python3 scripts/emit_strings.py */
+
+"NSCameraUsageDescription" = "Pocket Nutrition uses the camera to scan a product's barcode, or to photograph a meal. A meal photo is sent to the recognition server so its foods can be recognised.";
+"NSFaceIDUsageDescription" = "Pocket Nutrition uses Face ID to unlock your vault settings, if you turn it on.";
+"NSMicrophoneUsageDescription" = "Pocket Nutrition records your voice to describe a meal. The recording is sent to the speech recognition server for analysis, and stays on the phone until the result arrives, which is stored in your encrypted vault.";

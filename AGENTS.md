@@ -3,7 +3,7 @@
 ## What this repo is
 
 The single pinnable coordinate shared by `pocket-nutrition/android`, `pocket-nutrition/ios` and
-`pocket-nutrition/sandbox`: API schema, design tokens, FR copy deck, shared test vectors.
+`pocket-nutrition/sandbox`: API schema, design tokens, copy deck, shared test vectors.
 
 It has **no build and no runtime code** — committed JSON plus two Python scripts. Keep it that way.
 
@@ -25,14 +25,19 @@ It has **no build and no runtime code** — committed JSON plus two Python scrip
   `npm run vectors:build`, then commit the result here. Every case needs a `why` of at least 40
   characters — CI enforces it, because that string is the only explanation a Kotlin or Swift porter
   ever sees.
+- `samples/` is **generated and committed** by the same `npm run vectors:build`: each sample is the
+  `text` of a `sample-` case. Never hand-edit; contracts CI checks the two agree byte for byte.
+  `schemas/` is hand-written: keep it in agreement with the reference implementation (see
+  `docs/dish-file.md`), and never put a nutrition value in an exchanged file.
 - `tokens/generated/*` are **generated and committed**. Never hand-edit: run
   `python3 scripts/emit_tokens.py`. `tokens/tokens.json` is a **verbatim mirror** of
   `pocket-nutrition/design/foundations/pocket-nutrition.css` — a value that is not in that
   stylesheet does not belong there, with two documented exceptions that say so in their own
   `$description` (`color.chart.*`, transcribed from the sandbox, and `cooking-palette.json`, derived).
-- `strings/fr.json` is extracted **verbatim** from the sandbox, defects included. When you find a
-  copy inconsistency, record it in `$extensions` and leave the value alone — normalising copy is the
-  design owner's decision, and a silent fix here would desync this file from the running app.
+- `strings/en.json` and `strings/<lang>.json` are hand-written and hold every text of the apps. English is the
+  source; French is always complete. Rewording an existing text is the design owner's decision. After any
+  change run `python3 scripts/emit_strings.py`, which checks the deck (see README, "Copy deck").
+- `strings/generated/*` are **generated and committed**. Never hand-edit.
 - Every `overlay.yaml` entry needs a `WHY:` comment. The overlay doubles as a bug report against the
   API — when an upstream fix lands, delete the section rather than letting it rot.
 - `patch_spec.py` output must stay **byte-reproducible**: no timestamps, no environment-dependent

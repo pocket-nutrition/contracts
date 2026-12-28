@@ -1,6 +1,6 @@
 {
   "suite": "yield-factor",
-  "description": "Resolves the cooked/raw weight ratio from Knowledge only: method-specific key, then the generic \"cooked\" key, then 1. Never invents a factor — a missing yield is a gap to report through the feedback channel, not to guess in the client. Mirrors the ml router.",
+  "description": "Resolves the cooked/raw weight ratio from Knowledge only: method-specific key, then the nearest method of the same kind, then the generic \"cooked\" key, then 1. The factor of resolve-yield, with 1 standing for \"no yield\": never invents a factor — a missing yield is a gap to report through the feedback channel, not to guess in the client. Mirrors the ml router.",
   "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
   "cases": [
     {
@@ -56,6 +56,19 @@
         "method": "cooked"
       },
       "expected": 2.2286
+    },
+    {
+      "id": "nearest-method-before-generic-cooked",
+      "why": "A yield measured for a neighbouring method of the same kind is closer than the generic \"cooked\" one: salmon weighed after boiling borrows its steamed yield, not its cooked one.",
+      "input": {
+        "yieldFactors": {
+          "steamed": 0.8314,
+          "cooked": 0.8471,
+          "grilled": 0.9079
+        },
+        "method": "boiled"
+      },
+      "expected": 0.8314
     }
   ]
 }

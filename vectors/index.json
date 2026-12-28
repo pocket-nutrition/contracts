@@ -1,7 +1,7 @@
 {
   "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
   "note": "Behavioural corpus shared by the sandbox, Android and iOS. A consumer should assert on the full id set of each suite, not only the cases it happens to implement, so a skipped case fails loudly instead of passing silently.",
-  "totalCases": 450,
+  "totalCases": 484,
   "suites": [
     {
       "suite": "rounding",
@@ -12,14 +12,14 @@
     {
       "suite": "yield-factor",
       "file": "yield-factor.json",
-      "cases": 5,
-      "description": "Resolves the cooked/raw weight ratio from Knowledge only: method-specific key, then the generic \"cooked\" key, then 1. Never invents a factor — a missing yield is a gap to report through the feedback channel, not to guess in the client. Mirrors the ml router."
+      "cases": 6,
+      "description": "Resolves the cooked/raw weight ratio from Knowledge only: method-specific key, then the nearest method of the same kind, then the generic \"cooked\" key, then 1. The factor of resolve-yield, with 1 standing for \"no yield\": never invents a factor — a missing yield is a gap to report through the feedback channel, not to guess in the client. Mirrors the ml router."
     },
     {
-      "suite": "french-number",
-      "file": "french-number.json",
-      "cases": 6,
-      "description": "French decimal comma; integers carry no decimal part. Do NOT implement this with a locale-aware formatter — those add thousands separators and vary by platform and OS version. The rule is literally \"stringify, then replace . with ,\"."
+      "suite": "resolve-yield",
+      "file": "resolve-yield.json",
+      "cases": 9,
+      "description": "Resolves a cooking method's yield and whether it is measured or estimated: raw is 1 and measured; the method's own key is measured; otherwise the nearest method of the same kind (boiled ↔ steamed; grilled → roasted → fried, roasted → grilled → fried, fried → grilled → roasted), then the generic \"cooked\" key, both estimated; otherwise null. The server already files a \"cooked\" yield under the food's default method, so that method resolves as measured. Mirrors ml resolve_yield."
     },
     {
       "suite": "english-number",
@@ -28,10 +28,10 @@
       "description": "English decimal point — the mirror image of french-number: stringify, no comma substitution. Added in contract 2.0.0. Hand-authored; the sandbox stays French-only and has no English reference implementation."
     },
     {
-      "suite": "french-plural",
-      "file": "french-plural.json",
+      "suite": "french-number",
+      "file": "french-number.json",
       "cases": 6,
-      "description": "Naive French plural: append \"s\" from 2 upwards, unless the word already ends in \"s\". Real plural forms belong in Knowledge (set_ingredient_plural); until they exist all clients must be wrong in exactly the same way, which is what these vectors enforce."
+      "description": "French decimal comma; integers carry no decimal part. Do NOT implement this with a locale-aware formatter — those add thousands separators and vary by platform and OS version. The rule is literally \"stringify, then replace . with ,\"."
     },
     {
       "suite": "english-plural",
@@ -40,16 +40,22 @@
       "description": "Naive English plural: append \"s\" for every count except exactly 1, unless the word already ends in \"s\" — a genuinely different rule from french-plural, not a translation of it (English pluralises \"1.5 carrots\", French keeps \"1,5 carotte\" singular). Added in contract 2.0.0. Hand-authored; the sandbox stays French-only and has no English reference implementation."
     },
     {
-      "suite": "step-label",
-      "file": "step-label.json",
+      "suite": "french-plural",
+      "file": "french-plural.json",
       "cases": 6,
-      "description": "Label for one scale step. A factor step carries its own label verbatim. A unit step renders \"<count> <unit>\", the count replaced by a typographic fraction for 0.25 / 0.33 / 0.5 / 0.75 and the unit pluralised. The fraction table is keyed on the count, not on the factor."
+      "description": "Naive French plural: append \"s\" from 2 upwards, unless the word already ends in \"s\". Real plural forms belong in Knowledge (set_ingredient_plural); until they exist all clients must be wrong in exactly the same way, which is what these vectors enforce."
     },
     {
       "suite": "step-label-en",
       "file": "step-label-en.json",
       "cases": 6,
       "description": "The English wording of step-label, composed from english-plural instead of french-plural. At counts 0.25 and 0.5 this diverges from the French suite: English pluralises (\"¼ carrots\"), French does not (\"¼ carotte\"). Added in contract 2.0.0. Hand-authored; the sandbox stays French-only and has no English reference implementation."
+    },
+    {
+      "suite": "step-label",
+      "file": "step-label.json",
+      "cases": 6,
+      "description": "Label for one scale step. A factor step carries its own label verbatim. A unit step renders \"<count> <unit>\", the count replaced by a typographic fraction for 0.25 / 0.33 / 0.5 / 0.75 and the unit pluralised. The fraction table is keyed on the count, not on the factor."
     },
     {
       "suite": "serving-unit-emoji",
@@ -64,16 +70,16 @@
       "description": "Category glyph for a curated ingredient, which never carries a product photo. The vocabulary is closed — 21 values enumerated in pocket-nutrition/knowledge/schemas/ingredient.schema.json — and this maps 18 of them. sauce, seaweed and other are unmapped on purpose: no glyph reads unambiguously as any of them and a wrong icon is worse than none, so `expected` is null, never an empty string. Every mapped glyph is distinct, because two groups sharing one icon would defeat the point of a list meant to tell rows apart. Products and recipes are always food_group \"other\" server-side, so this never distinguishes a product from an ingredient — productType does."
     },
     {
-      "suite": "build-anchors",
-      "file": "build-anchors.json",
-      "cases": 6,
-      "description": "The coarse anchor set behind the collapsed-row summary. Countable foods — servingMode \"item\" AND an item serving unit present — get item counts 0.5/1/2/3, dropping any below 5 g. Everything else gets the five named portion factors, dropping any below 1 g. Both filters exist so no button resolves to nothing."
-    },
-    {
       "suite": "build-anchors-en",
       "file": "build-anchors-en.json",
       "cases": 6,
       "description": "The English wording of build-anchors: ¼ / Small / 1 serving / Large / Double, mirroring ¼ / Petite / 1 part / Grande / Double. Same branch logic; only the weight-mode labels and the ServingUnit shape (labels: [{lang, text}], not labelFr/labelEn) differ. Added in contract 2.0.0. Hand-authored; the sandbox stays French-only and has no English reference implementation."
+    },
+    {
+      "suite": "build-anchors",
+      "file": "build-anchors.json",
+      "cases": 6,
+      "description": "The coarse anchor set behind the collapsed-row summary. Countable foods — servingMode \"item\" AND an item serving unit present — get item counts 0.5/1/2/3, dropping any below 5 g. Everything else gets the five named portion factors, dropping any below 1 g. Both filters exist so no button resolves to nothing."
     },
     {
       "suite": "step-raw-weight",
@@ -82,28 +88,28 @@
       "description": "Raw weight a scale step resolves to. Factor steps scale the base portion; unit steps multiply the unit weight and IGNORE the base portion entirely. Returns an unrounded value on purpose — rounding happens once, at display or storage, never here."
     },
     {
-      "suite": "describe-quantity",
-      "file": "describe-quantity.json",
-      "cases": 12,
-      "description": "The collapsed-row quantity summary. Three branches, tried in order: (1) within 4 % of an anchor, but never closer than 2 g, use that anchor's clean label; (2) otherwise an \"≈ descriptor\" headline, by item count when an item unit is known, else by portion ratio, snapping to a named anchor when within 8 %; (3) otherwise grams alone with an empty secondary line. Weights under 1 render \"< 1g\" / \"< 1 mL\", never \"0g\"."
-    },
-    {
       "suite": "describe-quantity-en",
       "file": "describe-quantity-en.json",
       "cases": 12,
       "description": "The English wording of describe-quantity, composed from english-number and english-plural. Diverges from the French suite at the item-descriptor cases: English's singular boundary is exactly count 1, not \"below 2\", so the counts chosen to reach it differ (75 g / 160 g rather than 81 g / 160 g). Added in contract 2.0.0. Hand-authored; the sandbox stays French-only and has no English reference implementation."
     },
     {
-      "suite": "shortcut-profile",
-      "file": "shortcut-profile.json",
-      "cases": 17,
-      "description": "The row of at most four quick buttons under the value field. With no usable serving unit it is the three base-portion multipliers (Demi / 1 Part / Double). With at least one, it becomes a single \"1 Part\" anchor plus up to three Knowledge increments. The item unit is excluded because the multipliers already cover it, and units rounding below 1 are dropped. INVARIANT: the result always has between 2 and 4 entries. The client never invents a volumetric unit — an absent one is a gap to fill in Knowledge. A product's `package` and `serving` units are not increments: `basePortionG` (the API's `servingG`) already is the serving resolved from them. The pack comes back as a last `pack` chip, \"Le paquet\", when it differs from `basePortionG` after rounding, and it takes one of the four places. `basePortionG` is optional for older cases; without it the pack always gets its chip."
+      "suite": "describe-quantity",
+      "file": "describe-quantity.json",
+      "cases": 12,
+      "description": "The collapsed-row quantity summary. Three branches, tried in order: (1) within 4 % of an anchor, but never closer than 2 g, use that anchor's clean label; (2) otherwise an \"≈ descriptor\" headline, by item count when an item unit is known, else by portion ratio, snapping to a named anchor when within 8 %; (3) otherwise grams alone with an empty secondary line. Weights under 1 render \"< 1g\" / \"< 1 mL\", never \"0g\"."
     },
     {
       "suite": "shortcut-profile-en",
       "file": "shortcut-profile-en.json",
       "cases": 12,
       "description": "The English wording of shortcut-profile: Half / 1 Serving / Double, mirroring Demi / 1 Part / Double — a different label set from build-anchors-en's, same as the French pair. Same branch logic; only the fallback labels and the ServingUnit shape (labels: [{lang, text}]) differ. Added in contract 2.0.0. Hand-authored; the sandbox stays French-only and has no English reference implementation. Since 2.18.0 it also pins the `pack` chip, \"Whole pack\"."
+    },
+    {
+      "suite": "shortcut-profile",
+      "file": "shortcut-profile.json",
+      "cases": 17,
+      "description": "The row of at most four quick buttons under the value field. With no usable serving unit it is the three base-portion multipliers (Demi / 1 Part / Double). With at least one, it becomes a single \"1 Part\" anchor plus up to three Knowledge increments. The item unit is excluded because the multipliers already cover it, and units rounding below 1 are dropped. INVARIANT: the result always has between 2 and 4 entries. The client never invents a volumetric unit — an absent one is a gap to fill in Knowledge. A product's `package` and `serving` units are not increments: `basePortionG` (the API's `servingG`) already is the serving resolved from them. The pack comes back as a last `pack` chip, \"Le paquet\", when it differs from `basePortionG` after rounding, and it takes one of the four places. `basePortionG` is optional for older cases; without it the pack always gets its chip."
     },
     {
       "suite": "deduplicate-suggestions",
@@ -120,8 +126,8 @@
     {
       "suite": "build-meal-ingredient",
       "file": "build-meal-ingredient.json",
-      "cases": 11,
-      "description": "Search result or recipe component -> meal row, or null when the server did not supply the food data the row needs. THE CLIENT HOLDS NO FOOD DATA: there is no label->cooking-method table and no label->portion table, and nothing is substituted when a server field is absent. Cooking method comes from an explicit override, else from typicalState — which passes through when it is already a cooking method (boiled/steamed/grilled/roasted/fried), maps \"processed\" to \"raw\" (eaten as sold, no cooking transform), and gives null for the generic \"cooked\" because it does not say how. A null servingG, an unusable typicalState, or a missing portionMeasuredState on a cooked row each return null; the port must skip the item, never invent a weight. WEIGHT SEMANTICS: `measuredState` records whether `quantity` is a raw or a cooked weight, and the yield factor is applied only when a cooked weight is wanted from a raw base. A recipe `quantityG` is always a pre-cooking weight. The generated `id` is excluded from these vectors because it embeds a timestamp."
+      "cases": 13,
+      "description": "Search result or recipe component -> meal row, or null when the server did not supply the food data the row needs. THE CLIENT HOLDS NO FOOD DATA: there is no label->cooking-method table and no label->portion table, and nothing is substituted when a server field is absent. Cooking method comes from an explicit override, else from typicalState — which passes through when it is already a cooking method (boiled/steamed/grilled/roasted/fried), maps \"processed\" to \"raw\" (eaten as sold, no cooking transform), and gives null for the generic \"cooked\" because it does not say how. A null servingG, an unusable typicalState, or a missing portionMeasuredState on a cooked row each return null; the port must skip the item, never invent a weight. WEIGHT SEMANTICS: `measuredState` records whether `quantity` is a raw or a cooked weight, and a weight keeps the state it was given in: the server's portion is shown and sent as it came, raw or cooked, never converted. `basePortionG` is always a raw weight, so a portion weighed cooked is divided by the yield of the row's method, unrounded, to give it (a millilitre food is not converted). A recipe `quantityG` is always a pre-cooking weight and opens off the portion ladder (portionFactor 0), with the food's usual portion as its base. The generated `id` is excluded from these vectors because it embeds a timestamp."
     },
     {
       "suite": "unpack-recipe",
@@ -132,8 +138,8 @@
     {
       "suite": "apply-method-change",
       "file": "apply-method-change.json",
-      "cases": 8,
-      "description": "Re-derives the weight when the user changes cooking method. Branch order matters and is part of the contract: (1) target \"raw\" — from a portion factor recompute base * factor, else invert the current yield if the weight was cooked, else leave it alone; (2) a portion factor is present — recompute from the base and force the result cooked; (3) the weight was cooked — convert through the raw equivalent, leaving measuredState untouched; (4) otherwise only the method changes. `id` is supplied in the input here, so it is asserted too."
+      "cases": 12,
+      "description": "Re-derives the weight when the user changes cooking method. Branch order matters and is part of the contract: (1) target \"raw\" — from a portion factor recompute base * factor, else invert the current yield if the weight was cooked, else leave it alone; (2) a portion factor is present — recompute from the base, as a cooked weight; (3) the weight was cooked — convert through the raw equivalent, still a cooked weight; (4) otherwise only the method changes. In (2) and (3) the result is cooked only when resolve-yield answers for the new method: without a yield nothing can be converted, so the weight is the raw one and measuredState is \"raw\". `id` is supplied in the input here, so it is asserted too."
     },
     {
       "suite": "switch-measured-state",
@@ -214,10 +220,16 @@
       "description": "The day's key kcal figure on Aujourd'hui (meal-logging rework, topics 1 and 1d). consumedKcal = round-half-up of the day's unrounded kcal; with no target (null or <= 0, targets off) kind is \"consumed\" and kcal is that figure. Otherwise targetKcal = round-half-up of the target, left = targetKcal - consumedKcal computed on those two WHOLE numbers (so \"885 restantes\" and \"1 215 / 2 100\" add up on screen); left >= 0 -> kind \"remaining\", kcal = left; left < 0 -> kind \"beyond\", kcal = -left (\"120 kcal au-delà\", ink, never red). kcal is never negative."
     },
     {
+      "suite": "nutrient-sum",
+      "file": "nutrient-sum.json",
+      "cases": 7,
+      "description": "The one rule for a sum of any of the 25 nutrients over several foods, on every screen. One value per food, null when the food does not know it. total = the sum of the known values, unrounded, in input order; null when there are values and none is known. minimum = at least one value is known and at least one is not: the figure is printed after \"≥\" and a U+00A0 NO-BREAK SPACE. No value at all is a real zero: an empty day ate nothing."
+    },
+    {
       "suite": "day-slot-totals",
       "file": "day-slot-totals.json",
-      "cases": 6,
-      "description": "Sums of saved meals per slot and for the day (Aujourd'hui slot rows, Journal slot headers and day line). Output: slots, always the four in the order breakfast, lunch, snack, dinner, and day. Each figure is round-half-up of its own unrounded sum, whole kcal and whole grams, summed in input order; the day is NOT the sum of the rounded slots and may differ from it by one. meals counts the meals summed: a slot with 0 meals shows \"Pas encore noté\", never \"0 kcal\". Inputs are each meal's saved totals, which every meal has."
+      "cases": 8,
+      "description": "Sums of saved meals per slot and for the day (Aujourd'hui slot rows, Journal slot headers and day line). Output: slots, always the four in the order breakfast, lunch, snack, dinner, and day. Each figure is round-half-up of its own unrounded sum, whole kcal and whole grams, summed in input order; the day is NOT the sum of the rounded slots and may differ from it by one. meals counts the meals summed: a slot with 0 meals shows \"Pas encore noté\", never \"0 kcal\". Inputs are each meal's saved totals, null when the meal does not know the value. A sum follows nutrient-sum: null when no meal knows it, and its key is listed in minimum (energyKcal, proteinG, carbohydratesG, fatG, in that order) when only some do. minimum is absent when every sum is exact."
     },
     {
       "suite": "salt-from-sodium",
@@ -234,14 +246,14 @@
     {
       "suite": "kcal-text",
       "file": "kcal-text.json",
-      "cases": 5,
-      "description": "A whole kcal figure with its unit, as the slot headers, the food rows, the \"Comme hier\" lines and the add screen's strip print it: grouped-number of the value, then U+00A0 NO-BREAK SPACE, then \"kcal\", in both languages, so a wrapping line never splits the figure from its unit. The value is already whole."
+      "cases": 8,
+      "description": "A whole kcal figure with its unit, as the slot headers, the food rows, the \"Comme hier\" lines and the add screen's strip print it: grouped-number of the value, then U+00A0 NO-BREAK SPACE, then \"kcal\", in both languages, so a wrapping line never splits the figure from its unit. The value is already whole. minimum (absent = false) puts \"≥\" and a U+00A0 in front, for a sum with missing data; a null value is \"—\" alone, with no unit."
     },
     {
       "suite": "nutrient-line",
       "file": "nutrient-line.json",
-      "cases": 17,
-      "description": "The value text of one line of the day card (topic 1b) and whether it draws a bar. Value rounded half-up in the key's unit (kcal and g whole, mg and µg one decimal; unit from the key suffix Kcal/Mg/Ug, else g); sodiumMg is shown as salt in g, one decimal (salt-from-sodium), target included. Numbers printed with grouped-number. total null -> \"—\", no bar. No target (null, or min and max both null) -> \"{v} {unit}\", no bar. Limit (max only) -> \"{v} {unit} · limite {max} {unit}\" (en \"limit\"), bar, limit: true. Otherwise \"{v} / {ref} {unit}\" with ref = min, else max (day-progress's reference), bar. The bar's fill is day-progress's percent, capped at 100. A U+00A0 NO-BREAK SPACE joins every figure to its unit, as kcal-text."
+      "cases": 23,
+      "description": "The value text of one line of the day card (topic 1b) and whether it draws a bar. Value rounded half-up in the key's unit (kcal and g whole, mg and µg one decimal; unit from the key suffix Kcal/Mg/Ug, else g); sodiumMg is shown as salt in g, one decimal (salt-from-sodium), target included. Numbers printed with grouped-number. total null -> \"—\", no bar. No target (null, or min and max both null) -> \"{v} {unit}\", no bar. Limit (max only) -> \"{v} {unit} · limite {max} {unit}\" (en \"limit\"), bar, limit: true. Otherwise \"{v} / {ref} {unit}\" with ref = min, else max (day-progress's reference), bar. The bar's fill is day-progress's percent, capped at 100. A U+00A0 NO-BREAK SPACE joins every figure to its unit, as kcal-text. minimum (absent = false): the total is a sum with missing data, and \"≥\" plus a U+00A0 comes before it, target or not; an unknown total stays \"—\"."
     },
     {
       "suite": "card-lines",

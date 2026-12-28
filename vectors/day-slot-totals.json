@@ -1,6 +1,6 @@
 {
   "suite": "day-slot-totals",
-  "description": "Sums of saved meals per slot and for the day (Aujourd'hui slot rows, Journal slot headers and day line). Output: slots, always the four in the order breakfast, lunch, snack, dinner, and day. Each figure is round-half-up of its own unrounded sum, whole kcal and whole grams, summed in input order; the day is NOT the sum of the rounded slots and may differ from it by one. meals counts the meals summed: a slot with 0 meals shows \"Pas encore noté\", never \"0 kcal\". Inputs are each meal's saved totals, which every meal has.",
+  "description": "Sums of saved meals per slot and for the day (Aujourd'hui slot rows, Journal slot headers and day line). Output: slots, always the four in the order breakfast, lunch, snack, dinner, and day. Each figure is round-half-up of its own unrounded sum, whole kcal and whole grams, summed in input order; the day is NOT the sum of the rounded slots and may differ from it by one. meals counts the meals summed: a slot with 0 meals shows \"Pas encore noté\", never \"0 kcal\". Inputs are each meal's saved totals, null when the meal does not know the value. A sum follows nutrient-sum: null when no meal knows it, and its key is listed in minimum (energyKcal, proteinG, carbohydratesG, fatG, in that order) when only some do. minimum is absent when every sum is exact.",
   "generatedBy": "pocket-nutrition-sandbox — npm run vectors:build",
   "cases": [
     {
@@ -332,6 +332,156 @@
           "proteinG": 40,
           "carbohydratesG": 100,
           "fatG": 28
+        }
+      }
+    },
+    {
+      "id": "unknown-macros-make-a-minimum",
+      "why": "A beer whose label has only its energy: the lunch shows \"≥ 62 g\" of protein, the snack (the beer alone) a dash, and the day a minimum. Before, the beer added a false 0 g.",
+      "input": {
+        "meals": [
+          {
+            "slot": "lunch",
+            "energyKcal": 583,
+            "proteinG": 62,
+            "carbohydratesG": 78,
+            "fatG": 14
+          },
+          {
+            "slot": "snack",
+            "energyKcal": 570,
+            "proteinG": null,
+            "carbohydratesG": null,
+            "fatG": null
+          },
+          {
+            "slot": "snack",
+            "energyKcal": 95,
+            "proteinG": null,
+            "carbohydratesG": 12,
+            "fatG": null
+          }
+        ]
+      },
+      "expected": {
+        "slots": [
+          {
+            "slot": "breakfast",
+            "meals": 0,
+            "energyKcal": 0,
+            "proteinG": 0,
+            "carbohydratesG": 0,
+            "fatG": 0
+          },
+          {
+            "slot": "lunch",
+            "meals": 1,
+            "energyKcal": 583,
+            "proteinG": 62,
+            "carbohydratesG": 78,
+            "fatG": 14
+          },
+          {
+            "slot": "snack",
+            "meals": 2,
+            "energyKcal": 665,
+            "proteinG": null,
+            "carbohydratesG": 12,
+            "fatG": null,
+            "minimum": [
+              "carbohydratesG"
+            ]
+          },
+          {
+            "slot": "dinner",
+            "meals": 0,
+            "energyKcal": 0,
+            "proteinG": 0,
+            "carbohydratesG": 0,
+            "fatG": 0
+          }
+        ],
+        "day": {
+          "meals": 3,
+          "energyKcal": 1248,
+          "proteinG": 62,
+          "carbohydratesG": 90,
+          "fatG": 14,
+          "minimum": [
+            "proteinG",
+            "carbohydratesG",
+            "fatG"
+          ]
+        }
+      }
+    },
+    {
+      "id": "unknown-energy-is-not-zero",
+      "why": "A product with its fat but no energy: its slot shows a dash for kcal, not \"0 kcal\", and the day's kcal becomes a minimum.",
+      "input": {
+        "meals": [
+          {
+            "slot": "breakfast",
+            "energyKcal": 300,
+            "proteinG": 10,
+            "carbohydratesG": 40,
+            "fatG": 8
+          },
+          {
+            "slot": "dinner",
+            "energyKcal": null,
+            "proteinG": null,
+            "carbohydratesG": null,
+            "fatG": 20
+          }
+        ]
+      },
+      "expected": {
+        "slots": [
+          {
+            "slot": "breakfast",
+            "meals": 1,
+            "energyKcal": 300,
+            "proteinG": 10,
+            "carbohydratesG": 40,
+            "fatG": 8
+          },
+          {
+            "slot": "lunch",
+            "meals": 0,
+            "energyKcal": 0,
+            "proteinG": 0,
+            "carbohydratesG": 0,
+            "fatG": 0
+          },
+          {
+            "slot": "snack",
+            "meals": 0,
+            "energyKcal": 0,
+            "proteinG": 0,
+            "carbohydratesG": 0,
+            "fatG": 0
+          },
+          {
+            "slot": "dinner",
+            "meals": 1,
+            "energyKcal": null,
+            "proteinG": null,
+            "carbohydratesG": null,
+            "fatG": 20
+          }
+        ],
+        "day": {
+          "meals": 2,
+          "energyKcal": 300,
+          "proteinG": 10,
+          "carbohydratesG": 40,
+          "fatG": 28,
+          "minimum": [
+            "energyKcal",
+            "proteinG",
+            "carbohydratesG"
+          ]
         }
       }
     },

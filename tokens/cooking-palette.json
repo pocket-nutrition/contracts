@@ -1,5 +1,5 @@
 {
-  "$description": "Colour and glyph per cooking method. The one palette in this repo that is not a pure transcription: four methods map onto existing brand tokens, and two hues the brand does not have were derived in OKLCH by the rule documented below. Labels and appliance hints are NOT here — they are translatable and live in strings/fr.json under `cookingMethods`, keyed by the same ids.",
+  "$description": "Colour and glyph per cooking method. The one palette in this repo that is not a pure transcription: four methods map onto existing brand tokens, and two hues the brand does not have were derived in OKLCH by the rule documented below. Labels and appliance hints are NOT here — they are translatable and live in the copy deck (strings/) under `cookingMethods`, keyed by the same ids.",
   "$extensions": {
     "pn.why": "The sandbox expresses these as Tailwind class names (bg-orange-50, text-orange-700, ring-orange-300), which mean nothing to Compose or SwiftUI and are not brand-aligned. Resolving them to values is what lets the two native apps agree; re-anchoring them on the brand is what stops the apps looking like a Tailwind prototype.",
     "pn.derivation": {
@@ -94,7 +94,7 @@
     }
   ],
   "measuredState": {
-    "$description": "Glyphs for the weighed-before/after toggle. Colour comes from the method rather than from here — the toggle sits inside an already-coloured card. Labels are in strings/fr.json under `measuredState`.",
+    "$description": "Glyphs for the weighed-before/after toggle. Colour comes from the method rather than from here — the toggle sits inside an already-coloured card. Labels are in the copy deck (strings/) under `measuredState`.",
     "raw": {
       "emoji": "🌿",
       "labelKey": "measuredState.beforeLong"
