@@ -89,14 +89,14 @@ jobs:
               if "properties" in schema:
                   require("required" in schema, f"{name}: no `required` array")
 
-          # 2. The macro-nutrient core must be required — the whole point of the overlay.
+          # 2. The fields every answer carries must be required — the whole point of the overlay.
           profile = set(schemas["NutritionalProfileResponse"].get("required", []))
-          for field in ("energyKcal", "proteinG", "fatG", "carbohydratesG",
-                        "confidence", "source", "available"):
+          for field in ("name", "quantity", "confidence", "source", "available"):
               require(field in profile, f"NutritionalProfileResponse.{field} is not required")
 
-          # 3. Nullable micronutrients must NOT be required.
-          for field in ("fiberG", "sugarsG", "vitaminCMg"):
+          # 3. No nutrient may be required: null means unknown, energy and macros included (3.0.0).
+          for field in ("energyKcal", "proteinG", "fatG", "carbohydratesG",
+                        "fiberG", "sugarsG", "vitaminCMg"):
               require(field not in profile, f"NutritionalProfileResponse.{field} wrongly required")
 
           # 4. X-Segment-Count must be documented, or multi-select search disappears (spec §7.1).
@@ -217,97 +217,53 @@ jobs:
         # dotted-path typo fails here rather than becoming a transparent button in one app.
         run: python3 scripts/emit_tokens.py --check
 
-      - name: strings/fr.json is a usable copy deck
-        # All three clients must show identical French wording, so a missing `fr` or an unknown
-        # `scope` is a defect the porter would otherwise resolve by guessing. `shared`/`app` entries
-        # must also carry a non-empty `en` — added in 2.0.0 for the native apps' language switcher.
-        # `sandbox` entries must NOT: the sandbox stays French-only and never gets one.
+      - name: strings/ is a usable copy deck and strings/generated is not stale
+        # English and French must be complete; another language may miss keys, but a key English does not
+        # have, a different placeholder, a plural case the language does not have or invalid ICU fails here
+        # rather than on a screen.
+        run: python3 scripts/emit_strings.py --check
+
+      - name: Unit tests of the scripts
+        run: python3 -m unittest discover -s scripts/tests
+
+      - name: samples/ match the vectors they come from
+        # Each samples/<suite>/<name>.<ext> is the input.text of the case `sample-<name>` in that suite,
+        # byte for byte (written by the sandbox's vectors:build). A porter opens the file by hand and the
+        # apps assert on the vector, so the two must never disagree. Schema conformance is not checked
+        # here: it would need a JSON Schema library, and the vectors are the normative part.
         run: |
           python3 - <<'PY'
-          import json, sys
+          import json, pathlib, sys
 
-          deck = json.load(open("strings/fr.json"))
           failures = []
-          # `app` joined the pair in 1.3.0. The deck previously assumed every string either belonged
-          # to all three clients or to the sandbox alone, which left nowhere to put wording for a
-          # surface the native apps have and the prototype does not — the local food journal, and the
-          # privacy line that goes with it. See $extensions."pn.scope".
-          VALID_SCOPE = {"shared", "sandbox", "app"}
-          counts = {"shared": 0, "sandbox": 0, "app": 0}
-          en_count = 0
-
-          def visit(node, path):
-              global en_count
-              if not isinstance(node, dict):
-                  return
-              if "fr" in node:
-                  where = ".".join(path)
-                  if not str(node["fr"]).strip():
-                      failures.append(f"{where}: empty `fr`")
-                  scope = node.get("scope")
-                  if scope not in VALID_SCOPE:
-                      failures.append(
-                          f"{where}: scope is {scope!r}, expected one of {sorted(VALID_SCOPE)}"
-                      )
-                      return
-                  counts[scope] += 1
-                  if scope in ("shared", "app"):
-                      if not str(node.get("en", "")).strip():
-                          failures.append(f"{where}: scope {scope!r} requires a non-empty `en`")
-                      else:
-                          en_count += 1
-                  elif "en" in node:
-                      failures.append(f"{where}: scope 'sandbox' must not carry an `en` — the sandbox stays French-only")
-                  return
-              for key, child in node.items():
-                  if key.startswith("$"):
+          samples = sorted(p for p in pathlib.Path("samples").rglob("*") if p.is_file())
+          by_suite = {}
+          for path in samples:
+              suite = path.parent.name
+              if suite not in by_suite:
+                  vector = pathlib.Path("vectors") / f"{suite}.json"
+                  if not vector.exists():
+                      failures.append(f"{path}: no vectors/{suite}.json")
                       continue
-                  visit(child, path + [key])
+                  by_suite[suite] = {c["id"]: c for c in json.loads(vector.read_text())["cases"]}
+              case = by_suite[suite].get(f"sample-{path.stem}")
+              if case is None:
+                  failures.append(f"{path}: no case sample-{path.stem} in vectors/{suite}.json")
+              elif case["input"].get("text") != path.read_text(encoding="utf-8"):
+                  failures.append(f"{path}: differs from sample-{path.stem}'s input.text")
 
-          for key, child in deck.items():
-              if key.startswith("$"):
-                  continue
-              visit(child, [key])
-
-          # Codes are wire values, not copy: a duplicate or blank one silently breaks submission.
-          catalog = deck["feedback"]["catalog"]
-          category_codes = [c["code"] for c in catalog["categories"]]
-          if len(set(category_codes)) != len(category_codes):
-              failures.append("feedback.catalog: duplicate category codes")
-
-          for category in catalog["categories"]:
-              codes = [e["code"] for e in category["errors"]]
-              if len(set(codes)) != len(codes):
-                  failures.append(f"feedback.catalog.{category['code']}: duplicate error codes")
-              for error in category["errors"]:
-                  if not error.get("code") or not error.get("fr"):
-                      failures.append(f"feedback.catalog.{category['code']}: blank code or label")
-                  named = error.get("options")
-                  if named and named not in catalog["optionLists"]:
-                      failures.append(
-                          f"feedback.catalog.{category['code']}.{error['code']}: "
-                          f"references unknown option list {named!r}"
-                      )
-
-          # Every declared option list must be referenced, or it is dead weight nobody maintains.
-          referenced = {
-              e.get("options")
-              for c in catalog["categories"]
-              for e in c["errors"]
-              if e.get("options")
-          }
-          for name in catalog["optionLists"]:
-              if not name.startswith("$") and name not in referenced:
-                  failures.append(
-                      f"feedback.catalog.optionLists.{name}: declared but never referenced"
-                  )
+          for suite, cases in by_suite.items():
+              for case_id in cases:
+                  if case_id.startswith("sample-") and not any(
+                      p.parent.name == suite and p.stem == case_id[len("sample-"):] for p in samples
+                  ):
+                      failures.append(f"vectors/{suite}.json: {case_id} has no file in samples/{suite}/")
 
           if failures:
               print("FAIL:")
               print("\n".join(f"  {f}" for f in failures))
               sys.exit(1)
-          print(f"OK: {counts['shared']} shared strings, {counts['sandbox']} sandbox-only, "
-                f"{counts['app']} app-only, {en_count} with `en`, {len(category_codes)} feedback categories")
+          print(f"OK: {len(samples)} sample files match their vectors")
           PY
 
       - name: VERSION is semver
