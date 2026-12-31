@@ -39,7 +39,7 @@ scripts/
   patch_spec.py                # upstream + overlay -> patched   (--check for CI)
   emit_strings.py              # strings/*.json -> Strings.swift, Strings.kt   (--check for CI)
   check_codegen_parity.py      # compares the two GENERATED clients against the spec
-tokens/                        # design tokens, semantic map, cooking palette
+tokens/                        # design tokens, semantic map, cooking palette, app themes
 strings/                       # copy deck: one ICU file per language, and the generated accessors
 vectors/                       # shared behavioural test corpus
 schemas/                       # JSON Schemas of files the apps exchange (dish-file.v1.json)
@@ -202,7 +202,74 @@ Two things worth knowing before using them:
   token and were derived in OKLCH, with the tint and ink rules *measured* from the brand's own
   base/soft and base/ink pairs rather than eyeballed. Every label pairing clears WCAG AA 4.5:1 —
   which required inverting the label to dark on grilled and roasted, where white reaches only 3.0:1
-  and 3.2:1. That file's `$extensions` carries the full derivation.
+  and 3.2:1. That file's `$extensions` carries the full derivation. A dark theme replaces each
+  method's pale tint and the label on it (`colorDark`, contract 4.8.0): three take the dark tints
+  approved for their brand hue, the others follow the rule measured from those.
+
+### App themes
+
+`tokens/themes.json` holds the looks the two apps can wear: `whiteGreen`, the default, `cream`, the look
+until contract 4.7.0, and `dark` (contract 4.8.0), light text on a near-black screen. A person chooses one in
+Settings; the id is stored on the device under `storageKey`, and nothing stored means the default. No entry
+follows the phone's own light or dark setting: the person picks the theme.
+
+A theme gives a value to each **role**, and a role is a place in the interface: the ground of a screen, the
+band behind its title, the text on a card, the edge of that card. Whatever a light and a dark theme cannot
+share is a role: grounds, cards, text, hairlines, the greens and the red written as text, the soft tints and
+the text on them, the scrim. What reads on any ground is the same in every theme and stays in `PnColor`,
+`PnRole` and `PnRadius`: carrot, the status and hue colours drawn as a shape (a ring, a dot, an edge), the
+chart series, a cooking method's base fill, the radii.
+
+The emitter turns the file into one type, `PnTheme`, with the same member names in Kotlin and Swift and one
+value per theme (`PnTheme.Dark`, `PnTheme.dark`). A screen reads the current theme and names a role, never a
+theme, so another theme is a column in the file and no pass over the screens.
+
+Four rules the emitter enforces:
+
+- **A role has a value in every theme**, written as `{"token": "dotted.path"}` into `tokens.json` or as
+  `{"value": "#rrggbb"}` (or `rgba(…)`), a colour only that theme has.
+- **`cream` holds no colour of its own** (`tokensOnly`): each of its roles points at the token the apps used
+  in that place before themes existed, which is what keeps it the same look.
+- **`isHeaderDark` is derived** from the two header colours, so the status bar's icons cannot disagree with
+  the band they sit on.
+- **`isDark` is the theme's declared `appearance`** (`light` or `dark`), refused when it disagrees with the
+  theme's own text and ground. An app passes it to the system, so that the keyboard, the menus, the pickers
+  and the icons of the bars match the screens.
+
+Until contract 4.8.0 the screens read text, cards, hairlines, the greens, the red and the soft tints from
+`PnColor`. Those are roles now, and in `whiteGreen` and `cream` each role points at the token it replaces, so
+the two light themes render as they did. `PnColor` keeps every entry: an app compiles before it has moved, and
+moves one screen at a time.
+
+| A screen used | It now reads | Where |
+|---|---|---|
+| `inkDefault` | `foreground` | Text and plain icons outside the header |
+| `inkSoft` | `foregroundSoft` | Details, captions, placeholders, an unselected tab |
+| `inkLine` | `hairline` | A divider, the edge of an idle pill or of a field inside a card |
+| `surfaceCard` | `cardBackground` | A card, a field, an idle pill, a menu; `tabBarBackground` for the tab bar |
+| `brandLeaf` as text or small icon | `accent` | A link, a green text action. A ring or a progress segment stays `brandLeaf` |
+| `brandLeafDeep` as text or icon | `tint` | A text action, a tinted icon. A filled action already has `actionBackground` |
+| `statusBad` as text or icon | `danger` | Delete, an error. A red fill stays `statusBad`, with `inverseForeground` on it |
+| `onSoftOk` | `onOkSoft` | The text on `okSoft`, the positive tint |
+| `statusWarnSoft`, `onSoftWarn` | `warnSoft`, `onWarnSoft` | The caution tint; `onWarnSoft` is also the text on `carrotSoft` |
+| `statusBadSoft`, `onSoftBad` | `badSoft`, `onBadSoft` | The error tint |
+| `hueSeaSoft`, `onSoftSea` | `seaSoft`, `onSeaSoft` | A product sold in shops |
+| `hueGoldSoft`, `onSoftGold` | `goldSoft`, `onGoldSoft` | A row set apart |
+| `huePlumSoft`, `onSoftPlum` | `plumSoft`, `onPlumSoft` | A dish |
+| `PnRole.dialogScrim` | `scrim` | Behind a sheet, a dialog, a panel |
+| `screenGround` under a sheet or a dialog | `sheetGround` | One step lighter than the screen in a dark theme |
+| `cardBorder` around the search field | `fieldBorder` | A field that stands on the ground, not inside a card |
+| `okSoft` as a snackbar's action | `inverseAccent` | A text action on `surfaceInverse` |
+| `method.soft`, `method.onSoft` (`PnCooking`) | `method.soft(theme)`, `method.onSoft(theme)` (Swift: `soft(in:)`) | The pill of a cooking method |
+
+The other `PnRole` entries an app draws with follow the same table through the token they name: the idle
+filter pill and the text field are `cardBackground`, `foregroundSoft` or `foreground`, and `hairline`.
+
+This file is not a mirror of the stylesheet, which knows nothing of app themes. The literals of `whiteGreen`
+and of `dark` come from the looks the design owner approved (`pocket-nutrition-design`,
+`products/proposals/new-look.md` and `dark-theme.py`). Every text of the dark theme is at least 4.5:1 on the
+surface its role names, and a button at least 3:1 on the ground, a card and a sheet;
+`scripts/tests/test_tokens.py` holds the pairs.
 
 ## Copy deck
 

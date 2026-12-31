@@ -2238,7 +2238,7 @@
     }
   },
   "x-pn-overlay": {
-    "contractsVersion": "4.6.1",
+    "contractsVersion": "4.8.0",
     "overlayVersion": 1,
     "upstreamContractVersion": "3.4.0",
     "generatedBy": "scripts/patch_spec.py",

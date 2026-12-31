@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""Generate Tokens.kt and Tokens.swift from tokens.json + semantic-map.json.
+"""Generate Tokens.kt and Tokens.swift from tokens.json, semantic-map.json and themes.json.
 
 WHY GENERATE RATHER THAN HAND-PORT
 ----------------------------------
@@ -11,6 +11,11 @@ becomes a compile error in both apps instead of a silent visual drift.
 
 It also validates `semantic-map.json`: every {"token": "dotted.path"} reference must resolve
 against tokens.json, so a typo fails here rather than producing a transparent button in one app.
+
+And `themes.json`, the looks the apps can wear: every role has a value in every theme, a theme
+marked tokensOnly holds no colour of its own, which is what keeps the cream theme the look the apps
+had before themes existed, and a theme's declared appearance (light or dark) agrees with its colours.
+`cooking-palette.json` gives each method's soft tint once per appearance.
 
     python3 scripts/emit_tokens.py            # write tokens/generated/
     python3 scripts/emit_tokens.py --check    # exit 1 if the committed output is stale (CI)
@@ -34,13 +39,14 @@ ROOT = Path(__file__).resolve().parent.parent
 TOKENS = ROOT / "tokens" / "tokens.json"
 SEMANTIC = ROOT / "tokens" / "semantic-map.json"
 COOKING = ROOT / "tokens" / "cooking-palette.json"
+THEMES = ROOT / "tokens" / "themes.json"
 OUT_DIR = ROOT / "tokens" / "generated"
 KOTLIN_OUT = OUT_DIR / "Tokens.kt"
 SWIFT_OUT = OUT_DIR / "Tokens.swift"
 
 HEADER_NOTE = (
     "GENERATED FILE — DO NOT EDIT.\n"
-    " * Source: pocket-nutrition-contracts/tokens/{tokens,semantic-map,cooking-palette}.json\n"
+    " * Source: pocket-nutrition-contracts/tokens/{tokens,semantic-map,cooking-palette,themes}.json\n"
     " * Regenerate: python3 scripts/emit_tokens.py\n"
     " *\n"
     " * Editing this by hand guarantees the two apps drift apart, which is the single thing the\n"
@@ -56,18 +62,18 @@ def is_token(node: Any) -> bool:
     return isinstance(node, dict) and "$value" in node
 
 
-def resolve(tree: dict[str, Any], path: str) -> dict[str, Any]:
+def resolve(tree: dict[str, Any], path: str, source: str = "semantic-map.json") -> dict[str, Any]:
     node: Any = tree
     for part in path.split("."):
         if not isinstance(node, dict) or part not in node:
             raise SystemExit(
-                f"semantic-map.json references '{path}', which does not exist in tokens.json "
+                f"{source} references '{path}', which does not exist in tokens.json "
                 f"(failed at '{part}'). Fix the path or add the token."
             )
         node = node[part]
     if not is_token(node):
         raise SystemExit(
-            f"semantic-map.json references '{path}', which is a group rather than a token. "
+            f"{source} references '{path}', which is a group rather than a token. "
             f"Point at a leaf that has a $value."
         )
     return node
@@ -131,6 +137,22 @@ def apply_alpha(
     return (r, g, b, a if alpha is None else a * alpha)
 
 
+# ── Units ───────────────────────────────────────────────────────────────────
+
+
+def px(value: str) -> str:
+    """'18px' -> '18'. Refuses anything else rather than guessing a conversion."""
+    if value.endswith("px"):
+        return value[:-2]
+    raise SystemExit(f"expected a px dimension, got '{value}' — convert it in the JSON instead")
+
+
+def ms(value: str) -> str:
+    if value.endswith("ms"):
+        return value[:-2]
+    raise SystemExit(f"expected a ms duration, got '{value}'")
+
+
 # ── Identifier naming ───────────────────────────────────────────────────────
 
 
@@ -173,12 +195,17 @@ def kotlin_ident(name: str) -> str:
 
 # ── Value collection ────────────────────────────────────────────────────────
 
+# What a cooking method draws differently in a dark theme. Its base fill and the label on it are
+# mid-tones that read on any ground, so they are the same in every theme.
+COOKING_DARK_ROLES = ("soft", "onSoft")
+
 
 def collect_cooking(palette: dict[str, Any]) -> list[dict[str, Any]]:
     """Per-method colours and glyphs, order preserved — it is the picker's order.
 
     Validated here rather than trusted: a method missing one of the four colour roles would
-    compile fine and then render an invisible label on one platform.
+    compile fine and then render an invisible label on one platform. The same goes for the two
+    roles a dark theme replaces, the tint and the label on it.
     """
     required = ("base", "soft", "onBase", "onSoft")
     methods = []
@@ -190,17 +217,207 @@ def collect_cooking(palette: dict[str, Any]) -> list[dict[str, Any]]:
                 f"{missing}. All four are needed — base and soft are fills, onBase and onSoft "
                 f"are the labels that sit on them."
             )
-        methods.append(
-            {
-                "id": entry["id"],
-                "emoji": entry["emoji"],
-                "colors": {role: parse_color(entry["color"][role]) for role in required},
-            }
-        )
+        missing_dark = [role for role in COOKING_DARK_ROLES if role not in entry.get("colorDark", {})]
+        if missing_dark:
+            raise SystemExit(
+                f"cooking-palette.json: method '{entry['id']}' is missing colorDark role(s) "
+                f"{missing_dark}. A dark theme needs its own tint and the label on it: the pale "
+                f"tint of a light theme glares on a near-black screen."
+            )
+        colors = {role: parse_color(entry["color"][role]) for role in required}
+        colors.update({f"{role}Dark": parse_color(entry["colorDark"][role]) for role in COOKING_DARK_ROLES})
+        methods.append({"id": entry["id"], "emoji": entry["emoji"], "colors": colors})
     return methods
 
 
-def collect(tree: dict[str, Any], semantic: dict[str, Any]) -> dict[str, Any]:
+# ── Themes ──────────────────────────────────────────────────────────────────
+
+IDENT = re.compile(r"[a-z][A-Za-z0-9]*")
+TRANSPARENT = "transparent"
+# Names PnTheme declares beside the themes themselves: a theme may not take one as its id.
+THEME_RESERVED = frozenset({"all", "default", "storageKey", "byId", "id"})
+# What a theme asks of the system's own parts: keyboard, menus, pickers, bar icons.
+APPEARANCES = ("light", "dark")
+
+Rgba = tuple[int, int, int, float]
+
+
+def themes_error(message: str) -> SystemExit:
+    return SystemExit(f"themes.json: {message}")
+
+
+def luminance(rgba: Rgba) -> float:
+    """WCAG relative luminance, alpha ignored."""
+
+    def channel(value: int) -> float:
+        c = value / 255
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+
+    r, g, b, _ = rgba
+    return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)
+
+
+def theme_color(tree: dict[str, Any], where: str, theme: dict[str, Any], node: Any) -> tuple[Rgba, str]:
+    """One colour of one theme: a reference into tokens.json or, where the theme may, its own."""
+    if isinstance(node, dict) and isinstance(node.get("token"), str) and set(node) <= {"token", "alpha"}:
+        value = resolve(tree, node["token"], "themes.json")["$value"]
+        if not (isinstance(value, str) and (value.startswith("#") or RGBA.match(value))):
+            raise themes_error(f"{where} points at '{node['token']}', which is not a colour.")
+        origin = node["token"] + (f" @ {node['alpha']}" if "alpha" in node else "")
+        return apply_alpha(parse_color(value), node.get("alpha")), origin
+    if isinstance(node, dict) and isinstance(node.get("value"), str) and set(node) == {"value"}:
+        if theme.get("tokensOnly") and node["value"] != TRANSPARENT:
+            raise themes_error(
+                f"{where} is the literal {node['value']}, and '{theme['id']}' is tokensOnly: every "
+                f"role of that theme points at tokens.json, so that it stays the look the apps had "
+                f"before themes existed. Write {{\"token\": \"...\"}} instead."
+            )
+        return parse_color(node["value"]), node["value"]
+    raise themes_error(f"{where} must be {{\"token\": \"dotted.path\"}} or {{\"value\": \"#rrggbb\"}}.")
+
+
+def theme_px(where: str, value: Any) -> tuple[str, str]:
+    if not isinstance(value, str) or not re.fullmatch(r"\d+px", value):
+        raise themes_error(f"{where} must be a whole number of px, such as \"30px\".")
+    return px(value), value
+
+
+def theme_values(group: str, role: str, node: Any, ids: list[str]) -> dict[str, Any]:
+    """A role's values keyed by theme id: every theme, and nothing else."""
+    if not isinstance(node, dict):
+        raise themes_error(f"{group}.{role} must be an object with one value per theme.")
+    if not IDENT.fullmatch(role):
+        raise themes_error(f"{group}.{role}: a role is a camelCase name, it becomes a property in both apps.")
+    values = {key: value for key, value in node.items() if not key.startswith("$")}
+    missing = [theme_id for theme_id in ids if theme_id not in values]
+    if missing:
+        raise themes_error(f"{group}.{role} has no value for {missing}. A role has a value in every theme.")
+    unknown = [key for key in values if key not in ids]
+    if unknown:
+        raise themes_error(f"{group}.{role} names {unknown}, which the themes list does not declare.")
+    return values
+
+
+def collect_themes(tree: dict[str, Any], themes: dict[str, Any]) -> dict[str, Any]:
+    """The themes as plain Python: the members every theme has, then each theme's value for each.
+
+    A member is (name, kind, description) with kind one of color, dimension, flag. Both emitters
+    walk the same list, which is what gives the two apps the same names in the same order.
+    """
+    declared = themes.get("themes") or []
+    ids = [theme.get("id") for theme in declared]
+    if not ids:
+        raise themes_error("no theme is declared.")
+    for theme_id in ids:
+        if not isinstance(theme_id, str) or not IDENT.fullmatch(theme_id) or theme_id in THEME_RESERVED:
+            raise themes_error(f"theme id {theme_id!r} must be a camelCase name other than {sorted(THEME_RESERVED)}.")
+    if len(set(ids)) != len(ids):
+        raise themes_error(f"theme ids repeat: {ids}. The id is what the device stores.")
+    if themes.get("default") not in ids:
+        raise themes_error(f"default is {themes.get('default')!r}, which is not one of {ids}.")
+    for theme in declared:
+        if theme.get("appearance") not in APPEARANCES:
+            raise themes_error(
+                f"theme '{theme['id']}' has appearance {theme.get('appearance')!r}: it must be one of "
+                f"{list(APPEARANCES)}, which is what the app asks of the keyboard, the menus and the pickers."
+            )
+    storage_key = themes.get("storageKey")
+    if not isinstance(storage_key, str) or not storage_key:
+        raise themes_error("storageKey is missing: both apps store the choice under that one name.")
+
+    members: list[tuple[str, str, str]] = []
+    values: dict[str, dict[str, tuple[Any, str]]] = {theme_id: {} for theme_id in ids}
+    by_id = dict(zip(ids, declared))
+
+    def member(name: str, kind: str, description: str) -> None:
+        if any(existing == name for existing, _, _ in members):
+            raise themes_error(f"two roles would both be named '{name}' in the apps.")
+        members.append((name, kind, description))
+
+    for role, node in ((k, v) for k, v in themes.get("color", {}).items() if not k.startswith("$")):
+        per_theme = theme_values("color", role, node, ids)
+        member(role, "color", node.get("$description", ""))
+        for theme_id in ids:
+            values[theme_id][role] = theme_color(tree, f"color.{role}.{theme_id}", by_id[theme_id], per_theme[theme_id])
+
+    # A shadow is flattened to three members, and `none` is a transparent shadow of no size: a card
+    # then draws it in every theme without asking which one it is in.
+    for role, node in ((k, v) for k, v in themes.get("shadow", {}).items() if not k.startswith("$")):
+        per_theme = theme_values("shadow", role, node, ids)
+        description = node.get("$description", "")
+        member(f"{role}ShadowColor", "color", description)
+        member(f"{role}ShadowOffsetY", "dimension", f"How far down the {role} shadow sits.")
+        member(f"{role}ShadowBlur", "dimension", f"The blur of the {role} shadow, as CSS counts it: about twice a Gaussian radius.")
+        for theme_id in ids:
+            where = f"shadow.{role}.{theme_id}"
+            shadow = per_theme[theme_id]
+            if shadow == "none":
+                color, offset_y, blur = ((0, 0, 0, 0.0), "none"), ("0", "none"), ("0", "none")
+            elif isinstance(shadow, dict) and set(shadow) == {"offsetY", "blur", "color"}:
+                color = theme_color(tree, f"{where}.color", by_id[theme_id], shadow["color"])
+                offset_y = theme_px(f"{where}.offsetY", shadow["offsetY"])
+                blur = theme_px(f"{where}.blur", shadow["blur"])
+            else:
+                raise themes_error(f"{where} must be \"none\" or {{offsetY, blur, color}}.")
+            values[theme_id][f"{role}ShadowColor"] = color
+            values[theme_id][f"{role}ShadowOffsetY"] = offset_y
+            values[theme_id][f"{role}ShadowBlur"] = blur
+
+    for role, node in ((k, v) for k, v in themes.get("dimension", {}).items() if not k.startswith("$")):
+        per_theme = theme_values("dimension", role, node, ids)
+        member(role, "dimension", node.get("$description", ""))
+        for theme_id in ids:
+            values[theme_id][role] = theme_px(f"dimension.{role}.{theme_id}", per_theme[theme_id])
+
+    # Derived rather than written, so it cannot disagree with the two colours it describes.
+    for needed in ("headerBackground", "headerForeground"):
+        if needed not in values[ids[0]]:
+            raise themes_error(f"color.{needed} is missing: the status bar's icons are derived from it.")
+    member(
+        "isHeaderDark",
+        "flag",
+        "True when headerForeground is lighter than headerBackground: the status bar over the header "
+        "then needs light icons.",
+    )
+    for theme_id in ids:
+        background, foreground = (values[theme_id][name][0] for name in ("headerBackground", "headerForeground"))
+        values[theme_id]["isHeaderDark"] = (luminance(foreground) > luminance(background), "derived")
+
+    # Written in the file, because it is a decision, and checked against the colours it describes.
+    for needed in ("screenGround", "foreground"):
+        if needed not in values[ids[0]]:
+            raise themes_error(f"color.{needed} is missing: a theme's appearance is checked against it.")
+    member(
+        "isDark",
+        "flag",
+        "True when the theme's appearance is dark: the app then asks the system for its dark keyboard, "
+        "menus and pickers, and for light icons in the status and navigation bars. Never read from the "
+        "phone's own setting.",
+    )
+    for theme_id in ids:
+        appearance = by_id[theme_id]["appearance"]
+        ground, foreground = (values[theme_id][name][0] for name in ("screenGround", "foreground"))
+        reads_dark = luminance(foreground) > luminance(ground)
+        if reads_dark != (appearance == "dark"):
+            raise themes_error(
+                f"theme '{theme_id}' is declared {appearance}, but its foreground is "
+                f"{'lighter' if reads_dark else 'darker'} than its screenGround. The system's keyboard and "
+                f"menus would not match the screens."
+            )
+        values[theme_id]["isDark"] = (appearance == "dark", f"appearance: {appearance}")
+
+    return {
+        "storageKey": storage_key,
+        "default": themes["default"],
+        "members": members,
+        "themes": [
+            {"id": theme_id, "description": by_id[theme_id].get("$description", ""), "values": values[theme_id]}
+            for theme_id in ids
+        ],
+    }
+
+
+def collect(tree: dict[str, Any], semantic: dict[str, Any], themes: dict[str, Any]) -> dict[str, Any]:
     """Flatten everything the apps need into plain Python, validating as we go."""
     colors = [
         (camel(path[1:]), parse_color(token["$value"]), token.get("$description", ""))
@@ -275,23 +492,11 @@ def collect(tree: dict[str, Any], semantic: dict[str, Any]) -> dict[str, Any]:
         },
         "confidence": confidence,
         "cooking": collect_cooking(json.loads(COOKING.read_text())),
+        "themes": collect_themes(tree, themes),
     }
 
 
 # ── Emitters ────────────────────────────────────────────────────────────────
-
-
-def px(value: str) -> str:
-    """'18px' -> '18'. Refuses anything else rather than guessing a conversion."""
-    if value.endswith("px"):
-        return value[:-2]
-    raise SystemExit(f"expected a px dimension, got '{value}' — convert it in the JSON instead")
-
-
-def ms(value: str) -> str:
-    if value.endswith("ms"):
-        return value[:-2]
-    raise SystemExit(f"expected a ms duration, got '{value}'")
 
 
 def argb(rgba: tuple[int, int, int, float]) -> str:
@@ -312,7 +517,11 @@ def kotlin(data: dict[str, Any]) -> str:
         "import androidx.compose.ui.unit.Dp",
         "import androidx.compose.ui.unit.dp",
         "",
-        "/** Raw palette. Prefer [PnRole] at call sites — a role survives a palette change. */",
+        "/**",
+        " * Raw palette. A colour that a dark theme replaces (text, a card, a hairline, a green or the red",
+        " * written as text, a soft tint and the text on it) is read from [PnTheme], not from here.",
+        " * Otherwise prefer [PnRole] at call sites — a role survives a palette change.",
+        " */",
         "object PnColor {",
     ]
     for name, value, description in data["colors"]:
@@ -410,15 +619,25 @@ def kotlin(data: dict[str, Any]) -> str:
         "    data class Method(",
         "        val id: String,",
         "        val emoji: String,",
-        "        /** Fill of the active chip. */",
+        "        /** Fill of the active chip. The same in every theme. */",
         "        val base: Color,",
-        "        /** Inactive pill and lane drop-zone background. */",
+        "        /** Inactive pill and lane drop-zone background, in a light theme. A screen calls `soft(theme)`. */",
         "        val soft: Color,",
-        "        /** Label on [base]. */",
+        "        /** Label on [base]. The same in every theme. */",
         "        val onBase: Color,",
-        "        /** Label on [soft], and the lane header text. */",
+        "        /** Label on the tint and the lane header text, in a light theme. A screen calls `onSoft(theme)`. */",
         "        val onSoft: Color,",
-        "    )",
+        "        /** [soft] in a dark theme. */",
+        "        val softDark: Color,",
+        "        /** [onSoft] in a dark theme. */",
+        "        val onSoftDark: Color,",
+        "    ) {",
+        "        /** Inactive pill and lane drop-zone background, as [theme] draws it. */",
+        "        fun soft(theme: PnTheme): Color = if (theme.isDark) softDark else soft",
+        "",
+        "        /** Label on the tint of the same [theme], and the lane header text. */",
+        "        fun onSoft(theme: PnTheme): Color = if (theme.isDark) onSoftDark else onSoft",
+        "    }",
         "",
         "    val Methods = listOf(",
     ]
@@ -427,13 +646,68 @@ def kotlin(data: dict[str, Any]) -> str:
         lines.append(
             f'        Method("{method["id"]}", "{method["emoji"]}", '
             f"Color({argb(colors['base'])}), Color({argb(colors['soft'])}), "
-            f"Color({argb(colors['onBase'])}), Color({argb(colors['onSoft'])})),"
+            f"Color({argb(colors['onBase'])}), Color({argb(colors['onSoft'])}), "
+            f"Color({argb(colors['softDark'])}), Color({argb(colors['onSoftDark'])})),"
         )
     lines += [
         "    )",
         "",
         "    /** Null for an unknown method — the API can add one, so do not throw. */",
         "    fun byId(id: String): Method? = Methods.firstOrNull { it.id == id }",
+        "}",
+        "",
+    ]
+
+    themes = data["themes"]
+    lines += [
+        "/**",
+        " * A look the app can wear, from tokens/themes.json. A screen reads the current theme and names a",
+        " * role, never a theme: `theme.screenGround`, not \"if cream\". What is the same in every theme is",
+        " * not here: it stays in [PnColor], [PnRole] and [PnRadius]. The soft tint of a cooking method is",
+        " * asked of the method: `method.soft(theme)`.",
+        " */",
+        "data class PnTheme(",
+        "    /** What the device stores under [StorageKey]. */",
+        "    val id: String,",
+    ]
+    kotlin_types = {"color": "Color", "dimension": "Dp", "flag": "Boolean"}
+    kotlin_literals = {
+        "color": lambda value: f"Color({argb(value)})",
+        "dimension": lambda value: f"{value}.dp",
+        "flag": lambda value: str(value).lower(),
+    }
+    for name, kind, description in themes["members"]:
+        if description:
+            lines.append(f"    /** {description} */")
+        lines.append(f"    val {kotlin_ident(name)}: {kotlin_types[kind]},")
+    lines += [
+        ") {",
+        "    companion object {",
+        "        /**",
+        "         * The key the chosen [id] is stored under, on the device only. Nothing stored, or an id",
+        "         * this build does not have, means [Default].",
+        "         */",
+        f'        const val StorageKey = "{themes["storageKey"]}"',
+        "",
+    ]
+    for theme in themes["themes"]:
+        if theme["description"]:
+            lines.append(f"        /** {theme['description']} */")
+        lines += [f"        val {kotlin_ident(pascal(theme['id']))} = PnTheme(", f'            id = "{theme["id"]}",']
+        for name, kind, _ in themes["members"]:
+            value, origin = theme["values"][name]
+            lines += [f"            // {origin}", f"            {kotlin_ident(name)} = {kotlin_literals[kind](value)},"]
+        lines += ["        )", ""]
+    lines += [
+        "        /** Every theme, in the order Settings lists them. */",
+        f"        val All = listOf({', '.join(kotlin_ident(pascal(theme['id'])) for theme in themes['themes'])})",
+        "",
+        "        /** The theme of a first launch. */",
+        f"        val Default = {kotlin_ident(pascal(themes['default']))}",
+        "",
+        "        /** [Default] for null or for an id this build does not have. */",
+        "        fun byId(id: String?): PnTheme = All.firstOrNull { it.id == id } ?: Default",
+        "    }",
         "}",
         "",
     ]
@@ -466,7 +740,9 @@ def swift(data: dict[str, Any]) -> str:
         "    }",
         "}",
         "",
-        "/// Raw palette. Prefer `PnRole` at call sites — a role survives a palette change.",
+        "/// Raw palette. A colour that a dark theme replaces (text, a card, a hairline, a green or the red",
+        "/// written as text, a soft tint and the text on it) is read from `PnTheme`, not from here.",
+        "/// Otherwise prefer `PnRole` at call sites — a role survives a palette change.",
         "public enum PnColor {",
     ]
     for name, value, description in data["colors"]:
@@ -568,14 +844,24 @@ def swift(data: dict[str, Any]) -> str:
         "    public struct Method: Identifiable, Sendable {",
         "        public let id: String",
         "        public let emoji: String",
-        "        /// Fill of the active chip.",
+        "        /// Fill of the active chip. The same in every theme.",
         "        public let base: Color",
-        "        /// Inactive pill and lane drop-zone background.",
+        "        /// Inactive pill and lane drop-zone background, in a light theme. A screen calls `soft(in:)`.",
         "        public let soft: Color",
-        "        /// Label on `base`.",
+        "        /// Label on `base`. The same in every theme.",
         "        public let onBase: Color",
-        "        /// Label on `soft`, and the lane header text.",
+        "        /// Label on the tint and the lane header text, in a light theme. A screen calls `onSoft(in:)`.",
         "        public let onSoft: Color",
+        "        /// `soft` in a dark theme.",
+        "        public let softDark: Color",
+        "        /// `onSoft` in a dark theme.",
+        "        public let onSoftDark: Color",
+        "",
+        "        /// Inactive pill and lane drop-zone background, as `theme` draws it.",
+        "        public func soft(in theme: PnTheme) -> Color { theme.isDark ? softDark : soft }",
+        "",
+        "        /// Label on the tint of the same `theme`, and the lane header text.",
+        "        public func onSoft(in theme: PnTheme) -> Color { theme.isDark ? onSoftDark : onSoft }",
         "    }",
         "",
         "    public static let methods: [Method] = [",
@@ -585,7 +871,8 @@ def swift(data: dict[str, Any]) -> str:
         lines.append(
             f'        Method(id: "{method["id"]}", emoji: "{method["emoji"]}", '
             f"base: {swift_color(colors['base'])}, soft: {swift_color(colors['soft'])}, "
-            f"onBase: {swift_color(colors['onBase'])}, onSoft: {swift_color(colors['onSoft'])}),"
+            f"onBase: {swift_color(colors['onBase'])}, onSoft: {swift_color(colors['onSoft'])}, "
+            f"softDark: {swift_color(colors['softDark'])}, onSoftDark: {swift_color(colors['onSoftDark'])}),"
         )
     lines += [
         "    ]",
@@ -593,6 +880,56 @@ def swift(data: dict[str, Any]) -> str:
         "    /// nil for an unknown method — the API can add one, so do not trap.",
         "    public static func byId(_ id: String) -> Method? {",
         "        methods.first { $0.id == id }",
+        "    }",
+        "}",
+        "",
+    ]
+
+    themes = data["themes"]
+    lines += [
+        "/// A look the app can wear, from tokens/themes.json. A screen reads the current theme and names a",
+        "/// role, never a theme: `theme.screenGround`, not \"if cream\". What is the same in every theme is",
+        "/// not here: it stays in `PnColor`, `PnRole` and `PnRadius`. The soft tint of a cooking method is",
+        "/// asked of the method: `method.soft(in: theme)`.",
+        "public struct PnTheme: Identifiable, Equatable, Sendable {",
+        "    /// What the device stores under `storageKey`.",
+        "    public let id: String",
+    ]
+    swift_types = {"color": "Color", "dimension": "CGFloat", "flag": "Bool"}
+    swift_literals = {"color": swift_color, "dimension": str, "flag": lambda value: str(value).lower()}
+    for name, kind, description in themes["members"]:
+        if description:
+            lines.append(f"    /// {description}")
+        lines.append(f"    public let {swift_ident(name)}: {swift_types[kind]}")
+    lines += [
+        "",
+        "    /// The key the chosen `id` is stored under, on the device only. Nothing stored, or an id",
+        "    /// this build does not have, means `default`.",
+        f'    public static let storageKey = "{themes["storageKey"]}"',
+        "",
+    ]
+    for theme in themes["themes"]:
+        if theme["description"]:
+            lines.append(f"    /// {theme['description']}")
+        lines += [f"    public static let {swift_ident(theme['id'])} = PnTheme(", f'        id: "{theme["id"]}",']
+        rows = []
+        for name, kind, _ in themes["members"]:
+            value, origin = theme["values"][name]
+            rows.append((origin, f"        {swift_ident(name)}: {swift_literals[kind](value)}"))
+        # Swift refuses a trailing comma in an argument list before 6.1, so the last row has none.
+        for index, (origin, row) in enumerate(rows):
+            lines += [f"        // {origin}", row + ("," if index < len(rows) - 1 else "")]
+        lines += ["    )", ""]
+    lines += [
+        "    /// Every theme, in the order Settings lists them.",
+        f"    public static let all: [PnTheme] = [{', '.join(swift_ident(theme['id']) for theme in themes['themes'])}]",
+        "",
+        "    /// The theme of a first launch.",
+        f"    public static let `default` = {swift_ident(themes['default'])}",
+        "",
+        "    /// `default` for nil or for an id this build does not have.",
+        "    public static func byId(_ id: String?) -> PnTheme {",
+        "        all.first { $0.id == id } ?? `default`",
         "    }",
         "}",
         "",
@@ -610,7 +947,9 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    data = collect(json.loads(TOKENS.read_text()), json.loads(SEMANTIC.read_text()))
+    data = collect(
+        json.loads(TOKENS.read_text()), json.loads(SEMANTIC.read_text()), json.loads(THEMES.read_text())
+    )
     outputs = {KOTLIN_OUT: kotlin(data), SWIFT_OUT: swift(data)}
 
     if args.check:
@@ -627,7 +966,8 @@ def main() -> int:
             return 1
         print(
             f"OK: generated tokens up to date "
-            f"({len(data['colors'])} palette, {len(data['roles'])} roles)"
+            f"({len(data['colors'])} palette, {len(data['roles'])} roles, "
+            f"{len(data['themes']['themes'])} themes of {len(data['themes']['members'])} roles)"
         )
         return 0
 
@@ -638,7 +978,8 @@ def main() -> int:
     print(
         f"\n{len(data['colors'])} palette colours, {len(data['roles'])} semantic roles, "
         f"{len(data['radii'])} radii, {len(data['durations'])} durations, "
-        f"{len(data['confidence'])} confidence levels"
+        f"{len(data['confidence'])} confidence levels, "
+        f"{len(data['themes']['themes'])} themes of {len(data['themes']['members'])} roles"
     )
     return 0
 

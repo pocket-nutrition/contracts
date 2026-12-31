@@ -13,7 +13,17 @@
     },
     "pn.contrast": "Verified against WCAG 2.2. Label-on-fill is 4.5:1–5.9:1 and label-on-tint 7.0:1–7.5:1, so both pass AA for normal text at the 14px semibold the chips use. NOTE: fill-on-paper is 2.8:1 for grilled and 3.0:1 for roasted, below the 3:1 WCAG 1.4.11 wants for a component boundary — so an active chip MUST keep a border to carry that boundary, as the sandbox does with its 2px border. Do not drop the border and rely on the fill alone.",
     "pn.emojiDecision": "`boiled` is 🫧. The sandbox disagrees with itself — 🫧 in the method picker, 💧 in the lane header — and one value was chosen deliberately: bubbles read as actively boiling rather than as generic water or hydration. 🫧 is Unicode 14 (2021), so below Android API 31 it may render as a missing glyph; ship an emoji-capable font or fall back to 💧 at the app layer rather than changing this record.",
-    "pn.usage": "base = fill of the ACTIVE method chip. soft = background of the inactive pill and of the lane drop-zone. onBase = label on the active chip. onSoft = label on the tint, and the lane header text."
+    "pn.usage": "base = fill of the ACTIVE method chip. soft = background of the inactive pill and of the lane drop-zone. onBase = label on the active chip. onSoft = label on the tint, and the lane header text. `color` is what a light theme draws; `colorDark` replaces soft and onSoft in a dark theme (themes.json, appearance). The apps ask the method with the theme in hand, soft(theme) and onSoft(theme), and never choose between the two themselves.",
+    "pn.dark": {
+      "why": "A pale tint glares on a near-black screen, and the dark ink made for it cannot be read there. In a dark theme the tint is a dark shade of the method's hue and its label a light shade of the same hue. base and onBase have no dark value: they are mid-tones whose label was already chosen against the fill, not against the ground, so they hold in every theme.",
+      "anchors": "raw, boiled and roasted take the dark tint and text the design owner approved for their brand hue on 2026-12-30 (themes.json: okSoft and onOkSoft, seaSoft and onSeaSoft, goldSoft and onGoldSoft). grilled takes the approved dark carrot tint (carrotSoft) for its fill.",
+      "rule": "MEASURED from the six approved dark pairs (ok, warn, bad, sea, gold, plum), in OKLCH: tint L=0.308 (sd 0.009), C=0.046; text L=0.826 (sd 0.020), C=0.084; hue of the base kept.",
+      "steamed": "As its base: the OKLCH midpoint, in all three channels, of the leaf pair and the sea pair.",
+      "grilled": "Text by the rule at carrot's hue (52.6deg), rather than the yellower text approved for warn, so that grilled and roasted stay two hues.",
+      "fried": "Tint and text by the rule at the base's hue (38.5deg).",
+      "contrast": "Label on tint, WCAG 2.2: raw 8.0:1, boiled 7.7:1, steamed 7.8:1, grilled 7.3:1, roasted 7.9:1, fried 7.7:1. scripts/tests/test_tokens.py asks 4.5:1 of each.",
+      "status": "The three derived pairs (steamed, fried, and the text of grilled) follow the approved palette's rule but were not drawn in the approved picture: the design owner may adjust them."
+    }
   },
   "methods": [
     {
@@ -27,6 +37,10 @@
         "onBase": "#ffffff",
         "onSoft": "#275433"
       },
+      "colorDark": {
+        "soft": "#1d3a27",
+        "onSoft": "#a6dcb4"
+      },
       "note": "The only method with no cooking transform: yield is always 1. Disabled when the ingredient's canEatRaw is false."
     },
     {
@@ -39,6 +53,10 @@
         "soft": "#d5ebf4",
         "onBase": "#ffffff",
         "onSoft": "#015166"
+      },
+      "colorDark": {
+        "soft": "#1c3540",
+        "onSoft": "#9fd0e0"
       }
     },
     {
@@ -51,6 +69,10 @@
         "soft": "#d5edea",
         "onBase": "#ffffff",
         "onSoft": "#005650"
+      },
+      "colorDark": {
+        "soft": "#133937",
+        "onSoft": "#97d8d0"
       },
       "note": "♨️ carries a variation selector (U+2668 U+FE0F). Keep it — without it the glyph may render as monochrome text."
     },
@@ -65,6 +87,10 @@
         "onBase": "#4c2303",
         "onSoft": "#683c1f"
       },
+      "colorDark": {
+        "soft": "#4a2a12",
+        "onSoft": "#f2b793"
+      },
       "note": "onBase is dark, not white: white on carrot is only 3.0:1. One of the two methods where the label inverts."
     },
     {
@@ -78,6 +104,10 @@
         "onBase": "#3a2500",
         "onSoft": "#5b450f"
       },
+      "colorDark": {
+        "soft": "#3a3010",
+        "onSoft": "#e3c877"
+      },
       "note": "Also a dark label; white on gold is 3.2:1."
     },
     {
@@ -90,6 +120,10 @@
         "soft": "#f7e1da",
         "onBase": "#ffffff",
         "onSoft": "#6b3a2a"
+      },
+      "colorDark": {
+        "soft": "#44271e",
+        "onSoft": "#f7b49e"
       }
     }
   ],

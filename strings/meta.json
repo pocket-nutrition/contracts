@@ -955,6 +955,18 @@
   "servers.vaultSubtitle": {
     "context": "Role line under vault.title in the Servers list, above the vault server's host and statusVaultOff, statusVaultOn or statusVaultLocked."
   },
+  "settings.themeCream": {
+    "context": "Option of the Theme setting: the look the apps had until contract 4.7.0, paper screens and cream tracks. Names the theme whose id is cream in tokens/themes.json."
+  },
+  "settings.themeDark": {
+    "context": "Option of the Theme setting: light text on a near-black screen, with the deep green header kept. Names the theme whose id is dark in tokens/themes.json. The person picks it: the app does not follow the phone's own light or dark setting."
+  },
+  "settings.themeTitle": {
+    "context": "Title of the Theme section of Settings, under Language: the look of the app, chosen between the options settings.themeWhiteGreen, settings.themeCream and settings.themeDark. The choice stays on the device."
+  },
+  "settings.themeWhiteGreen": {
+    "context": "Option of the Theme setting, the default: deep green header, light grey screen, white cards. Names the theme whose id is whiteGreen in tokens/themes.json."
+  },
   "settings.title": {
     "context": "Settings screen title, reached from the journal's menu. Also the label of that menu row — About's own row reuses about.title the same way."
   },

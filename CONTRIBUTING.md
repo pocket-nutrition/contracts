@@ -21,7 +21,7 @@ pip install pyyaml
 |---|---|---|
 | `openapi/` | `openapi.upstream.json` (verbatim API snapshot), `overlay.yaml` (the patch, with a `WHY:` per entry), `openapi.patched.json` (generated — the only file clients consume) | `pocket-nutrition/api/contract/openapi.json` |
 | `vectors/` | Shared behavioural test corpus — 144 cases across 17 suites | `pocket-nutrition/sandbox/src/lib/__vectors__/` |
-| `tokens/` | Design tokens (`tokens.json`), UI-role mapping (`semantic-map.json`), the derived `cooking-palette.json`, and generated `generated/Tokens.{kt,swift}` | `pocket-nutrition/design/foundations/pocket-nutrition.css` |
+| `tokens/` | Design tokens (`tokens.json`), UI-role mapping (`semantic-map.json`), the derived `cooking-palette.json`, the app themes (`themes.json`), and generated `generated/Tokens.{kt,swift}` | `pocket-nutrition/design/foundations/pocket-nutrition.css`; for `themes.json`, the approved app look in `pocket-nutrition/design` |
 | `strings/` | The copy deck: one ICU file per language (`en.json` is the source), and generated `generated/Strings.{kt,swift}` | This repo |
 
 Of these, only `overlay.yaml` and the language files of `strings/` are edited directly. The others are refreshed from their
@@ -37,7 +37,7 @@ makes `--check` trustworthy in CI.
 python3 scripts/patch_spec.py            # regenerate openapi/openapi.patched.json
 python3 scripts/patch_spec.py --check    # CI mode: exit 1 if the committed file is stale
 
-# Design tokens: tokens.json + semantic-map.json -> native sources
+# Design tokens: tokens.json + semantic-map.json + themes.json -> native sources
 python3 scripts/emit_tokens.py           # regenerate tokens/generated/
 python3 scripts/emit_tokens.py --check   # CI mode: exit 1 if the committed files are stale
 

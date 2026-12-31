@@ -354,17 +354,18 @@ jobs:
           print(f"OK: the live API is still compatible with committed contract {committed_version}")
           PY
 
-  # The single required status check. live-drift is deliberately not a dependency: a production
-  # outage must never block a contributor's pull request.
+  # The single required status check. It passes only when every job it needs says "success": a job that
+  # never got a machine, was skipped or reports nothing counts as a failure. live-drift is
+  # deliberately not a dependency: a production outage must never block a contributor's pull request.
   ci-success:
     name: ci-success
     needs: [validate]
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Fail if a required job failed or was cancelled
+      - name: Require every job to have succeeded
         env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
+          NEEDS: ${{ toJSON(needs) }}
         run: |
-          echo "job results: $RESULTS"
-          case "$RESULTS" in *failure*|*cancelled*) exit 1 ;; esac
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$NEEDS"
+          jq -e 'length > 0 and all(.[]; .result == "success")' <<< "$NEEDS"

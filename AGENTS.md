@@ -34,6 +34,17 @@ It has **no build and no runtime code** — committed JSON plus two Python scrip
   `pocket-nutrition/design/foundations/pocket-nutrition.css` — a value that is not in that
   stylesheet does not belong there, with two documented exceptions that say so in their own
   `$description` (`color.chart.*`, transcribed from the sandbox, and `cooking-palette.json`, derived).
+- `tokens/themes.json` holds the app themes (`whiteGreen`, `cream`, `dark`) and is the place for a value that
+  depends on the theme: never add such a value to `tokens.json`. A role has a value in every theme. The
+  `cream` theme is `tokensOnly`: it stays the look the apps had before themes existed, so it never gets a
+  colour of its own. A new role, or a new value for `whiteGreen` or `dark`, is the design owner's decision.
+- Text, cards, hairlines, the greens and the red written as text, and the soft tints are roles of the theme
+  since contract 4.8.0, because a dark theme replaces them. A role added for that reason points, in
+  `whiteGreen` and `cream`, at the token the screens used in that place: the light themes do not change. Do
+  not remove an entry of `PnColor` while an app still reads it. Each theme declares its `appearance` (`light`
+  or `dark`); no theme follows the phone's own setting. A cooking method's soft tint and its label have a
+  dark value in `cooking-palette.json` (`colorDark`). Every dark text is at least 4.5:1 on its surface:
+  `scripts/tests/test_tokens.py` checks it, so a new pair gets its line there.
 - `strings/en.json` and `strings/<lang>.json` are hand-written and hold every text of the apps. English is the
   source; French is always complete. Rewording an existing text is the design owner's decision. After any
   change run `python3 scripts/emit_strings.py`, which checks the deck (see README, "Copy deck").

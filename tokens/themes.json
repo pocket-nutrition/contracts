@@ -1,0 +1,311 @@
+{
+  "$description": "The looks the iOS and Android apps can wear, chosen by the person in Settings and stored on the device only. A theme gives a value to each role below; a role is a place in the interface (the ground of a screen, the band behind its title, the text on a card), not a colour. Screens are written once against the roles, so the two apps cannot disagree and another theme is a column here, not a pass over every screen. NOT A MIRROR OF THE STYLESHEET: tokens.json transcribes pocket-nutrition-design/foundations/pocket-nutrition.css, and that stylesheet has no notion of an app theme. The values of `whiteGreen` that are written here as literals come from the app look the design owner approved on 2026-12-29 (pocket-nutrition-design/products/proposals/new-look.md, \"Decided by the owner\"); those of `dark` come from the dark theme approved on 2026-12-30 (the DARK palette of products/proposals/dark-theme.py, and \"Dark theme\" in new-look.md). The day the stylesheet takes that look, tokens.json changes with it: the literals here become references, and the values `cream` points at today move here as literals.",
+  "$extensions": {
+    "pn.source": "pocket-nutrition-design/products/proposals/new-look.md, pocket-nutrition-design/products/proposals/dark-theme.py",
+    "pn.valueNotation": "A role's value in a theme is {\"token\": \"dotted.path\"}, a reference into tokens.json (with an optional \"alpha\", as in semantic-map.json), or {\"value\": \"#rrggbb\"}, a colour only this theme has; a translucent one is written {\"value\": \"rgba(r, g, b, a)\"}, and its alpha must be kept. \"transparent\" is written {\"value\": \"transparent\"}: the role is still drawn, so a screen needs no branch on the theme.",
+    "pn.tokensOnly": "A theme marked tokensOnly may hold no colour of its own (transparent aside): every role points at tokens.json. That is what makes `cream` the look the apps had before themes existed, and scripts/emit_tokens.py refuses a literal there.",
+    "pn.appearance": "Each theme declares \"appearance\": \"light\" or \"dark\". It is emitted as isDark, which is what an app passes to the system: dark keyboard, menus, pickers and date wheels, and light icons in the status and navigation bars where no header band sits behind them. It never follows the phone's own setting: the person picks the theme. scripts/emit_tokens.py refuses an appearance that disagrees with the theme's own colours (foreground against screenGround).",
+    "pn.scope": "Whatever a light and a dark theme cannot share is a role: grounds, cards, text, hairlines, the greens and the red used as text, the soft tints and the text on them, the scrim. What reads on any ground is the same in every theme and stays in PnColor, PnRole and PnRadius: carrot, the mid-tone status and hue colours drawn as a shape (a ring, a dot, a dashed edge, a progress segment), the chart series, a cooking method's base fill, radii and type. The soft tints of the cooking methods depend on the appearance and are in cooking-palette.json (colorDark).",
+    "pn.lightThemes": "Until contract 4.8.0 text, cards, hairlines, the greens, the red and the soft tints were fixed tokens used directly by the screens. Each of those roles points, in `whiteGreen` and in `cream`, at the token the screens used in that place, so the two light themes render as they did.",
+    "pn.unchanged": "A theme never moves or resizes anything, with one exception that paints and does not lay out: dimension.headerOverlap."
+  },
+
+  "storageKey": "appTheme",
+  "default": "whiteGreen",
+
+  "themes": [
+    {
+      "id": "whiteGreen",
+      "appearance": "light",
+      "$description": "White and green, the default: a deep green band behind the status bar and the title, a neutral light grey screen, white cards lifted by a soft shadow, mint where cream was."
+    },
+    {
+      "id": "cream",
+      "appearance": "light",
+      "tokensOnly": true,
+      "$description": "Cream, the look until contract 4.7.0, kept exactly: paper screen and header, white cards with a hairline, cream tracks."
+    },
+    {
+      "id": "dark",
+      "appearance": "dark",
+      "$description": "Dark, since contract 4.8.0: a near-black screen, cards one step lighter with a hairline, the deep green band kept, buttons in leaf, light text, status and hue tints darkened so that no pale block glares."
+    }
+  ],
+
+  "color": {
+    "screenGround": {
+      "$description": "The ground of a screen: what cards sit on. Also the window behind the first frame. A sheet and a dialog have sheetGround.",
+      "whiteGreen": { "value": "#eef1ef" },
+      "cream": { "token": "color.surface.paper" },
+      "dark": { "value": "#0e1310" }
+    },
+    "sheetGround": {
+      "$description": "The ground of a sheet and of a dialog. The same as screenGround in a light theme; one step lighter than it in a dark one, so that a sheet stands out from the dimmed page behind it.",
+      "whiteGreen": { "value": "#eef1ef" },
+      "cream": { "token": "color.surface.paper" },
+      "dark": { "value": "#161c18" }
+    },
+    "scrim": {
+      "$description": "The veil over the page behind a sheet, a dialog or a panel. Translucent: keep the alpha.",
+      "whiteGreen": { "token": "color.wash.scrim" },
+      "cream": { "token": "color.wash.scrim" },
+      "dark": { "value": "rgba(0, 0, 0, 0.62)" }
+    },
+    "headerBackground": {
+      "$description": "The band behind the status bar, the navigation icons and the title of a page. Not on a sheet or a dialog, which keep sheetGround, and not on the barcode scanner, which stays dark.",
+      "whiteGreen": { "token": "color.brand.leafDeep" },
+      "cream": { "token": "color.surface.paper" },
+      "dark": { "token": "color.brand.leafDeep" }
+    },
+    "headerForeground": {
+      "$description": "On headerBackground: the title, the back arrow, plain icons and the key figure under the title.",
+      "whiteGreen": { "value": "#ffffff" },
+      "cream": { "token": "color.ink.default" },
+      "dark": { "value": "#ffffff" }
+    },
+    "headerForegroundSoft": {
+      "$description": "On headerBackground: the second line under the title (a date, a caption).",
+      "whiteGreen": { "value": "#c9d9ce" },
+      "cream": { "token": "color.ink.soft" },
+      "dark": { "value": "#c9d9ce" }
+    },
+    "headerTint": {
+      "$description": "On headerBackground: an action written as text or as a tinted icon (Close, Done, Edit).",
+      "whiteGreen": { "value": "#ffffff" },
+      "cream": { "token": "color.brand.leafDeep" },
+      "dark": { "value": "#ffffff" }
+    },
+    "headerAccent": {
+      "$description": "On headerBackground: a small mark in the brand's leaf where the header is light (the chevron of a title that opens a menu, a secondary text action). White on a dark header, where leaf cannot be read.",
+      "whiteGreen": { "value": "#ffffff" },
+      "cream": { "token": "color.brand.leaf" },
+      "dark": { "value": "#ffffff" }
+    },
+    "cardBackground": {
+      "$description": "The fill of a card, and of what is drawn like one: a text field, an idle pill or stepper, a menu, the bar that carries a total at the foot of a screen.",
+      "whiteGreen": { "token": "color.surface.card" },
+      "cream": { "token": "color.surface.card" },
+      "dark": { "value": "#19201b" }
+    },
+    "cardBorder": {
+      "$description": "The 1 px edge of a card on screenGround. Transparent where the shadow marks the edge instead. A divider inside a card is not this role: it is hairline.",
+      "whiteGreen": { "value": "transparent" },
+      "cream": { "token": "color.ink.line" },
+      "dark": { "value": "rgba(233, 239, 234, 0.08)" }
+    },
+    "foreground": {
+      "$description": "Text and plain icons on screenGround, cardBackground, sheetGround, surfaceSoft, insetBackground and the tab bar: a name, a figure, a title outside the header, the selected tab.",
+      "whiteGreen": { "token": "color.ink.default" },
+      "cream": { "token": "color.ink.default" },
+      "dark": { "value": "#e9efea" }
+    },
+    "foregroundSoft": {
+      "$description": "The second voice on the same surfaces as foreground: a detail under a name, a caption, a section label, a placeholder, an unselected tab, the label of a disabled button. With an alpha, a faint outline or a disabled icon.",
+      "whiteGreen": { "token": "color.ink.soft" },
+      "cream": { "token": "color.ink.soft" },
+      "dark": { "value": "#a3b1a7" }
+    },
+    "hairline": {
+      "$description": "A 1 px line that is not the edge of a card: the divider between two rows, the edge of an idle pill, of a stepper and of a field inside a card, the top edge of the tab bar. Translucent, so that it tints over any surface: keep the alpha.",
+      "whiteGreen": { "token": "color.ink.line" },
+      "cream": { "token": "color.ink.line" },
+      "dark": { "value": "rgba(233, 239, 234, 0.12)" }
+    },
+    "accent": {
+      "$description": "The brand's leaf written as text or drawn as a small icon, outside the header: a link, a green text action, an emphasised name. Not a fill and not a wide shape: a ring, a progress segment, a focused edge stay color.brand.leaf in every theme. The header has headerAccent.",
+      "whiteGreen": { "token": "color.brand.leaf" },
+      "cream": { "token": "color.brand.leaf" },
+      "dark": { "value": "#86cf9b" }
+    },
+    "tint": {
+      "$description": "Deep green written as text or drawn as an icon, outside the header: an action written as text (Edit, Add), a tinted icon, the plus of a stepper, the tint the system gives to its own controls. Not a fill: a filled action has actionBackground. The header has headerTint.",
+      "whiteGreen": { "token": "color.brand.leafDeep" },
+      "cream": { "token": "color.brand.leafDeep" },
+      "dark": { "value": "#a6dcb4" }
+    },
+    "danger": {
+      "$description": "Red written as text or drawn as an icon: Delete, an error under a field, a failed step. Not a fill: the red band behind a swiped row and a recording dot stay color.status.bad in every theme, with inverseForeground on the band.",
+      "whiteGreen": { "token": "color.status.bad" },
+      "cream": { "token": "color.status.bad" },
+      "dark": { "value": "#f08a78" }
+    },
+    "surfaceSoft": {
+      "$description": "The quiet tinted surface: the track of a segmented control and of a progress bar, a neutral chip, a band, the fill of a disabled button.",
+      "whiteGreen": { "value": "#e9f3ec" },
+      "cream": { "token": "color.surface.cream" },
+      "dark": { "value": "#232c26" }
+    },
+    "insetBackground": {
+      "$description": "A block of text set inside a card: a licence notice, recovery codes, a phrase to copy. Never a tint inside a card on a tinted ground, which would nest three tones.",
+      "whiteGreen": { "token": "color.surface.card" },
+      "cream": { "token": "color.surface.cream" },
+      "dark": { "value": "#141a16" }
+    },
+    "insetBorder": {
+      "$description": "The 1 px edge of an insetBackground block. Transparent where its fill already sets it apart from the card.",
+      "whiteGreen": { "token": "color.ink.line" },
+      "cream": { "value": "transparent" },
+      "dark": { "value": "rgba(233, 239, 234, 0.12)" }
+    },
+    "fieldBorder": {
+      "$description": "The 1 px edge of a field that stands on screenGround or on the edge of the header, not inside a card: the search field. The same as cardBorder in a light theme, a little stronger in a dark one, where the field has no shadow to lift it. A field inside a card keeps hairline; a focused field keeps its leaf edge.",
+      "whiteGreen": { "value": "transparent" },
+      "cream": { "token": "color.ink.line" },
+      "dark": { "value": "rgba(233, 239, 234, 0.14)" }
+    },
+    "carrotSoft": {
+      "$description": "The carrot tint behind a highlight. Its text is onWarnSoft.",
+      "whiteGreen": { "value": "#fbdcc0" },
+      "cream": { "token": "color.brand.carrotSoft" },
+      "dark": { "value": "#4a2a12" }
+    },
+    "okSoft": {
+      "$description": "The positive tint: an ok badge, a line just added, the tile behind a food's icon. Its text is onOkSoft.",
+      "whiteGreen": { "value": "#dcebe0" },
+      "cream": { "token": "color.status.okSoft" },
+      "dark": { "value": "#1d3a27" }
+    },
+    "onOkSoft": {
+      "$description": "Text and icons on okSoft.",
+      "whiteGreen": { "token": "color.onSoft.ok" },
+      "cream": { "token": "color.onSoft.ok" },
+      "dark": { "value": "#a6dcb4" }
+    },
+    "warnSoft": {
+      "$description": "The caution tint: a notice that asks for attention, a warn badge. Its text is onWarnSoft; its edge, where it has one, stays color.status.warn or color.brand.carrot.",
+      "whiteGreen": { "token": "color.status.warnSoft" },
+      "cream": { "token": "color.status.warnSoft" },
+      "dark": { "value": "#3d2e12" }
+    },
+    "onWarnSoft": {
+      "$description": "Text and icons on warnSoft and on carrotSoft.",
+      "whiteGreen": { "token": "color.onSoft.warn" },
+      "cream": { "token": "color.onSoft.warn" },
+      "dark": { "value": "#f0c57a" }
+    },
+    "badSoft": {
+      "$description": "The error tint: the block that reports a failure. Its text is onBadSoft.",
+      "whiteGreen": { "token": "color.status.badSoft" },
+      "cream": { "token": "color.status.badSoft" },
+      "dark": { "value": "#45201a" }
+    },
+    "onBadSoft": {
+      "$description": "Text and icons on badSoft.",
+      "whiteGreen": { "token": "color.onSoft.bad" },
+      "cream": { "token": "color.onSoft.bad" },
+      "dark": { "value": "#f3a595" }
+    },
+    "seaSoft": {
+      "$description": "The sea tint, a category and not a status: a product sold in shops, its badge and its tile. Its text is onSeaSoft.",
+      "whiteGreen": { "token": "color.hue.seaSoft" },
+      "cream": { "token": "color.hue.seaSoft" },
+      "dark": { "value": "#1c3540" }
+    },
+    "onSeaSoft": {
+      "$description": "Text and icons on seaSoft.",
+      "whiteGreen": { "token": "color.onSoft.sea" },
+      "cream": { "token": "color.onSoft.sea" },
+      "dark": { "value": "#9fd0e0" }
+    },
+    "goldSoft": {
+      "$description": "The gold tint, a category and not a status: a row set apart in a list. Its text is onGoldSoft.",
+      "whiteGreen": { "token": "color.hue.goldSoft" },
+      "cream": { "token": "color.hue.goldSoft" },
+      "dark": { "value": "#3a3010" }
+    },
+    "onGoldSoft": {
+      "$description": "Text and icons on goldSoft.",
+      "whiteGreen": { "token": "color.onSoft.gold" },
+      "cream": { "token": "color.onSoft.gold" },
+      "dark": { "value": "#e3c877" }
+    },
+    "plumSoft": {
+      "$description": "The plum tint, a category and not a status: a dish, its badge and its tile. Its text is onPlumSoft.",
+      "whiteGreen": { "token": "color.hue.plumSoft" },
+      "cream": { "token": "color.hue.plumSoft" },
+      "dark": { "value": "#3a2633" }
+    },
+    "onPlumSoft": {
+      "$description": "Text and icons on plumSoft.",
+      "whiteGreen": { "token": "color.onSoft.plum" },
+      "cream": { "token": "color.onSoft.plum" },
+      "dark": { "value": "#dcb0cb" }
+    },
+    "actionBackground": {
+      "$description": "The fill of every filled action: primary button, floating button, the round add button, the selected pill. Deep green on a light ground, leaf on a dark one, where deep green vanishes into a card. Carrot is never a button fill.",
+      "whiteGreen": { "token": "color.brand.leafDeep" },
+      "cream": { "token": "color.brand.leafDeep" },
+      "dark": { "token": "color.brand.leaf" }
+    },
+    "actionForeground": {
+      "$description": "The label and the icon on actionBackground.",
+      "whiteGreen": { "value": "#ffffff" },
+      "cream": { "token": "color.surface.paper" },
+      "dark": { "value": "#ffffff" }
+    },
+    "inverseForeground": {
+      "$description": "Text on a dark surface that is not the header, an action or a total: a snackbar or a confirmation on color.surface.inverse, the red band behind a swiped row.",
+      "whiteGreen": { "value": "#ffffff" },
+      "cream": { "token": "color.ink.onInverse" },
+      "dark": { "value": "#ffffff" }
+    },
+    "inverseAccent": {
+      "$description": "On color.surface.inverse: an action written as text (the Undo of a snackbar). A pale leaf in every theme. Not okSoft, which is a dark tint in a dark theme.",
+      "whiteGreen": { "value": "#dcebe0" },
+      "cream": { "token": "color.status.okSoft" },
+      "dark": { "value": "#a6dcb4" }
+    },
+    "totalBackground": {
+      "$description": "The block that closes a list with its total: the kcal of one portion under a dish's foods. Deep green where cards are white on grey or dark on near black, so the figure stands out; the soft surface where the screen is cream.",
+      "whiteGreen": { "token": "color.brand.leafDeep" },
+      "cream": { "token": "color.surface.cream" },
+      "dark": { "token": "color.brand.leafDeep" }
+    },
+    "totalForeground": {
+      "$description": "On totalBackground: the figure and its unit.",
+      "whiteGreen": { "value": "#ffffff" },
+      "cream": { "token": "color.ink.default" },
+      "dark": { "value": "#ffffff" }
+    },
+    "totalForegroundSoft": {
+      "$description": "On totalBackground: the second line or the right-hand detail (the macros of the portion), and a spinner while they load.",
+      "whiteGreen": { "value": "#c9d9ce" },
+      "cream": { "token": "color.ink.soft" },
+      "dark": { "value": "#c9d9ce" }
+    },
+    "tabBarBackground": {
+      "$description": "The bar that carries the tabs. Its top edge is hairline, a selected tab is foreground and the others foregroundSoft.",
+      "whiteGreen": { "token": "color.surface.card" },
+      "cream": { "token": "color.surface.card" },
+      "dark": { "value": "#141a16" }
+    },
+    "tabBarIndicator": {
+      "$description": "The pill behind the selected tab, where the app draws the tab bar itself (Android). The bar is tabBarBackground.",
+      "whiteGreen": { "value": "#e9f3ec" },
+      "cream": { "token": "color.status.okSoft" },
+      "dark": { "value": "#1d3a27" }
+    }
+  },
+
+  "shadow": {
+    "card": {
+      "$description": "What lifts a card off screenGround. Read as a CSS box-shadow without spread: offset down, blur, colour. `none` where the hairline of cardBorder marks the edge instead: a shadow does not read on a dark ground.",
+      "whiteGreen": {
+        "offsetY": "3px",
+        "blur": "10px",
+        "color": { "token": "color.brand.leafDeep", "alpha": 0.15 }
+      },
+      "cream": "none",
+      "dark": "none"
+    }
+  },
+
+  "dimension": {
+    "headerOverlap": {
+      "$description": "How far headerBackground continues under the first card of a page, when a card comes first under the header. Paint only: nothing moves. 0 where the header has the colour of the ground.",
+      "whiteGreen": "30px",
+      "cream": "0px",
+      "dark": "30px"
+    }
+  }
+}

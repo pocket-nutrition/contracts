@@ -72,49 +72,49 @@ public struct AppTexts: Sendable {
     /// about.privacyVault: A voice recording or a meal photo is sent for analysis. A photo is sent without its location or other metadata. The recognition server keeps the recording or photo only until it is processed, at most 48 hours. This phone keeps a copy until the result arrives, at most 7 days after sending. The result is delivered to your own vault, encrypted so that only your devices can read it. The same goes for the encrypted copy of your journal, which the vault server cannot read. Your passphrase never leaves this phone.
     public var aboutPrivacyVault: String { catalog.text("about.privacyVault", in: language) }
 
-    /// about.source.bls: **BLS**: Max Rubner-Institut (2025), [Bundeslebensmittelschlüssel (BLS), version 4.0](https://www.blsdb.de), Karlsruhe, DOI 10.25826/Data20251217-134202-0, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+    /// about.source.bls: 🇩🇪 **BLS**: Max Rubner-Institut (2025), [Bundeslebensmittelschlüssel (BLS), version 4.0](https://www.blsdb.de), Karlsruhe, DOI 10.25826/Data20251217-134202-0, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
     public var aboutSourceBls: String { catalog.text("about.source.bls", in: language) }
 
-    /// about.source.ciqual: **Ciqual**: [Anses, Ciqual French food composition table](https://ciqual.anses.fr), 2025, under the [Licence Ouverte / Open Licence](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
+    /// about.source.ciqual: 🇫🇷 **Ciqual**: [Anses, Ciqual French food composition table](https://ciqual.anses.fr), 2025, under the [Licence Ouverte / Open Licence](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
     public var aboutSourceCiqual: String { catalog.text("about.source.ciqual", in: language) }
 
-    /// about.source.crea: **CREA**: CREA Centro di ricerca Alimenti e Nutrizione, [Italian food composition tables](https://www.alimentinutrizione.it), 2024.
+    /// about.source.crea: 🇮🇹 **CREA**: CREA Centro di ricerca Alimenti e Nutrizione, [Italian food composition tables](https://www.alimentinutrizione.it), 2024.
     public var aboutSourceCrea: String { catalog.text("about.source.crea", in: language) }
 
-    /// about.source.efsa: **EFSA**: dietary reference values behind the daily targets, from the European Food Safety Authority (EFSA), [DRV Finder](https://multimedia.efsa.europa.eu/drvs/index.htm).
+    /// about.source.efsa: 🇪🇺 **EFSA**: dietary reference values behind the daily targets, from the European Food Safety Authority (EFSA), [DRV Finder](https://multimedia.efsa.europa.eu/drvs/index.htm).
     public var aboutSourceEfsa: String { catalog.text("about.source.efsa", in: language) }
 
-    /// about.source.efsaFcdb: **EFSA, national tables**: the Dutch, Norwegian, Swedish, Danish, Finnish, Icelandic and Italian tables come from the [EU Food Composition Database](https://www.efsa.europa.eu/en/microstrategy/food-composition-data-2026) 2026 of the European Food Safety Authority (EFSA).
+    /// about.source.efsaFcdb: 🇪🇺 **EFSA, national tables**: the Dutch, Norwegian, Swedish, Danish, Finnish, Icelandic and Italian tables come from the [EU Food Composition Database](https://www.efsa.europa.eu/en/microstrategy/food-composition-data-2026) 2026 of the European Food Safety Authority (EFSA).
     public var aboutSourceEfsaFcdb: String { catalog.text("about.source.efsaFcdb", in: language) }
 
-    /// about.source.fineli: **Fineli**: Finnish Institute for Health and Welfare (THL), [Fineli](https://fineli.fi/fineli/en/index), 2025, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+    /// about.source.fineli: 🇫🇮 **Fineli**: Finnish Institute for Health and Welfare (THL), [Fineli](https://fineli.fi/fineli/en/index), 2025, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
     public var aboutSourceFineli: String { catalog.text("about.source.fineli", in: language) }
 
-    /// about.source.frida: **Frida**: National Food Institute, Technical University of Denmark (DTU), [Frida](https://frida.fooddata.dk) 5.4, and for energy [The Danish Food Composition Database, version 6.1](https://doi.org/10.11583/DTU.32312844), Poulsen, Langwagen and Jakobsen (2026), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+    /// about.source.frida: 🇩🇰 **Frida**: National Food Institute, Technical University of Denmark (DTU), [Frida](https://frida.fooddata.dk) 5.4, and for energy [The Danish Food Composition Database, version 6.1](https://doi.org/10.11583/DTU.32312844), Poulsen, Langwagen and Jakobsen (2026), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
     public var aboutSourceFrida: String { catalog.text("about.source.frida", in: language) }
 
-    /// about.source.fsanz: **FSANZ**: cooking weight change factors from the [Nutrition Panel Calculator](https://www.foodstandards.gov.au/business/labelling/nutrition-panel-calculator) 2026, © Commonwealth of Australia and Food Standards Australia New Zealand.
+    /// about.source.fsanz: 🇦🇺🇳🇿 **FSANZ**: cooking weight change factors from the [Nutrition Panel Calculator](https://www.foodstandards.gov.au/business/labelling/nutrition-panel-calculator) 2026, © Commonwealth of Australia and Food Standards Australia New Zealand.
     public var aboutSourceFsanz: String { catalog.text("about.source.fsanz", in: language) }
 
-    /// about.source.isgem: **ÍSGEM**: Matís, [Icelandic Food Composition Database](https://matis.is/naeringargildi-matvaela-isgem/) 5.0, 2025.
+    /// about.source.isgem: 🇮🇸 **ÍSGEM**: Matís, [Icelandic Food Composition Database](https://matis.is/naeringargildi-matvaela-isgem/) 5.0, 2025.
     public var aboutSourceIsgem: String { catalog.text("about.source.isgem", in: language) }
 
-    /// about.source.livsmedelsverket: **Livsmedelsverket**: Swedish Food Agency, [food database](https://www.livsmedelsverket.se/en/about-us/open-data/food-composition-data/), version 2025-10-29, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+    /// about.source.livsmedelsverket: 🇸🇪 **Livsmedelsverket**: Swedish Food Agency, [food database](https://www.livsmedelsverket.se/en/about-us/open-data/food-composition-data/), version 2025-10-29, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
     public var aboutSourceLivsmedelsverket: String { catalog.text("about.source.livsmedelsverket", in: language) }
 
-    /// about.source.matvaretabellen: **Matvaretabellen**: [Matvaretabellen 2026](https://www.matvaretabellen.no/en/), Norwegian Food Safety Authority, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+    /// about.source.matvaretabellen: 🇳🇴 **Matvaretabellen**: [Matvaretabellen 2026](https://www.matvaretabellen.no/en/), Norwegian Food Safety Authority, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
     public var aboutSourceMatvaretabellen: String { catalog.text("about.source.matvaretabellen", in: language) }
 
-    /// about.source.mccance: **McCance and Widdowson**: the [Composition of Foods Integrated Dataset](https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid) (2021) contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+    /// about.source.mccance: 🇬🇧 **McCance and Widdowson**: the [Composition of Foods Integrated Dataset](https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid) (2021) contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
     public var aboutSourceMccance: String { catalog.text("about.source.mccance", in: language) }
 
-    /// about.source.nevo: **NEVO**: Dutch Food Composition Database, [NEVO-online version 2025/9.0](https://www.rivm.nl/en/dutch-food-composition-database), National Institute for Public Health and the Environment (RIVM), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+    /// about.source.nevo: 🇳🇱 **NEVO**: Dutch Food Composition Database, [NEVO-online version 2025/9.0](https://www.rivm.nl/en/dutch-food-composition-database), National Institute for Public Health and the Environment (RIVM), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
     public var aboutSourceNevo: String { catalog.text("about.source.nevo", in: language) }
 
-    /// about.source.openFoodFacts: **Open Food Facts**: packaged products, brands and barcodes. Contains information from [Open Food Facts](https://world.openfoodfacts.org), which is made available here under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/) (ODbL). Product photos: Open Food Facts, under the [Creative Commons Attribution-ShareAlike 3.0](https://creativecommons.org/licenses/by-sa/3.0/) licence (CC BY-SA).
+    /// about.source.openFoodFacts: 🇫🇷 **Open Food Facts**: packaged products, brands and barcodes. Contains information from [Open Food Facts](https://world.openfoodfacts.org), which is made available here under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/) (ODbL). Product photos: Open Food Facts, under the [Creative Commons Attribution-ShareAlike 3.0](https://creativecommons.org/licenses/by-sa/3.0/) licence (CC BY-SA).
     public var aboutSourceOpenFoodFacts: String { catalog.text("about.source.openFoodFacts", in: language) }
 
-    /// about.source.usda: **USDA**: U.S. Department of Agriculture, Agricultural Research Service, [FoodData Central](https://fdc.nal.usda.gov), and the USDA tables of cooking yields. Public domain.
+    /// about.source.usda: 🇺🇸 **USDA**: U.S. Department of Agriculture, Agricultural Research Service, [FoodData Central](https://fdc.nal.usda.gov), and the USDA tables of cooking yields. Public domain.
     public var aboutSourceUsda: String { catalog.text("about.source.usda", in: language) }
 
     /// about.sourceLink: View the source code
@@ -2127,6 +2127,18 @@ public struct AppTexts: Sendable {
     /// servers.vaultSubtitle: Encrypted copy of your journal, across your devices
     public var serversVaultSubtitle: String { catalog.text("servers.vaultSubtitle", in: language) }
 
+    /// settings.themeCream: Cream
+    public var settingsThemeCream: String { catalog.text("settings.themeCream", in: language) }
+
+    /// settings.themeDark: Dark
+    public var settingsThemeDark: String { catalog.text("settings.themeDark", in: language) }
+
+    /// settings.themeTitle: Theme
+    public var settingsThemeTitle: String { catalog.text("settings.themeTitle", in: language) }
+
+    /// settings.themeWhiteGreen: White and green
+    public var settingsThemeWhiteGreen: String { catalog.text("settings.themeWhiteGreen", in: language) }
+
     /// settings.title: Settings
     public var settingsTitle: String { catalog.text("settings.title", in: language) }
 
@@ -3151,21 +3163,21 @@ private let languageEn = MessageLanguage(
         "about.privacySummary": "Your journal is stored on this device. A cloud vault account is optional (a username, no email): it keeps an encrypted copy of your journal and is needed for voice and photo capture. No ads, no trackers.",
         "about.privacyTitle": "Privacy",
         "about.privacyVault": "A voice recording or a meal photo is sent for analysis. A photo is sent without its location or other metadata. The recognition server keeps the recording or photo only until it is processed, at most 48 hours. This phone keeps a copy until the result arrives, at most 7 days after sending. The result is delivered to your own vault, encrypted so that only your devices can read it. The same goes for the encrypted copy of your journal, which the vault server cannot read. Your passphrase never leaves this phone.",
-        "about.source.bls": "**BLS**: Max Rubner-Institut (2025), [Bundeslebensmittelschlüssel (BLS), version 4.0](https://www.blsdb.de), Karlsruhe, DOI 10.25826/Data20251217-134202-0, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
-        "about.source.ciqual": "**Ciqual**: [Anses, Ciqual French food composition table](https://ciqual.anses.fr), 2025, under the [Licence Ouverte / Open Licence](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).",
-        "about.source.crea": "**CREA**: CREA Centro di ricerca Alimenti e Nutrizione, [Italian food composition tables](https://www.alimentinutrizione.it), 2024.",
-        "about.source.efsa": "**EFSA**: dietary reference values behind the daily targets, from the European Food Safety Authority (EFSA), [DRV Finder](https://multimedia.efsa.europa.eu/drvs/index.htm).",
-        "about.source.efsaFcdb": "**EFSA, national tables**: the Dutch, Norwegian, Swedish, Danish, Finnish, Icelandic and Italian tables come from the [EU Food Composition Database](https://www.efsa.europa.eu/en/microstrategy/food-composition-data-2026) 2026 of the European Food Safety Authority (EFSA).",
-        "about.source.fineli": "**Fineli**: Finnish Institute for Health and Welfare (THL), [Fineli](https://fineli.fi/fineli/en/index), 2025, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
-        "about.source.frida": "**Frida**: National Food Institute, Technical University of Denmark (DTU), [Frida](https://frida.fooddata.dk) 5.4, and for energy [The Danish Food Composition Database, version 6.1](https://doi.org/10.11583/DTU.32312844), Poulsen, Langwagen and Jakobsen (2026), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
-        "about.source.fsanz": "**FSANZ**: cooking weight change factors from the [Nutrition Panel Calculator](https://www.foodstandards.gov.au/business/labelling/nutrition-panel-calculator) 2026, © Commonwealth of Australia and Food Standards Australia New Zealand.",
-        "about.source.isgem": "**ÍSGEM**: Matís, [Icelandic Food Composition Database](https://matis.is/naeringargildi-matvaela-isgem/) 5.0, 2025.",
-        "about.source.livsmedelsverket": "**Livsmedelsverket**: Swedish Food Agency, [food database](https://www.livsmedelsverket.se/en/about-us/open-data/food-composition-data/), version 2025-10-29, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
-        "about.source.matvaretabellen": "**Matvaretabellen**: [Matvaretabellen 2026](https://www.matvaretabellen.no/en/), Norwegian Food Safety Authority, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
-        "about.source.mccance": "**McCance and Widdowson**: the [Composition of Foods Integrated Dataset](https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid) (2021) contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).",
-        "about.source.nevo": "**NEVO**: Dutch Food Composition Database, [NEVO-online version 2025/9.0](https://www.rivm.nl/en/dutch-food-composition-database), National Institute for Public Health and the Environment (RIVM), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
-        "about.source.openFoodFacts": "**Open Food Facts**: packaged products, brands and barcodes. Contains information from [Open Food Facts](https://world.openfoodfacts.org), which is made available here under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/) (ODbL). Product photos: Open Food Facts, under the [Creative Commons Attribution-ShareAlike 3.0](https://creativecommons.org/licenses/by-sa/3.0/) licence (CC BY-SA).",
-        "about.source.usda": "**USDA**: U.S. Department of Agriculture, Agricultural Research Service, [FoodData Central](https://fdc.nal.usda.gov), and the USDA tables of cooking yields. Public domain.",
+        "about.source.bls": "🇩🇪 **BLS**: Max Rubner-Institut (2025), [Bundeslebensmittelschlüssel (BLS), version 4.0](https://www.blsdb.de), Karlsruhe, DOI 10.25826/Data20251217-134202-0, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+        "about.source.ciqual": "🇫🇷 **Ciqual**: [Anses, Ciqual French food composition table](https://ciqual.anses.fr), 2025, under the [Licence Ouverte / Open Licence](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).",
+        "about.source.crea": "🇮🇹 **CREA**: CREA Centro di ricerca Alimenti e Nutrizione, [Italian food composition tables](https://www.alimentinutrizione.it), 2024.",
+        "about.source.efsa": "🇪🇺 **EFSA**: dietary reference values behind the daily targets, from the European Food Safety Authority (EFSA), [DRV Finder](https://multimedia.efsa.europa.eu/drvs/index.htm).",
+        "about.source.efsaFcdb": "🇪🇺 **EFSA, national tables**: the Dutch, Norwegian, Swedish, Danish, Finnish, Icelandic and Italian tables come from the [EU Food Composition Database](https://www.efsa.europa.eu/en/microstrategy/food-composition-data-2026) 2026 of the European Food Safety Authority (EFSA).",
+        "about.source.fineli": "🇫🇮 **Fineli**: Finnish Institute for Health and Welfare (THL), [Fineli](https://fineli.fi/fineli/en/index), 2025, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+        "about.source.frida": "🇩🇰 **Frida**: National Food Institute, Technical University of Denmark (DTU), [Frida](https://frida.fooddata.dk) 5.4, and for energy [The Danish Food Composition Database, version 6.1](https://doi.org/10.11583/DTU.32312844), Poulsen, Langwagen and Jakobsen (2026), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+        "about.source.fsanz": "🇦🇺🇳🇿 **FSANZ**: cooking weight change factors from the [Nutrition Panel Calculator](https://www.foodstandards.gov.au/business/labelling/nutrition-panel-calculator) 2026, © Commonwealth of Australia and Food Standards Australia New Zealand.",
+        "about.source.isgem": "🇮🇸 **ÍSGEM**: Matís, [Icelandic Food Composition Database](https://matis.is/naeringargildi-matvaela-isgem/) 5.0, 2025.",
+        "about.source.livsmedelsverket": "🇸🇪 **Livsmedelsverket**: Swedish Food Agency, [food database](https://www.livsmedelsverket.se/en/about-us/open-data/food-composition-data/), version 2025-10-29, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+        "about.source.matvaretabellen": "🇳🇴 **Matvaretabellen**: [Matvaretabellen 2026](https://www.matvaretabellen.no/en/), Norwegian Food Safety Authority, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+        "about.source.mccance": "🇬🇧 **McCance and Widdowson**: the [Composition of Foods Integrated Dataset](https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid) (2021) contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).",
+        "about.source.nevo": "🇳🇱 **NEVO**: Dutch Food Composition Database, [NEVO-online version 2025/9.0](https://www.rivm.nl/en/dutch-food-composition-database), National Institute for Public Health and the Environment (RIVM), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+        "about.source.openFoodFacts": "🇫🇷 **Open Food Facts**: packaged products, brands and barcodes. Contains information from [Open Food Facts](https://world.openfoodfacts.org), which is made available here under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/) (ODbL). Product photos: Open Food Facts, under the [Creative Commons Attribution-ShareAlike 3.0](https://creativecommons.org/licenses/by-sa/3.0/) licence (CC BY-SA).",
+        "about.source.usda": "🇺🇸 **USDA**: U.S. Department of Agriculture, Agricultural Research Service, [FoodData Central](https://fdc.nal.usda.gov), and the USDA tables of cooking yields. Public domain.",
         "about.sourceLink": "View the source code",
         "about.sourcesIntro": "The values shown in this app come from open data, which we combined and adapted.",
         "about.sourcesNoEndorsement": "None of these sources endorses Pocket Nutrition.",
@@ -3784,6 +3796,10 @@ private let languageEn = MessageLanguage(
         "servers.title": "Servers",
         "servers.useAddress": "Use this address",
         "servers.vaultSubtitle": "Encrypted copy of your journal, across your devices",
+        "settings.themeCream": "Cream",
+        "settings.themeDark": "Dark",
+        "settings.themeTitle": "Theme",
+        "settings.themeWhiteGreen": "White and green",
         "settings.title": "Settings",
         "slotFoods.added": "{count, plural, one {# food added} other {# foods added}}",
         "slotFoods.addedFood": "“{food}” added",
@@ -4119,21 +4135,21 @@ private let languageFr = MessageLanguage(
         "about.privacySummary": "Votre journal est enregistré sur cet appareil. Un compte coffre-fort dans le cloud est facultatif (un identifiant, sans e-mail)\u{A0}: il conserve une copie chiffrée de votre journal et il est nécessaire à la saisie vocale et par photo. Aucune publicité, aucun traceur.",
         "about.privacyTitle": "Confidentialité",
         "about.privacyVault": "Un enregistrement vocal ou une photo de repas est envoyé pour analyse. Une photo est envoyée sans sa localisation ni ses autres métadonnées. Le serveur de reconnaissance ne conserve l’enregistrement ou la photo que jusqu’à son traitement, 48 heures au plus. Ce téléphone en garde une copie jusqu’à la réception du résultat, 7 jours au plus après l’envoi. Le résultat est déposé dans votre propre coffre-fort, chiffré pour que seuls vos appareils puissent le lire. Il en va de même pour la copie chiffrée de votre journal, que le serveur du coffre-fort ne peut pas lire. Votre phrase secrète ne quitte jamais ce téléphone.",
-        "about.source.bls": "**BLS**\u{A0}: Max Rubner-Institut (2025), [Bundeslebensmittelschlüssel (BLS), version 4.0](https://www.blsdb.de), Karlsruhe, DOI 10.25826/Data20251217-134202-0, sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
-        "about.source.ciqual": "**Ciqual**\u{A0}: [Anses, Table de composition nutritionnelle des aliments Ciqual](https://ciqual.anses.fr), 2025, sous [Licence Ouverte](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).",
-        "about.source.crea": "**CREA**\u{A0}: CREA Centro di ricerca Alimenti e Nutrizione, [tables italiennes de composition des aliments](https://www.alimentinutrizione.it), 2024.",
-        "about.source.efsa": "**EFSA**\u{A0}: valeurs nutritionnelles de référence à l’origine des objectifs du jour, de l’Autorité européenne de sécurité des aliments (EFSA), [DRV Finder](https://multimedia.efsa.europa.eu/drvs/index.htm).",
-        "about.source.efsaFcdb": "**EFSA, tables nationales**\u{A0}: les tables néerlandaise, norvégienne, suédoise, danoise, finlandaise, islandaise et italienne proviennent de l’[EU Food Composition Database](https://www.efsa.europa.eu/en/microstrategy/food-composition-data-2026) 2026 de l’Autorité européenne de sécurité des aliments (EFSA).",
-        "about.source.fineli": "**Fineli**\u{A0}: Institut finlandais pour la santé et le bien-être (THL), [Fineli](https://fineli.fi/fineli/en/index), 2025, sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
-        "about.source.frida": "**Frida**\u{A0}: Institut national de l’alimentation, Université technique du Danemark (DTU), [Frida](https://frida.fooddata.dk) 5.4, et pour l’énergie [The Danish Food Composition Database, version 6.1](https://doi.org/10.11583/DTU.32312844), Poulsen, Langwagen et Jakobsen (2026), sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
-        "about.source.fsanz": "**FSANZ**\u{A0}: facteurs de variation de poids à la cuisson du [Nutrition Panel Calculator](https://www.foodstandards.gov.au/business/labelling/nutrition-panel-calculator) 2026, © Commonwealth of Australia et Food Standards Australia New Zealand.",
-        "about.source.isgem": "**ÍSGEM**\u{A0}: Matís, [base de données islandaise de composition des aliments](https://matis.is/naeringargildi-matvaela-isgem/) 5.0, 2025.",
-        "about.source.livsmedelsverket": "**Livsmedelsverket**\u{A0}: Agence suédoise des aliments, [base de données des aliments](https://www.livsmedelsverket.se/en/about-us/open-data/food-composition-data/), version du 29/10/2025, sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
-        "about.source.matvaretabellen": "**Matvaretabellen**\u{A0}: [Matvaretabellen 2026](https://www.matvaretabellen.no/en/), Autorité norvégienne de sécurité des aliments, sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
-        "about.source.mccance": "**McCance et Widdowson**\u{A0}: le [Composition of Foods Integrated Dataset](https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid) (2021) contient des informations du secteur public sous licence [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).",
-        "about.source.nevo": "**NEVO**\u{A0}: table de composition néerlandaise, [NEVO-online version 2025/9.0](https://www.rivm.nl/en/dutch-food-composition-database), Institut national pour la santé publique et l’environnement (RIVM), sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
-        "about.source.openFoodFacts": "**Open Food Facts**\u{A0}: produits emballés, marques et codes-barres. Contient des informations d’[Open Food Facts](https://world.openfoodfacts.org), mises à disposition ici sous licence [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/) (ODbL). Photos des produits\u{A0}: Open Food Facts, sous licence [Creative Commons Attribution-ShareAlike 3.0](https://creativecommons.org/licenses/by-sa/3.0/) (CC BY-SA).",
-        "about.source.usda": "**USDA**\u{A0}: U.S. Department of Agriculture, Agricultural Research Service, [FoodData Central](https://fdc.nal.usda.gov), et les tables des rendements de cuisson de l’USDA. Domaine public.",
+        "about.source.bls": "🇩🇪 **BLS**\u{A0}: Max Rubner-Institut (2025), [Bundeslebensmittelschlüssel (BLS), version 4.0](https://www.blsdb.de), Karlsruhe, DOI 10.25826/Data20251217-134202-0, sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+        "about.source.ciqual": "🇫🇷 **Ciqual**\u{A0}: [Anses, Table de composition nutritionnelle des aliments Ciqual](https://ciqual.anses.fr), 2025, sous [Licence Ouverte](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).",
+        "about.source.crea": "🇮🇹 **CREA**\u{A0}: CREA Centro di ricerca Alimenti e Nutrizione, [tables italiennes de composition des aliments](https://www.alimentinutrizione.it), 2024.",
+        "about.source.efsa": "🇪🇺 **EFSA**\u{A0}: valeurs nutritionnelles de référence à l’origine des objectifs du jour, de l’Autorité européenne de sécurité des aliments (EFSA), [DRV Finder](https://multimedia.efsa.europa.eu/drvs/index.htm).",
+        "about.source.efsaFcdb": "🇪🇺 **EFSA, tables nationales**\u{A0}: les tables néerlandaise, norvégienne, suédoise, danoise, finlandaise, islandaise et italienne proviennent de l’[EU Food Composition Database](https://www.efsa.europa.eu/en/microstrategy/food-composition-data-2026) 2026 de l’Autorité européenne de sécurité des aliments (EFSA).",
+        "about.source.fineli": "🇫🇮 **Fineli**\u{A0}: Institut finlandais pour la santé et le bien-être (THL), [Fineli](https://fineli.fi/fineli/en/index), 2025, sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+        "about.source.frida": "🇩🇰 **Frida**\u{A0}: Institut national de l’alimentation, Université technique du Danemark (DTU), [Frida](https://frida.fooddata.dk) 5.4, et pour l’énergie [The Danish Food Composition Database, version 6.1](https://doi.org/10.11583/DTU.32312844), Poulsen, Langwagen et Jakobsen (2026), sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+        "about.source.fsanz": "🇦🇺🇳🇿 **FSANZ**\u{A0}: facteurs de variation de poids à la cuisson du [Nutrition Panel Calculator](https://www.foodstandards.gov.au/business/labelling/nutrition-panel-calculator) 2026, © Commonwealth of Australia et Food Standards Australia New Zealand.",
+        "about.source.isgem": "🇮🇸 **ÍSGEM**\u{A0}: Matís, [base de données islandaise de composition des aliments](https://matis.is/naeringargildi-matvaela-isgem/) 5.0, 2025.",
+        "about.source.livsmedelsverket": "🇸🇪 **Livsmedelsverket**\u{A0}: Agence suédoise des aliments, [base de données des aliments](https://www.livsmedelsverket.se/en/about-us/open-data/food-composition-data/), version du 29/10/2025, sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+        "about.source.matvaretabellen": "🇳🇴 **Matvaretabellen**\u{A0}: [Matvaretabellen 2026](https://www.matvaretabellen.no/en/), Autorité norvégienne de sécurité des aliments, sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+        "about.source.mccance": "🇬🇧 **McCance et Widdowson**\u{A0}: le [Composition of Foods Integrated Dataset](https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid) (2021) contient des informations du secteur public sous licence [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).",
+        "about.source.nevo": "🇳🇱 **NEVO**\u{A0}: table de composition néerlandaise, [NEVO-online version 2025/9.0](https://www.rivm.nl/en/dutch-food-composition-database), Institut national pour la santé publique et l’environnement (RIVM), sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+        "about.source.openFoodFacts": "🇫🇷 **Open Food Facts**\u{A0}: produits emballés, marques et codes-barres. Contient des informations d’[Open Food Facts](https://world.openfoodfacts.org), mises à disposition ici sous licence [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/) (ODbL). Photos des produits\u{A0}: Open Food Facts, sous licence [Creative Commons Attribution-ShareAlike 3.0](https://creativecommons.org/licenses/by-sa/3.0/) (CC BY-SA).",
+        "about.source.usda": "🇺🇸 **USDA**\u{A0}: U.S. Department of Agriculture, Agricultural Research Service, [FoodData Central](https://fdc.nal.usda.gov), et les tables des rendements de cuisson de l’USDA. Domaine public.",
         "about.sourceLink": "Voir le code source",
         "about.sourcesIntro": "Les valeurs affichées dans cette application viennent de données ouvertes, que nous avons combinées et adaptées.",
         "about.sourcesNoEndorsement": "Aucune de ces sources ne cautionne Pocket Nutrition.",
@@ -4752,6 +4768,10 @@ private let languageFr = MessageLanguage(
         "servers.title": "Serveurs",
         "servers.useAddress": "Utiliser cette adresse",
         "servers.vaultSubtitle": "Copie chiffrée de votre journal, entre vos appareils",
+        "settings.themeCream": "Crème",
+        "settings.themeDark": "Sombre",
+        "settings.themeTitle": "Thème",
+        "settings.themeWhiteGreen": "Blanc et vert",
         "settings.title": "Réglages",
         "slotFoods.added": "{count, plural, one {# aliment ajouté} other {# aliments ajoutés}}",
         "slotFoods.addedFood": "«\u{A0}{food}\u{A0}» ajouté",
